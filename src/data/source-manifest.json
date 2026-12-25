@@ -1,0 +1,16 @@
+{
+  "sourceRepository": "https://github.com/saliqeek/tabriz-metro",
+  "sourceCommit": "853915338642df875191cad9f1da04a42ce74147",
+  "sourceVersion": "1.1.4+7",
+  "syncedAt": "2026-12-25",
+  "files": {
+    "timetable": "data/tabriz-metro-line1-schedules.json",
+    "stations": "data/stations-geo.json",
+    "holidays": "data/iran-holidays.json",
+    "closures": "data/metro-service-closures.json",
+    "screenshots": "docs/screenshots/*.webp",
+    "logo": "assets/logo/",
+    "fonts": "assets/fonts/vazirmatn/"
+  },
+  "screenshotsCopied": 33
+}
