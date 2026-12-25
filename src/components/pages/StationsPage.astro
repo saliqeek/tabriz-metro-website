@@ -6,6 +6,7 @@ import Breadcrumbs from '@/components/shared/Breadcrumbs.astro';
 import { stations } from '@/data/line';
 import { getContent, num } from '@/i18n';
 import { pagePath, stationPath, type Lang } from '@/utils/routes';
+import { pagePhotos } from '@/utils/pagePhotos';
 
 interface Props {
   lang: Lang;
@@ -15,6 +16,7 @@ const fa = lang === 'fa';
 const c = getContent(lang).common;
 const meta = getContent(lang).meta.stations;
 const p = getContent(lang).pages.stations;
+const banner = pagePhotos(lang).station;
 
 const items = stations.map((s) => ({
   ...s,
@@ -25,7 +27,7 @@ const items = stations.map((s) => ({
 const sorted = [...items].sort((a, b) => a.primary.localeCompare(b.primary, fa ? 'fa' : 'en'));
 ---
 <BaseLayout lang={lang} page="stations" title={meta.title} description={meta.description} canonicalPath={pagePath(lang, 'stations')}>
-  <PageHead title={p.title} intro={p.intro}>
+  <PageHead title={p.title} intro={p.intro} photo={banner}>
     <Breadcrumbs slot="breadcrumbs" lang={lang} items={[{ label: c.nav.stations }]} />
   </PageHead>
 

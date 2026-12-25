@@ -8,6 +8,7 @@ import TripDemo from '@/components/timetable/TripDemo.astro';
 import { timetable } from '@/data/line';
 import { getContent, num } from '@/i18n';
 import { pagePath, type Lang } from '@/utils/routes';
+import { pagePhotos } from '@/utils/pagePhotos';
 
 interface Props {
   lang: Lang;
@@ -19,9 +20,10 @@ const meta = getContent(lang).meta.schedule;
 const p = getContent(lang).pages.schedule;
 const w = timetable.schedules.weekday;
 const hd = timetable.schedules.holiday;
+const banner = pagePhotos(lang).bridge;
 ---
 <BaseLayout lang={lang} page="schedule" title={meta.title} description={meta.description} canonicalPath={pagePath(lang, 'schedule')}>
-  <PageHead title={p.title} intro={p.intro}>
+  <PageHead title={p.title} intro={p.intro} photo={banner}>
     <Breadcrumbs slot="breadcrumbs" lang={lang} items={[{ label: c.nav.schedule }]} />
   </PageHead>
 

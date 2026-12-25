@@ -10,7 +10,8 @@ export type PageKey =
   | 'faq'
   | 'about'
   | 'support'
-  | 'download';
+  | 'download'
+  | 'credits';
 
 const EN_SEGMENT: Record<Exclude<PageKey, 'home'>, string> = {
   features: 'features',
@@ -22,7 +23,10 @@ const EN_SEGMENT: Record<Exclude<PageKey, 'home'>, string> = {
   about: 'about',
   support: 'support',
   download: 'download',
+  credits: 'credits',
 };
+
+/** Extra routes that only get crawled through the sitemap. */
 
 /** Site-relative path for a page in a language. Persian lives at the root. */
 export function pagePath(lang: Lang, page: PageKey): string {

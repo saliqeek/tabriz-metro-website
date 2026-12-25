@@ -13,6 +13,8 @@ import TimetableDemo from '@/components/timetable/TimetableDemo.astro';
 import TripDemo from '@/components/timetable/TripDemo.astro';
 import Gallery from '@/components/gallery/Gallery.astro';
 import ChapterThread from '@/components/shared/ChapterThread.astro';
+import LineStory from '@/components/home/LineStory.astro';
+import CityBand from '@/components/home/CityBand.astro';
 import FaqList from '@/components/faq/FaqList.astro';
 import { SITE } from '@/config/site';
 import { getContent } from '@/i18n';
@@ -56,6 +58,9 @@ const jsonLd = {
 <BaseLayout lang={lang} page="home" title={meta.title} description={meta.description} canonicalPath={pagePath(lang, 'home')} jsonLd={jsonLd}>
   <!-- Hero -->
   <Hero lang={lang} />
+
+  <!-- Real Line 1 photographs (archival, credited) -->
+  <LineStory lang={lang} />
 
   <!-- Line 1 in numbers -->
   <StatsBand lang={lang} />
@@ -102,6 +107,9 @@ const jsonLd = {
       </div>
     </div>
   </section>
+
+  <!-- Tabriz city band: Saat Tower + Blue Mosque -->
+  <CityBand lang={lang} />
 
   <!-- 18-station clock -->
   <StationDial lang={lang} />

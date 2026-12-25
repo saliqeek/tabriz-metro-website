@@ -27,6 +27,22 @@
 - "Vazirmatn · SIL OFL 1.1" in the footer with a link to the licence text.
 - Independent-product notice in the footer and on About/Privacy.
 
+## Documentary photographs added in V3 (CC BY-SA 4.0)
+
+Seven real photographs from Wikimedia Commons, verified 2026-12-25. Files live in `public/media/photos/tabriz-metro/` and `public/media/photos/tabriz-architecture/` as resized, re-encoded AVIF/WebP/JPEG derivatives (originals not in Git). Per-photo details: `docs/ASSET-CREDITS.md`; public record: `/credits/` and `/en/credits/`; machine-readable: `src/data/media-assets.json`.
+
+| Photo | Author | Captured | Source (Commons) | Licence |
+|---|---|---|---|---|
+| Train leaving Khayam station | NicholasNCE | 2018-09-30 | [Tabriz_Metro_2018.jpg](https://commons.wikimedia.org/wiki/File:Tabriz_Metro_2018.jpg) | CC BY-SA 4.0 |
+| Train on viaduct (Ostad Shahriar–29 Bahman) | AmirAK | 2015-10-31 | [Tabriz_Metro_on_Bridge2.jpg](https://commons.wikimedia.org/wiki/File:Tabriz_Metro_on_Bridge2.jpg) | CC BY-SA 4.0 |
+| Ostad Shahriar station platform | AmirAK | 2015-10-27 | [Shahriar_Metro_Station_of_Tabriz.jpg](https://commons.wikimedia.org/wiki/File:Shahriar_Metro_Station_of_Tabriz.jpg) | CC BY-SA 4.0 |
+| Carriage interior | AmirAK | 2015-10-25 | [Tabriz_Metro.jpg](https://commons.wikimedia.org/wiki/File:Tabriz_Metro.jpg) | CC BY-SA 4.0 |
+| Train leaving Ostad Shahriar (viaduct) | AmirAK | 2015-10-25 | [Tabriz_Metro_2.jpg](https://commons.wikimedia.org/wiki/File:Tabriz_Metro_2.jpg) | CC BY-SA 4.0 |
+| Saat Tower and Saat Square | Ehsanurmia | 2014-05-02 | [Sa'at_Tower.jpg](https://commons.wikimedia.org/wiki/File:Sa%27at_Tower.jpg) | CC BY-SA 4.0 |
+| Blue Mosque portal | Neeku Shamekhi | 2012-03-23 | [TabrizBlueMosque.jpg](https://commons.wikimedia.org/wiki/File:TabrizBlueMosque.jpg) | CC BY-SA 4.0 |
+
+Licence text: https://creativecommons.org/licenses/by-sa/4.0/. Changes: files resized, re-encoded, cropped/graded in CSS and placed under scrims; derivatives remain CC BY-SA 4.0. All are archival, not current views.
+
 ## Not used
 
-No assets, code, fonts, images or logos from Bevel Health, YumLog, Awwwards, CSS Design Awards or any stock photo/illustration service are used. No external image hotlinks exist; all assets are served from this site.
+No assets, code, fonts, images or logos from Bevel Health, YumLog, Awwwards, CSS Design Awards or any stock photo/illustration service are used. No external image hotlinks exist; all assets are served from this site. No video is used (no free-licensed Tabriz Metro footage was found). No AI-generated imagery is used.

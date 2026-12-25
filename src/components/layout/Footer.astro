@@ -100,6 +100,7 @@ const helpLinks: { key: PageKey; label: string }[] = [
         {f.osm} · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>
         · {f.fontLicense}
         · <a href="/fonts/vazirmatn/OFL.txt">{fa ? 'متن مجوز' : 'Licence text'}</a>
+        · <a href={pagePath(lang, 'credits')}>{getContent(lang).media.footer.credits}</a>
       </p>
       <p>
         © {num(year, lang)} {c.brand} · {f.rights} · {f.madeIn}

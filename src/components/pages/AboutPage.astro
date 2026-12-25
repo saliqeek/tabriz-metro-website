@@ -6,6 +6,7 @@ import Breadcrumbs from '@/components/shared/Breadcrumbs.astro';
 import { SITE } from '@/config/site';
 import { getContent } from '@/i18n';
 import { pagePath, type Lang } from '@/utils/routes';
+import { pagePhotos } from '@/utils/pagePhotos';
 
 interface Props {
   lang: Lang;
@@ -15,9 +16,10 @@ const fa = lang === 'fa';
 const c = getContent(lang).common;
 const meta = getContent(lang).meta.about;
 const p = getContent(lang).pages.about;
+const banner = pagePhotos(lang).saat;
 ---
 <BaseLayout lang={lang} page="about" title={meta.title} description={meta.description} canonicalPath={pagePath(lang, 'about')}>
-  <PageHead title={p.title} intro={p.intro}>
+  <PageHead title={p.title} intro={p.intro} photo={banner}>
     <Breadcrumbs slot="breadcrumbs" lang={lang} items={[{ label: c.nav.about }]} />
   </PageHead>
 

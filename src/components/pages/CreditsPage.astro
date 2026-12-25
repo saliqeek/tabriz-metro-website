@@ -1,0 +1,122 @@
+---
+/**
+ * Credits and licences. Every photograph comes from Wikimedia Commons under
+ * CC BY-SA 4.0; this page is the site's attribution record. The table is
+ * generated from src/data/media-assets.json so it cannot drift from the files.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/shared/Icon.astro';
+import Breadcrumbs from '@/components/shared/Breadcrumbs.astro';
+import PageHead from '@/components/shared/PageHead.astro';
+import manifest from '@/data/media-assets.json';
+import { getContent, num } from '@/i18n';
+import { pagePath, type Lang } from '@/utils/routes';
+import { SITE } from '@/config/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const c = getContent(lang).common;
+const m = getContent(lang).media.credits;
+const mf = getContent(lang).media.footer;
+const title = m.title;
+const description = m.intro;
+const faDate = (iso: string) => {
+  const [y, mo, d] = iso.split('-').map(Number);
+  try {
+    return new Intl.DateTimeFormat('fa-IR', { year: 'numeric', month: 'long', day: 'numeric', calendar: 'persian' }).format(new Date(Date.UTC(y ?? 2015, (mo ?? 1) - 1, d ?? 1)));
+  } catch {
+    return iso;
+  }
+};
+const rows = manifest.assets;
+---
+
+<BaseLayout lang={lang} page="credits" title={title} description={description} canonicalPath={pagePath(lang, 'credits')}>
+  <PageHead title={title} intro={m.intro} eyebrow={mf.credits}>
+    <Breadcrumbs slot="breadcrumbs" lang={lang} items={[{ label: mf.credits }]} />
+  </PageHead>
+
+  <section class="section">
+    <div class="container">
+      <div class="prose credits__intro">
+        <p class="info-box info-box--neutral">{m.intro2}</p>
+      </div>
+
+      <div class="credit-cards">
+        {
+          rows.map((a) => (
+            <article class="credit-card" id={a.id}>
+              <h2 class="credit-card__title">{m.subject[a.id as keyof typeof m.subject] ?? a.subject}</h2>
+              <dl class="credit-card__meta">
+                <div>
+                  <dt>{m.colWho}</dt>
+                  <dd>{a.creator}</dd>
+                </div>
+                <div>
+                  <dt>{m.colWhen}</dt>
+                  <dd>{fa ? faDate(a.captured) : a.captured}</dd>
+                </div>
+                <div>
+                  <dt>{m.colLicense}</dt>
+                  <dd>
+                    <a href={a.licenseUrl} target="_blank" rel="noopener noreferrer license">
+                      {a.license}
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt>{m.colUse}</dt>
+                  <dd>{m.use[a.id as keyof typeof m.use] ?? a.intendedUse}</dd>
+                </div>
+              </dl>
+              <p class="credit-card__links">
+                <a href={a.sourcePage} target="_blank" rel="noopener noreferrer">
+                  {m.viewOriginal}
+                </a>
+              </p>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="prose credits__notes">
+        <h2>{m.colLicense}</h2>
+        <p>
+          {m.shareAlike}{' '}
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer license">{m.licenseLink}</a>
+        </p>
+
+        <h2>{m.otherTitle}</h2>
+        <ul>
+          {m.other.map((line, i) => (
+            <li>
+              {line}
+              {i === 0 && (
+                <>
+                  {' '}
+                  <a href={SITE.appRepo} target="_blank" rel="noopener noreferrer">
+                    {SITE.appRepo.replace('https://', '')}
+                  </a>
+                </>
+              )}
+            </li>
+          ))}
+        </ul>
+
+        <p class="info-box">
+          <Icon name="info" size={16} /> {m.noVideo}
+        </p>
+
+        <p>
+          <a href={pagePath(lang, 'home')} class="btn btn--secondary btn--sm">
+            <Icon name="chevron" size={15} />
+            {m.back}
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

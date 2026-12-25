@@ -13,6 +13,7 @@ const keys: PageKey[] = [
   'about',
   'support',
   'download',
+  'credits',
 ];
 
 export const GET: APIRoute = ({ site }) => {

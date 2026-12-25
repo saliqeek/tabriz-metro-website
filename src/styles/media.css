@@ -1,0 +1,462 @@
+/* ============================================================
+   V3 documentary layer: real photographs, captions, credits.
+   Loaded after art.css. All photos: Wikimedia Commons, CC BY-SA 4.0.
+   ============================================================ */
+
+/* ---------- shared photo frame ---------- */
+.photo {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  min-inline-size: 0;
+}
+.photo picture {
+  display: block;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--surface-2);
+  aspect-ratio: var(--photo-ratio, 4 / 3);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 24px 50px -34px rgba(4, 20, 28, 0.55);
+}
+.photo img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  /* gentle archival grade: keeps the real colours, calms highlights */
+  filter: saturate(0.94) contrast(1.03);
+  transition: transform 0.9s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.photo:hover img {
+  transform: scale(1.025);
+}
+.photo figcaption {
+  font-size: 0.8rem;
+  line-height: 1.75;
+  color: var(--fg-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+}
+.photo-essay__date {
+  display: inline-block;
+  padding: 0.08rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--line) 40%, transparent);
+  background: color-mix(in srgb, var(--line) 10%, transparent);
+  color: var(--fg);
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.photo-essay__credit {
+  display: block;
+  inline-size: 100%;
+  font-size: 0.72rem;
+  color: var(--fg-subtle, var(--fg-muted));
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+html[dir='rtl'] .photo-essay__credit {
+  text-align: right;
+}
+
+/* ---------- home: Line 1 photo essay ---------- */
+.photo-essay {
+  position: relative;
+  overflow: clip;
+}
+.photo-essay__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 1rem 3rem;
+  align-items: end;
+  margin-block-end: clamp(1.5rem, 3vw, 2.5rem);
+}
+.photo-essay__head h2 {
+  margin-block-start: 0.6rem;
+  font-size: clamp(1.55rem, 1.15rem + 1.8vw, 2.6rem);
+  line-height: 1.25;
+  max-inline-size: 22ch;
+}
+.photo-essay__head p {
+  color: var(--fg-muted);
+  line-height: 1.9;
+  max-inline-size: 54ch;
+}
+.photo-essay__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: clamp(1rem, 2vw, 1.75rem) clamp(1rem, 2.4vw, 2.25rem);
+  align-items: start;
+}
+.photo-essay__lead {
+  grid-row: 1 / span 2;
+}
+.photo-essay__lead picture {
+  aspect-ratio: 16 / 11;
+}
+.photo-essay__side picture {
+  aspect-ratio: 4 / 3;
+}
+.photo-essay__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-block-start: clamp(1.25rem, 2.4vw, 2rem);
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--border);
+}
+.photo-essay__foot p {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.8;
+  color: var(--fg-muted);
+  max-inline-size: 66ch;
+}
+.photo-essay__foot svg {
+  flex: none;
+  margin-block-start: 0.25rem;
+  color: var(--line);
+}
+.photo-essay__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--line-strong, var(--line));
+  text-decoration: none;
+  border-block-end: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
+  padding-block-end: 0.15rem;
+}
+.photo-essay__link:hover {
+  border-block-end-color: currentColor;
+}
+html[dir='ltr'] .photo-essay__link svg {
+  transform: scaleX(1);
+}
+html[dir='rtl'] .photo-essay__link svg {
+  transform: scaleX(-1);
+}
+
+/* ---------- home: Tabriz city band (dark, cinematic) ---------- */
+.city-band {
+  position: relative;
+  background: #06161f;
+  color: #f2f6f8;
+  overflow: clip;
+  padding-block: clamp(3rem, 2rem + 5vw, 6rem);
+}
+.city-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 70% at 18% 20%, rgba(54, 214, 208, 0.16), transparent 70%),
+    radial-gradient(50% 60% at 88% 86%, rgba(255, 182, 72, 0.1), transparent 70%);
+  pointer-events: none;
+}
+.city-band .container {
+  position: relative;
+}
+.city-band__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 0.62fr);
+  grid-template-areas: 'saat copy mosque';
+  gap: clamp(1.25rem, 2.6vw, 2.5rem);
+  align-items: center;
+}
+.city-band__saat {
+  grid-area: saat;
+}
+.city-band__copy {
+  grid-area: copy;
+}
+.city-band__mosque {
+  grid-area: mosque;
+}
+.city-band .photo picture {
+  background: #0b2530;
+  box-shadow: 0 40px 70px -40px rgba(0, 0, 0, 0.8);
+}
+.city-band__saat picture {
+  aspect-ratio: 4 / 3;
+  border-radius: 22px;
+}
+.city-band .photo img {
+  filter: saturate(0.9) contrast(1.05) brightness(0.92);
+}
+.city-band__mosque picture {
+  aspect-ratio: 3 / 4;
+  border-radius: 999px 999px 22px 22px;
+}
+.city-band__mosque figcaption,
+.city-band__saat figcaption {
+  color: rgba(226, 238, 242, 0.62);
+  font-size: 0.72rem;
+}
+.city-band__mosque figcaption {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: center;
+}
+.city-band__copy .eyebrow {
+  border-color: rgba(127, 243, 238, 0.26);
+  background: rgba(7, 19, 31, 0.5);
+  color: #d9f4f3;
+}
+.city-band__copy h2 {
+  margin-block: 0.9rem 1.1rem;
+  font-size: clamp(1.6rem, 1.2rem + 1.9vw, 2.7rem);
+  line-height: 1.3;
+  color: #f7fafa;
+}
+.city-band__copy p {
+  color: rgba(232, 242, 244, 0.8);
+  line-height: 2;
+  max-inline-size: 44ch;
+}
+
+/* ---------- inner page photo banner head ---------- */
+.page-head--photo {
+  position: relative;
+  background: #06161f;
+  color: #f3f7f9;
+  overflow: clip;
+  padding-block: clamp(3.5rem, 2.5rem + 6vw, 7.5rem) clamp(2rem, 1.6rem + 2.4vw, 3.5rem);
+}
+.page-head--photo::before {
+  display: none;
+}
+.page-head--photo::after {
+  z-index: 3;
+}
+.page-head__photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.page-head__photo picture,
+.page-head__photo img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.page-head__photo img {
+  object-fit: cover;
+  object-position: 50% 55%;
+  filter: saturate(0.86) contrast(1.06) brightness(0.82);
+}
+.page-head__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to left, rgba(5, 20, 28, 0.94) 0%, rgba(5, 20, 28, 0.82) 38%, rgba(5, 20, 28, 0.42) 100%),
+    linear-gradient(to top, rgba(5, 20, 28, 0.85) 0%, rgba(5, 20, 28, 0) 55%);
+}
+html[dir='ltr'] .page-head__photo::after {
+  background:
+    linear-gradient(to right, rgba(5, 20, 28, 0.94) 0%, rgba(5, 20, 28, 0.82) 38%, rgba(5, 20, 28, 0.42) 100%),
+    linear-gradient(to top, rgba(5, 20, 28, 0.85) 0%, rgba(5, 20, 28, 0) 55%);
+}
+.page-head--photo .page-head__inner {
+  position: relative;
+  z-index: 2;
+}
+.page-head--photo .page-head__inner h1 {
+  color: #f8fbfc;
+}
+.page-head--photo .page-head__inner p {
+  color: rgba(238, 245, 247, 0.84);
+}
+.page-head--photo .breadcrumbs,
+.page-head--photo .breadcrumbs a,
+.page-head--photo .breadcrumbs span {
+  color: rgba(226, 238, 242, 0.72);
+}
+.page-head__credit {
+  position: relative;
+  z-index: 2;
+  inline-size: min(100% - 2 * var(--gutter), var(--container));
+  margin: clamp(1.5rem, 3vw, 2.5rem) auto 0;
+  font-size: 0.7rem;
+  line-height: 1.7;
+  color: rgba(226, 238, 242, 0.62);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+html[dir='rtl'] .page-head__credit {
+  text-align: right;
+}
+
+/* ---------- credits page ---------- */
+.credits__intro {
+  max-inline-size: 74ch;
+  margin-block-end: clamp(1.5rem, 3vw, 2.25rem);
+  margin-block-start: 0;
+}
+.credits__intro .info-box {
+  margin: 0;
+}
+.credits__notes .info-box {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+.credits__notes .info-box svg {
+  flex: none;
+  margin-block-start: 0.3rem;
+}
+.credit-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: clamp(0.9rem, 2vw, 1.4rem);
+  margin-block-end: clamp(2rem, 4vw, 3rem);
+}
+.credit-card {
+  padding: clamp(1.1rem, 2vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  scroll-margin-top: 6rem;
+}
+.credit-card:target {
+  border-color: var(--line);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--line) 18%, transparent);
+}
+.credit-card__title {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.credit-card__meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem 1rem;
+  margin: 0;
+}
+.credit-card__meta div {
+  min-inline-size: 0;
+}
+.credit-card__meta div:nth-child(3),
+.credit-card__meta div:nth-child(4) {
+  grid-column: 1 / -1;
+}
+.credit-card__meta dt {
+  font-size: 0.7rem;
+  color: var(--fg-muted);
+  margin-block-end: 0.15rem;
+}
+.credit-card__meta dd {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.credit-card__meta dd:first-of-type {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+html[dir='rtl'] .credit-card__meta div:nth-child(-n + 2) dd {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: right;
+}
+.credit-card__links {
+  margin: 0;
+  margin-block-start: auto;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--border);
+  font-size: 0.82rem;
+}
+.credit-card__links a {
+  color: var(--line-strong, var(--line));
+  font-weight: 600;
+}
+.credits__notes {
+  max-inline-size: 74ch;
+}
+.credits__notes h2 {
+  font-size: 1.15rem;
+  margin-block: 1.6rem 0.6rem;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1079px) {
+  .photo-essay__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .photo-essay__lead {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .photo-essay__head {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  .city-band__grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.62fr);
+    grid-template-areas:
+      'saat mosque'
+      'copy copy';
+    align-items: end;
+  }
+  .city-band__copy {
+    margin-block-start: 0.75rem;
+    max-inline-size: 62ch;
+  }
+}
+@media (max-width: 640px) {
+  .photo-essay__grid {
+    grid-template-columns: 1fr;
+  }
+  .photo-essay__lead picture {
+    aspect-ratio: 4 / 3;
+  }
+  .city-band__grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.62fr);
+    gap: 0.75rem;
+    align-items: start;
+  }
+  .city-band__saat picture {
+    border-radius: 16px;
+  }
+  .city-band__mosque picture {
+    border-radius: 999px 999px 16px 16px;
+  }
+  .city-band__mosque figcaption,
+  .city-band__saat figcaption {
+    font-size: 0.64rem;
+    line-height: 1.6;
+  }
+  .city-band__copy h2 {
+    margin-block: 0.6rem 0.7rem;
+  }
+  .credit-card__meta {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .photo img {
+    transition: none;
+  }
+  .photo:hover img {
+    transform: none;
+  }
+}

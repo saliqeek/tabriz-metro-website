@@ -83,7 +83,19 @@ CSS custom properties: `--hero-ink`, `--hero-line`, `--hero-amber`, `--hero-surf
 - Reduced-motion pass: disable scene animations; confirm no content depends on animation.
 - Keyboard pass: skip link, header, explorer, dial, demos, gallery.
 
-## 12. Known limits
+## 12. Known limits (V2 position)
 
 - No real Tabriz photography is included; the scene is an authored vector interpretation.
 - Lighthouse/axe scores were not measured in this environment; e2e and build checks are reported instead.
+
+## 13. V3 update — real media replaces the illustrated hero
+
+V3 (2026-12-25) keeps this section's palette, typography, route thread and section rhythm, and changes the imagery:
+
+- **Hero:** the full-bleed stage is now a real, licensed photograph — a Line 1 train leaving Khayam station (2018, NicholasNCE, CC BY-SA 4.0). The V2 illustrated scene (skyline, floor grid, Saat Tower silhouette, lattice fill) is removed from the hero; only a restrained route overlay (curve, nodes, amber hub, small train marker) remains over the photo, `aria-hidden`, under CSS scrims. The phone, tilt, live chip and marquee are kept.
+- **Home additions:** “خط یک، از نزدیک / Line 1, up close” — a dated photo essay (viaduct 2015 lead, station platform 2015, carriage interior 2015); and “تبریز، شهر همین خط / Tabriz, the city on this line” — a dark band with Saat Tower (2014) and the Blue Mosque (2012) photos.
+- **Inner pages:** `PageHead` takes an optional archival photo banner with its credit line (Features, Stations, Schedule, About), replacing the plain line head on those routes only.
+- **Credits:** `/credits/` and `/en/credits/` record every photo, author, capture date, licence, use and change; linked from the footer and every caption.
+- **Rule set:** real media first (see `docs/VISUAL-CONTENT-STRATEGY.md`, `docs/MEDIA-GUIDELINES.md`); archival photos are dated and labelled; no AI/stock/generic imagery for real-world subjects; no video while no verified free Tabriz Metro video exists (`docs/CONTENT-GAPS.md`).
+- Details and measurements: `DESIGN-DECISIONS.md`, `MOTION-SPEC.md`, `ASSET-LICENSES.md`, `PERFORMANCE-BUDGET.md`, `docs/VISUAL-QA-REPORT.md`.
+- Updated limits: photos are archival (2012–2018) and only cover part of the line; no video; no Lighthouse run.

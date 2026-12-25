@@ -11,18 +11,16 @@
   --scene-ink: #061c26;
 }
 
-/* ============ Hero: Tabriz stage ============ */
+/* ============ Hero V3: documentary photograph + route signature ============ */
 .hero.hero--stage {
   padding-block: clamp(1.75rem, 1.2rem + 2.4vw, 3.25rem) 0;
-  background:
-    linear-gradient(180deg, #0a4a54 0%, #083742 34%, #071821 70%, #07131f 100%);
+  background: #06161f;
   overflow: clip;
 }
 .hero--stage::before {
-  opacity: 0.06;
-  mask-image: linear-gradient(180deg, #000, transparent 70%);
-  -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%);
+  opacity: 0;
 }
+/* the real Khayam station photo is the stage, full-bleed behind copy and visual */
 .hero__bg {
   position: absolute;
   inset: 0;
@@ -30,29 +28,66 @@
   z-index: 0;
   overflow: hidden;
 }
-.hero__beam {
+.hero__photo {
   position: absolute;
-  inset-inline-start: 38%;
-  top: -22%;
-  inline-size: 52%;
-  block-size: 120%;
-  background: linear-gradient(180deg, rgba(127, 243, 238, 0.22), rgba(127, 243, 238, 0.04) 55%, transparent 82%);
-  transform: skewX(-16deg);
-  filter: blur(18px);
-  opacity: 0.55;
+  inset: 0;
+  display: block;
 }
-html[dir='ltr'] .hero__beam {
-  inset-inline-start: 12%;
-  transform: skewX(16deg);
+.hero__photo img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  /* keep the train and platform lights, drop the empty ceiling */
+  object-position: 38% 58%;
+  /* restrained grade toward the petrol palette without recolouring the train */
+  filter: saturate(0.86) contrast(1.06) brightness(0.74);
 }
-.hero__glow {
+/* deep petrol scrims: copy side (start) and bottom, so text and phone stay legible */
+.hero__bg::before {
+  content: '';
   position: absolute;
-  inset-inline-end: -12%;
-  top: 8%;
-  inline-size: 58%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(54, 214, 208, 0.26) 0%, rgba(54, 214, 208, 0.06) 46%, transparent 68%);
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(to left, rgba(5, 20, 28, 0.96) 0%, rgba(5, 20, 28, 0.86) 30%, rgba(5, 20, 28, 0.46) 55%, rgba(5, 20, 28, 0.42) 100%);
+}
+html[dir='ltr'] .hero__bg::before {
+  background:
+    linear-gradient(to right, rgba(5, 20, 28, 0.96) 0%, rgba(5, 20, 28, 0.86) 30%, rgba(5, 20, 28, 0.46) 55%, rgba(5, 20, 28, 0.42) 100%);
+}
+.hero__bg::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+  block-size: 46%;
+  background: linear-gradient(to top, #06161f 4%, rgba(6, 22, 31, 0.82) 38%, rgba(6, 22, 31, 0) 100%);
+}
+.hero--stage .hero__inner {
+  position: relative;
+  z-index: 2;
+  padding-block-end: clamp(1.25rem, 2.5vw, 2.25rem);
+}
+.hero__photo-credit {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  inline-size: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+  padding: 0 0 0.85rem;
+  font-size: 0.68rem;
+  line-height: 1.7;
+  color: rgba(226, 238, 242, 0.66);
+}
+.hero__photo-credit span {
+  max-inline-size: 70ch;
+}
+.hero__photo-credit span:first-child {
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 .hero--stage .hero__inner {
   position: relative;
@@ -129,8 +164,11 @@ html[lang='en'] .hero-word--accent {
 }
 .hero-scene {
   position: absolute;
-  inset: -6% -9% -2%;
+  inset: 4% 2% 2%;
   z-index: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  opacity: 0.92;
 }
 .hero-scene .scene {
   inline-size: 100%;
@@ -318,6 +356,17 @@ html[dir='rtl'] .hero-tilt {
     left: 56%;
     inline-size: min(196px, 36%);
     translate: -50% -44%;
+  }
+  .hero__bg::before,
+  html[dir='ltr'] .hero__bg::before {
+    background:
+      linear-gradient(to bottom, rgba(5, 20, 28, 0.9) 0%, rgba(5, 20, 28, 0.82) 38%, rgba(5, 20, 28, 0.56) 70%, rgba(5, 20, 28, 0.7) 100%);
+  }
+  .hero__bg::after {
+    display: none;
+  }
+  .hero__photo img {
+    object-position: 44% 50%;
   }
 }
 @media (max-width: 620px) {

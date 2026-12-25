@@ -1,0 +1,94 @@
+---
+/**
+ * Documentary photo essay: real, licensed archival photos of Tabriz Metro
+ * Line 1 (AmirAK, CC BY-SA 4.0) with dates and credits visible.
+ */
+import Photo from '@/components/shared/Photo.astro';
+import Icon from '@/components/shared/Icon.astro';
+import { getContent } from '@/i18n';
+import { pagePath, type Lang } from '@/utils/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const m = getContent(lang).media;
+const archive = fa
+  ? 'عکس‌های این بخش آرشیوی‌اند (۱۳۹۴) و وضعیت امروز ایستگاه‌ها ممکن است تغییر کرده باشد.'
+  : 'The photos in this section are archival (2015); stations may look different today.';
+const dateLabel = fa ? 'آبان ۱۳۹۴' : 'Oct 2015';
+---
+
+<section class="section photo-essay" aria-labelledby="line-story-title">
+  <div class="container">
+    <div class="photo-essay__head reveal">
+      <div>
+        <span class="eyebrow">{m.line.label}</span>
+        <h2 id="line-story-title">{m.line.title}</h2>
+      </div>
+      <p>{m.line.body}</p>
+    </div>
+
+    <div class="photo-essay__grid">
+      <Photo
+        class="photo-essay__lead"
+        id="tabriz-metro-ostad-shahriar-bridge-2015"
+        group="tabriz-metro"
+        width={2374}
+        height={1780}
+        alt={fa ? 'عکس آرشیوی: قطار مترو تبریز روی پل اختصاصی میان ۲۹ بهمن و استاد شهریار، آبان ۱۳۹۴' : 'Archival photo: a Tabriz Metro train on its dedicated bridge between 29 Bahman and Ostad Shahriar, October 2015'}
+        sizes="(min-width: 1080px) 760px, 100vw"
+      >
+        <span slot="caption">
+          <span class="photo-essay__date">{dateLabel}</span>
+          {fa
+            ? 'قطار خط یک روی پل اختصاصی میان ۲۹ بهمن و استاد شهریار'
+            : 'A Line 1 train on the dedicated viaduct between 29 Bahman and Ostad Shahriar'}
+          <span class="photo-essay__credit">AmirAK · CC BY-SA 4.0 · Wikimedia Commons</span>
+        </span>
+      </Photo>
+
+      <Photo
+        class="photo-essay__side"
+        id="tabriz-metro-ostad-shahriar-station-2015"
+        group="tabriz-metro"
+        width={2560}
+        height={1920}
+        alt={fa ? 'عکس آرشیوی: سکو و سقف طاق‌دار ایستگاه استاد شهریار مترو تبریز، آبان ۱۳۹۴' : 'Archival photo: platform and vaulted ceiling of Ostad Shahriar station, October 2015'}
+        sizes="(min-width: 1080px) 360px, 100vw"
+      >
+        <span slot="caption">
+          <span class="photo-essay__date">{dateLabel}</span>
+          {fa ? 'سکوی ایستگاه استاد شهریار' : 'Platform of Ostad Shahriar station'}
+        </span>
+      </Photo>
+
+      <Photo
+        class="photo-essay__side"
+        id="tabriz-metro-interior-2015"
+        group="tabriz-metro"
+        width={2243}
+        height={1682}
+        alt={fa ? 'عکس آرشیوی: داخل واگن مترو تبریز با صندلی‌های آبی، آبان ۱۳۹۴' : 'Archival photo: interior of a Tabriz Metro carriage with blue seats, October 2015'}
+        sizes="(min-width: 1080px) 360px, 100vw"
+      >
+        <span slot="caption">
+          <span class="photo-essay__date">{dateLabel}</span>
+          {fa ? 'داخل واگن خط یک' : 'Inside a Line 1 carriage'}
+        </span>
+      </Photo>
+    </div>
+
+    <div class="photo-essay__foot reveal">
+      <p>
+        <Icon name="info" size={15} />
+        <span>{m.hero.archiveNote}</span>
+      </p>
+      <a href={pagePath(lang, 'credits')} class="photo-essay__link">
+        {m.line.credits}
+        <Icon name="chevron" size={15} />
+      </a>
+    </div>
+  </div>
+</section>

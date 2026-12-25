@@ -1,0 +1,52 @@
+---
+/**
+ * City band: real archival photos of Saat Tower and the Blue Mosque of Tabriz
+ * (Ehsanurmia, Neeku Shamekhi; CC BY-SA 4.0), captions always visible.
+ */
+import Photo from '@/components/shared/Photo.astro';
+import { getContent } from '@/i18n';
+import type { Lang } from '@/utils/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const m = getContent(lang).media;
+---
+
+<section class="section city-band" aria-labelledby="city-band-title">
+  <div class="container">
+    <div class="city-band__grid">
+      <Photo
+        class="city-band__saat"
+        id="tabriz-saat-tower-2014"
+        group="tabriz-architecture"
+        width={4608}
+        height={3456}
+        widths={[640, 960, 1440, 1920]}
+        alt={fa ? 'عکس آرشیوی: برج ساعت شهرداری تبریز و میدان ساعت، اردیبهشت ۱۳۹۳' : 'Archival photo: Saat Tower (Tabriz Municipality Palace) and Saat Square, May 2014'}
+        sizes="(min-width: 1080px) 760px, 100vw"
+        caption={m.city.saatCaption}
+      />
+
+      <div class="city-band__copy">
+        <span class="eyebrow">{m.city.label}</span>
+        <h2 id="city-band-title">{m.city.title}</h2>
+        <p>{m.city.body}</p>
+      </div>
+
+      <Photo
+        class="city-band__mosque"
+        id="tabriz-blue-mosque-2012"
+        group="tabriz-architecture"
+        width={1063}
+        height={1600}
+        widths={[640, 960]}
+        alt={fa ? 'عکس آرشیوی: سر در و کاشی‌کاری مسجد کبود تبریز، فروردین ۱۳۹۱' : 'Archival photo: portal and tilework of the Blue Mosque of Tabriz, March 2012'}
+        sizes="(min-width: 1080px) 280px, 60vw"
+        caption={m.city.mosqueCaption}
+      />
+    </div>
+  </div>
+</section>

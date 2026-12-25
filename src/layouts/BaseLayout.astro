@@ -2,6 +2,7 @@
 import '@/styles/global.css';
 import '@/styles/showcase.css';
 import '@/styles/art.css';
+import '@/styles/media.css';
 import Header from '@/components/layout/Header.astro';
 import Footer from '@/components/layout/Footer.astro';
 import { SITE } from '@/config/site';
@@ -65,6 +66,18 @@ const fullTitle = title.includes(c.brand) ? title : `${title} | ${c.brand}`;
     <link rel="preload" href="/fonts/vazirmatn/Vazirmatn-Regular.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="/fonts/vazirmatn/Vazirmatn-Bold.ttf" as="font" type="font/ttf" crossorigin />
     {lang === 'en' && <link rel="preload" href="/fonts/manrope/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />}
+    {
+      page === 'home' && (
+        <link
+          rel="preload"
+          as="image"
+          type="image/avif"
+          imagesrcset="/media/photos/tabriz-metro/tabriz-metro-khayam-2018-640.avif 640w, /media/photos/tabriz-metro/tabriz-metro-khayam-2018-960.avif 960w, /media/photos/tabriz-metro/tabriz-metro-khayam-2018-1440.avif 1440w, /media/photos/tabriz-metro/tabriz-metro-khayam-2018-1920.avif 1920w"
+          imagesizes="100vw"
+          fetchpriority="high"
+        />
+      )
+    }
     <script is:inline src="/scripts/theme-init.js"></script>
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>

@@ -1,12 +1,51 @@
 ---
+/**
+ * Inner-page head. Optional archival photo banner (`photo`) behind the title,
+ * credited on-page. Without it, the plain route-line head is used.
+ */
+interface PhotoBanner {
+  id: string;
+  group: 'tabriz-metro' | 'tabriz-architecture';
+  alt: string;
+  credit: string;
+  width: number;
+  height: number;
+  widths?: number[];
+}
 interface Props {
   title: string;
   intro?: string;
   eyebrow?: string;
+  photo?: PhotoBanner;
 }
-const { title, intro, eyebrow } = Astro.props;
+const { title, intro, eyebrow, photo } = Astro.props;
+const base = photo ? `/media/photos/${photo.group}/${photo.id}` : '';
+const widths = photo ? (photo.widths ?? [640, 960, 1440, 1920]).filter((w) => w <= photo.width) : [];
+const srcset = (ext: string) => widths.map((w) => `${base}-${w}.${ext} ${w}w`).join(', ');
+const fallback = photo ? `${base}-${Math.max(...widths.filter((w) => w <= 1440))}.jpg` : '';
 ---
-<section class="page-head">
+
+<section class:list={['page-head', { 'page-head--photo': photo }]}>
+  {
+    photo && (
+      <div class="page-head__photo" aria-hidden="true">
+        <picture>
+          <source type="image/avif" srcset={srcset('avif')} sizes="100vw" />
+          <source type="image/webp" srcset={srcset('webp')} sizes="100vw" />
+          <img
+            src={fallback}
+            srcset={srcset('jpg')}
+            sizes="100vw"
+            alt=""
+            width={photo.width}
+            height={photo.height}
+            loading="eager"
+            decoding="async"
+          />
+        </picture>
+      </div>
+    )
+  }
   <div class="container">
     <div class="page-head__inner">
       <slot name="breadcrumbs" />
@@ -16,4 +55,11 @@ const { title, intro, eyebrow } = Astro.props;
       <slot />
     </div>
   </div>
+  {
+    photo && (
+      <p class="page-head__credit">
+        <span>{photo.credit}</span>
+      </p>
+    )
+  }
 </section>

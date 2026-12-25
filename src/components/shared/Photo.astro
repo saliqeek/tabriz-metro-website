@@ -1,0 +1,49 @@
+---
+/**
+ * Documentary photograph with a responsive, self-hosted picture set.
+ * Source: public/media/photos/<group>/<id>-<width>.<avif|webp|jpg>.
+ * The manifest (src/data/media-assets.json) holds the license and alt text.
+ */
+interface Props {
+  id: string;
+  group: 'tabriz-metro' | 'tabriz-architecture';
+  alt: string;
+  widths?: number[];
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+  /** Caption shown under the photo (visible text). */
+  caption?: string;
+  /** Intrinsic size of the source photo, used for aspect-ratio reservation. */
+  width?: number;
+  height?: number;
+}
+const {
+  id, group, alt, widths = [640, 960, 1440, 1920], sizes = '100vw',
+  eager = false, class: className, caption, width = 1920, height = 1080,
+} = Astro.props;
+const base = `/media/photos/${group}/${id}`;
+const eligible = widths.filter((w) => w <= width);
+const srcset = (ext: string) => eligible.map((w) => `${base}-${w}.${ext} ${w}w`).join(', ');
+const fallback = `${base}-${Math.max(...eligible.filter((w) => w <= 1440))}.jpg`;
+const hasCaption = Astro.slots.has('caption');
+---
+
+<figure class:list={['photo', className]} style={`--photo-ratio:${width} / ${height}`}>
+  <picture>
+    <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
+    <source type="image/webp" srcset={srcset('webp')} sizes={sizes} />
+    <img
+      src={fallback}
+      srcset={srcset('jpg')}
+      sizes={sizes}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding={eager ? 'sync' : 'async'}
+      fetchpriority={eager ? 'high' : 'auto'}
+    />
+  </picture>
+  {hasCaption ? <figcaption><slot name="caption" /></figcaption> : caption && <figcaption>{caption}</figcaption>}
+</figure>

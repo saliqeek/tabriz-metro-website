@@ -44,3 +44,7 @@ Date: 2026-12-25 · Baseline commit inspected: `a2e61d2` (main) · Stack: Astro 
 - Keep the mobile hero composition self-contained above the fold: compact scene, readable H1, both CTAs, and the phone framed lower in the scene.
 - Replace repeated card grids with editorial chapter styling: route line markers between sections, asymmetric grids, numbered chapters and a shared "line" motif.
 - Rework demos visually (instrument-panel headers, route-style result panels, explicit next-service-day empty states) without changing their logic or hooks.
+
+## V3 follow-up (2026-12-25)
+
+V2 shipped the SVG architectural scene. V3 replaced the imagined scene with verified, freely licensed documentary photographs (7 from Wikimedia Commons, CC BY-SA 4.0): a photo-first hero (Khayam 2018), a dated photo essay and city band on the home page, credited photo banners on inner pages, and a public credits page. No video was used because no free-licensed Tabriz Metro video exists. See `DESIGN-DECISIONS.md`, `RESOURCE-REGISTER.md`, `docs/VISUAL-CONTENT-STRATEGY.md`, `docs/CONTENT-GAPS.md` and `docs/VISUAL-QA-REPORT.md` (measured matrix: 72 width × page combos, 0 overflow/errors/broken photos).

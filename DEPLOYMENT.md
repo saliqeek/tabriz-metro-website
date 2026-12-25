@@ -28,6 +28,13 @@ Create the empty repository `saliqeek/tabriz-metro-website` on GitHub first (no 
 
 `public/_headers` supplies a Content-Security-Policy and other security headers. Verify them after the first deploy: `curl -I https://<your-url>/`. If the CSP blocks anything, adjust the single header line rather than removing the policy.
 
+## V3 media notes for deploy
+
+- `dist/media/photos/` (~9.4 MB, 81 files) must be uploaded with the rest of `dist/`; `public/_headers` adds `Cache-Control: public, max-age=604800` for `/media/*` (file names are not content-hashed).
+- CSP already allows the photos: they are self-hosted under `img-src 'self' data:`. The hero preload uses a same-origin AVIF srcset, also allowed.
+- New pages after deploy: `/credits/` and `/en/credits/`. Check they render, that the sitemap lists them, and that a photo loads at `/media/photos/tabriz-metro/tabriz-metro-khayam-2018-1440.avif`.
+- Source originals are not needed for deploy; only the derivatives in `public/media/photos/` are.
+
 `public/robots.txt` contains the default Sitemap URL. Replace the host with your production host before the first production deploy, or keep the `SITE_URL` default in `astro.config.mjs` and `robots.txt` in sync.
 
 ### Manual dashboard alternative
