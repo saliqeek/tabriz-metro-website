@@ -1,0 +1,27 @@
+{
+  "name": "tabriz-metro-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Official product website for the independent Tabriz Metro Android app.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "sync:data": "node scripts/sync-data.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@playwright/test": "^1.66.1",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2"
+  }
+}

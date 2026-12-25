@@ -1,0 +1,28 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# test artifacts
+test-results/
+playwright-report/
+lighthouse-report/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# local copies of the Android source repo
+.android-repo/
+
+# Desktop tooling metadata
+.freebuff/
+.cloud-attachments/
