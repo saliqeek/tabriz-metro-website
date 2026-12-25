@@ -1,0 +1,49 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/shared/Icon.astro';
+import PageHead from '@/components/shared/PageHead.astro';
+import Breadcrumbs from '@/components/shared/Breadcrumbs.astro';
+import FaqList from '@/components/faq/FaqList.astro';
+import { getContent } from '@/i18n';
+import { pagePath, type Lang } from '@/utils/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = getContent(lang).common;
+const meta = getContent(lang).meta.faq;
+const p = getContent(lang).pages.faq;
+const items = getContent(lang).faq;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+<BaseLayout lang={lang} page="faq" title={meta.title} description={meta.description} canonicalPath={pagePath(lang, 'faq')} jsonLd={jsonLd}>
+  <PageHead title={p.title} intro={p.intro}>
+    <Breadcrumbs slot="breadcrumbs" lang={lang} items={[{ label: c.nav.about, href: pagePath(lang, 'about') }, { label: 'FAQ' }]} />
+  </PageHead>
+
+  <section class="section">
+    <div class="container container--narrow">
+      <FaqList items={items} lang={lang} />
+      <div class="card card--soft" style="margin-top: var(--sp-7); display: flex; gap: var(--sp-4); align-items: center; flex-wrap: wrap; justify-content: space-between">
+        <div>
+          <h2 style="font-size: var(--fs-h3)">{p.stillTitle}</h2>
+          <p class="muted" style="margin-top: 0.25rem">{p.stillBody}</p>
+        </div>
+        <a href={pagePath(lang, 'support')} class="btn btn--primary">
+          {p.stillCta}
+          <Icon name="chevron" size={16} />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

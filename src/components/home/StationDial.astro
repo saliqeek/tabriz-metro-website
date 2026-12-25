@@ -1,0 +1,154 @@
+---
+/**
+ * The 18-station clock: the site's signature graphic turned into an instrument.
+ * Each tick is a real station button; a hand turns to the selected station and
+ * the centre hub shows its names. Data comes from the line snapshot only.
+ */
+import { stations } from '@/data/line';
+import { getContent, num } from '@/i18n';
+import { stationPath, type Lang } from '@/utils/routes';
+import Icon from '@/components/shared/Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const s = getContent(lang).showcase.dial;
+const first = stations[0]!;
+const orderText = (n: number) => s.order.replace('{n}', num(n, lang));
+---
+
+<section class="section dial-section" aria-labelledby="dial-title">
+  <div class="container">
+    <div class="dial-layout" data-dial-scope>
+      <div class="dial-copy">
+        <span class="eyebrow">{s.eyebrow}</span>
+        <h2 id="dial-title">{s.title}</h2>
+        <p class="dial-copy__lead">{s.subtitle}</p>
+        <ul class="dial-facts">
+          <li><span class="dial-facts__icon"><Icon name="clock" size={16} /></span>{s.factClockwise}</li>
+          <li><span class="dial-facts__icon"><Icon name="route" size={16} /></span>{s.factHub}</li>
+          <li><span class="dial-facts__icon"><Icon name="spark" size={16} /></span>{s.factAuto}</li>
+        </ul>
+        <div class="dial-actions">
+          <button type="button" class="btn btn--secondary btn--sm" data-dial-prev>
+            <Icon name="arrow-start" size={15} />
+            {s.prev}
+          </button>
+          <button type="button" class="btn btn--secondary btn--sm" data-dial-next>
+            {s.next}
+            <Icon name="arrow-end" size={15} />
+          </button>
+          <a href={stationPath(lang, first.id)} class="btn btn--primary btn--sm" data-dial-link>
+            {s.open}
+            <Icon name="chevron" size={15} />
+          </a>
+        </div>
+        <p class="note">
+          {
+            fa
+              ? 'این نمایش از داده ثابت ایستگاه‌ها ساخته شده است؛ جای قطار زنده را نشان نمی‌دهد.'
+              : 'This display is built from static station data; it does not show live train positions.'
+          }
+        </p>
+      </div>
+
+      <div
+        class="dial reveal"
+        data-station-dial
+        data-order={s.order}
+        data-hub={s.hub}
+        data-play-label={s.play}
+        data-pause-label={s.pause}
+        data-station-label={s.stationLabel}
+      >
+        <div class="dial__stage">
+          <svg class="dial__art" viewBox="0 0 640 640" aria-hidden="true">
+            <defs>
+              <radialGradient id="dial-halo" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="rgba(54,214,208,0.34)" />
+                <stop offset="0.6" stop-color="rgba(54,214,208,0.06)" />
+                <stop offset="1" stop-color="rgba(54,214,208,0)" />
+              </radialGradient>
+            </defs>
+            <circle cx="320" cy="320" r="316" fill="url(#dial-halo)" />
+            <circle cx="320" cy="320" r="290" fill="none" stroke="rgba(244,247,250,0.14)" stroke-width="1.5" />
+            <circle cx="320" cy="320" r="250" fill="none" stroke="rgba(244,247,250,0.22)" stroke-width="2" />
+            <circle cx="320" cy="320" r="204" fill="none" stroke="rgba(244,247,250,0.14)" stroke-width="1.2" stroke-dasharray="2 10" stroke-linecap="round" />
+            <circle cx="320" cy="320" r="140" fill="none" stroke="rgba(244,247,250,0.16)" stroke-width="1.2" />
+            <rect x="150" y="150" width="340" height="340" rx="10" fill="none" stroke="rgba(244,247,250,0.16)" stroke-width="1.4" />
+            <rect x="150" y="150" width="340" height="340" rx="10" fill="none" stroke="rgba(244,247,250,0.16)" stroke-width="1.4" transform="rotate(45 320 320)" />
+            <rect x="220" y="220" width="200" height="200" rx="6" fill="none" stroke="rgba(255,182,72,0.3)" stroke-width="1.2" transform="rotate(45 320 320)" />
+            <line x1="40" y1="320" x2="600" y2="320" stroke="rgba(244,247,250,0.18)" stroke-width="1.4" />
+            <circle cx="320" cy="320" r="112" fill="rgba(7,19,31,0.72)" stroke="rgba(244,247,250,0.14)" stroke-width="1.2" />
+            {
+              Array.from({ length: 18 }, (_, i) => {
+                const a = (i / 18) * Math.PI * 2 - Math.PI / 2;
+                const r1 = i === 8 ? 210 : 226;
+                return (
+                  <line
+                    x1={320 + Math.cos(a) * r1}
+                    y1={320 + Math.sin(a) * r1}
+                    x2={320 + Math.cos(a) * 250}
+                    y2={320 + Math.sin(a) * 250}
+                    stroke={i % 3 === 0 ? 'rgba(255,182,72,0.78)' : 'rgba(244,247,250,0.45)'}
+                    stroke-width={i % 3 === 0 ? 3 : 2}
+                    stroke-linecap="round"
+                  />
+                );
+              })
+            }
+          </svg>
+
+          <div class="dial__hand" data-dial-hand aria-hidden="true">
+            <span class="dial__hand-tip"></span>
+          </div>
+
+          <div class="dial__hub" aria-live="polite">
+            <span class="dial__index" data-dial-index>{num(1, lang)}</span>
+            <span class="dial__station-label" data-dial-station-label>{s.stationLabel}</span>
+            <strong class="dial__name" data-dial-name>{fa ? first.nameFa : first.nameEn}</strong>
+            <span class="dial__sub" data-dial-sub>{fa ? first.nameEn : first.nameFa}</span>
+            <span class="dial__order" data-dial-order>{orderText(1)}</span>
+          </div>
+
+          {
+            stations.map((st, i) => (
+              <button
+                type="button"
+                class="dial__tick"
+                data-dial-station={i}
+                data-name-fa={st.nameFa}
+                data-name-en={st.nameEn}
+                data-id={st.id}
+                data-hub={st.isHub ? 'true' : 'false'}
+                style={`--a:${(i / stations.length) * 360}deg`}
+                aria-label={
+                  fa
+                    ? `${num(i + 1, lang)}. ${st.nameFa} — ${st.nameEn}${st.isHub ? ' (قطب)' : ''}`
+                    : `${i + 1}. ${st.nameEn} — ${st.nameFa}${st.isHub ? ' (hub)' : ''}`
+                }
+                aria-pressed={i === 0 ? 'true' : 'false'}
+              >
+                <span class="dial__dot" aria-hidden="true"></span>
+              </button>
+            ))
+          }
+
+          <span class="dial__pole dial__pole--top" aria-hidden="true">{fa ? 'ائل گؤلی' : 'Eyl Goli'}</span>
+
+          <button type="button" class="dial__toggle" data-dial-toggle aria-label={s.pause} aria-pressed="false">
+            <Icon name="pause" size={14} class="dial__icon-pause" />
+            <Icon name="play" size={14} class="dial__icon-play" />
+          </button>
+        </div>
+        <p class="dial__hint">{fa ? 'روی هر نشان روی ساعت بزنید' : 'Click any tick on the clock'}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '@/scripts/station-dial.ts';
+</script>

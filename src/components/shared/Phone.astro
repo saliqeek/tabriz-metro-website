@@ -1,0 +1,26 @@
+---
+/** Real Android app screenshot inside a premium phone frame. */
+interface Props {
+  shot: string;
+  alt: string;
+  lang: 'fa' | 'en';
+  theme?: 'light' | 'dark';
+  eager?: boolean;
+  class?: string;
+  width?: number;
+  height?: number;
+}
+const { shot, alt, lang, theme = 'light', eager = false, class: className } = Astro.props;
+const src = `/images/screenshots/${lang}-${theme}-${shot}.webp`;
+---
+<figure class:list={['phone', className]}>
+  <img
+    src={src}
+    alt={alt}
+    width="780"
+    height="1688"
+    loading={eager ? 'eager' : 'lazy'}
+    decoding={eager ? 'sync' : 'async'}
+    fetchpriority={eager ? 'high' : 'auto'}
+  />
+</figure>

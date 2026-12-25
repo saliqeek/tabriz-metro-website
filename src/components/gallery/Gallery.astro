@@ -1,0 +1,72 @@
+---
+/** Screenshot gallery with an accessible <dialog> lightbox. */
+import { getContent } from '@/i18n';
+import type { Lang } from '@/utils/routes';
+import Icon from '@/components/shared/Icon.astro';
+
+interface Props {
+  lang: Lang;
+  shots?: string[];
+  theme?: 'light' | 'dark';
+}
+const { lang, theme = 'light', shots } = Astro.props;
+const fa = lang === 'fa';
+const g = getContent(lang).home.gallery;
+const list = shots ?? ['home', 'map', 'timetable', 'trip', 'stations', 'automations', 'settings', 'about'];
+const captions = g.captions as Record<string, string>;
+const alt = (key: string) =>
+  fa
+    ? `تصویر واقعی صفحه «${captions[key] ?? key}» برنامه مترو تبریز`
+    : `Real screenshot of the Tabriz Metro app: ${captions[key] ?? key}`;
+---
+<div class="gallery" data-gallery>
+  {
+    list.map((key, i) => (
+      <button
+        type="button"
+        class="gallery-item"
+        data-lightbox-open
+        data-src={`/images/screenshots/${lang}-${theme}-${key}.webp`}
+        data-alt={alt(key)}
+        data-title={captions[key] ?? key}
+        aria-label={`${g.open}: ${captions[key] ?? key}`}
+      >
+        <img
+          src={`/images/screenshots/${lang}-${theme}-${key}.webp`}
+          alt={alt(key)}
+          width="780"
+          height="1688"
+          loading={i < 4 ? 'lazy' : 'lazy'}
+          decoding="async"
+        />
+        <span class="gallery-item__label">{captions[key] ?? key}</span>
+      </button>
+    ))
+  }
+
+  <dialog class="lightbox" data-lightbox aria-label={g.title}>
+    <div class="lightbox__inner">
+      <div class="lightbox__bar">
+        <span class="lightbox__title" data-lightbox-title></span>
+        <button type="button" class="icon-btn" data-lightbox-close aria-label={g.close}>
+          <Icon name="close" size={20} />
+        </button>
+      </div>
+      <div class="lightbox__stage">
+        <img data-lightbox-img alt="" width="780" height="1688" />
+      </div>
+      <div class="lightbox__nav">
+        <button type="button" class="icon-btn" data-lightbox-prev aria-label={g.prev}>
+          <Icon name="arrow-start" size={20} />
+        </button>
+        <button type="button" class="icon-btn" data-lightbox-next aria-label={g.next}>
+          <Icon name="arrow-end" size={20} />
+        </button>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  import '@/scripts/gallery.ts';
+</script>

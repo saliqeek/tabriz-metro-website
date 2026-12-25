@@ -1,0 +1,33 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/shared/Icon.astro';
+import { getContent, num } from '@/i18n';
+import { pagePath, type Lang } from '@/utils/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const c = getContent(lang).common;
+const meta = getContent(lang).meta.notFound;
+const p = getContent(lang).pages.notFound;
+const other: Lang = fa ? 'en' : 'fa';
+---
+<BaseLayout lang={lang} page="home" title={meta.title} description={meta.description} canonicalPath={fa ? '/404/' : '/en/404/'} noindex>
+  <section class="section">
+    <div class="container container--narrow" style="text-align: center; padding-block: var(--sp-8)">
+      <p style="font-family: var(--font-en); font-size: clamp(4rem, 12vw, 8rem); font-weight: 800; color: var(--primary); line-height: 1">404</p>
+      <h1 style="font-size: var(--fs-h2); margin-top: var(--sp-4)">{p.title}</h1>
+      <p class="lead" style="margin-top: var(--sp-3)">{p.body}</p>
+      <div class="cluster" style="justify-content: center; margin-top: var(--sp-6)">
+        <a href={pagePath(lang, 'home')} class="btn btn--primary">{p.home}</a>
+        <a href={pagePath(lang, 'stations')} class="btn btn--secondary">{p.stations}</a>
+        <a href={pagePath(other, 'home')} class="btn btn--ghost" hreflang={other}>
+          <Icon name="globe" size={16} />
+          {other === 'fa' ? 'فارسی' : 'English'}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

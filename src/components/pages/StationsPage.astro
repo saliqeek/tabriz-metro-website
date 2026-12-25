@@ -1,0 +1,93 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/shared/Icon.astro';
+import PageHead from '@/components/shared/PageHead.astro';
+import Breadcrumbs from '@/components/shared/Breadcrumbs.astro';
+import { stations } from '@/data/line';
+import { getContent, num } from '@/i18n';
+import { pagePath, stationPath, type Lang } from '@/utils/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const c = getContent(lang).common;
+const meta = getContent(lang).meta.stations;
+const p = getContent(lang).pages.stations;
+
+const items = stations.map((s) => ({
+  ...s,
+  primary: fa ? s.nameFa : s.nameEn,
+  secondary: fa ? s.nameEn : s.nameFa,
+  order: s.index + 1,
+}));
+const sorted = [...items].sort((a, b) => a.primary.localeCompare(b.primary, fa ? 'fa' : 'en'));
+---
+<BaseLayout lang={lang} page="stations" title={meta.title} description={meta.description} canonicalPath={pagePath(lang, 'stations')}>
+  <PageHead title={p.title} intro={p.intro}>
+    <Breadcrumbs slot="breadcrumbs" lang={lang} items={[{ label: c.nav.stations }]} />
+  </PageHead>
+
+  <section class="section">
+    <div class="container" data-stations-explorer>
+      <div class="explorer-controls">
+        <div class="field">
+          <label for="stations-search">{p.searchLabel}</label>
+          <div class="search-box">
+            <Icon name="search" size={18} />
+            <input
+              id="stations-search"
+              type="search"
+              data-stations-search
+              placeholder={p.searchPlaceholder}
+              autocomplete="off"
+              spellcheck="false"
+              aria-describedby="stations-search-note"
+            />
+          </div>
+          <span class="field__hint" id="stations-search-note">{p.searchNote}</span>
+        </div>
+        <div class="field">
+          <span class="field__label" id="stations-filter-label">{p.filterLabel}</span>
+          <div class="segmented" role="group" aria-labelledby="stations-filter-label">
+            <button type="button" data-stations-filter="all" aria-pressed="true">{p.filterAll}</button>
+            <button type="button" data-stations-filter="to-noor" aria-pressed="false">{p.filterToNoor}</button>
+            <button type="button" data-stations-filter="to-eyl-goli" aria-pressed="false">{p.filterToEylGoli}</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="note" aria-live="polite" style="margin-bottom: var(--sp-4)">
+        <span data-stations-count>{num(items.length, lang)}</span> {p.results}
+      </p>
+
+      <h2 class="sr-only">{p.listTitle}</h2>
+      <ul class="station-list">
+        {
+          sorted.map((s) => (
+            <li data-station-item data-index={s.index} data-name-fa={s.nameFa} data-name-en={s.nameEn}>
+              <a class="station-card" href={stationPath(lang, s.id)}>
+                <span class="station-card__idx">{num(s.index + 1, lang)}</span>
+                <span class="station-card__names">
+                  <span class="station-card__fa" style={fa ? '' : 'font-family: var(--font-en)'}>{s.nameFa}</span>
+                  <span class="station-card__en">{s.nameEn}</span>
+                </span>
+                {s.isHub && <span class="chip chip--primary">{p.hubBadge}</span>}
+              </a>
+            </li>
+          ))
+        }
+        <li class="empty-state" data-stations-empty hidden>{p.noResults}</li>
+      </ul>
+
+      <p class="info-box info-box--neutral" style="margin-top: var(--sp-6)">
+        {c.common.source}: {fa ? 'پوسترهای منتشرشده خط یک (مهر ۱۴۰۴)' : 'published Line 1 posters (Mehr 1404)'}
+      </p>
+    </div>
+  </section>
+
+  <script>
+    import '@/scripts/stations-explorer.ts';
+  </script>
+</BaseLayout>

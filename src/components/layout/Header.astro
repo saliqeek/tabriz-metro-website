@@ -1,0 +1,123 @@
+---
+import Icon from '@/components/shared/Icon.astro';
+import { SITE } from '@/config/site';
+import { getContent } from '@/i18n';
+import { pagePath, alternatePath, type Lang, type PageKey } from '@/utils/routes';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+  slug?: string;
+  currentPath: string;
+}
+const { lang, page, slug, currentPath } = Astro.props;
+const c = getContent(lang).common;
+const t = c.nav;
+const fa = lang === 'fa';
+const alt = alternatePath(lang, page, slug);
+
+const items: { key: PageKey | 'line'; label: string; href: string }[] = [
+  { key: 'home', label: t.home, href: pagePath(lang, 'home') },
+  { key: 'features', label: t.features, href: pagePath(lang, 'features') },
+  { key: 'line', label: t.line, href: `${pagePath(lang, 'home')}#line` },
+  { key: 'stations', label: t.stations, href: pagePath(lang, 'stations') },
+  { key: 'schedule', label: t.schedule, href: pagePath(lang, 'schedule') },
+  { key: 'howItWorks', label: t.howItWorks, href: pagePath(lang, 'howItWorks') },
+  { key: 'about', label: t.about, href: pagePath(lang, 'about') },
+];
+void SITE;
+
+function isCurrent(key: PageKey | 'line') {
+  if (key === 'line' || key === 'home') return page === 'home' && key === 'home';
+  if (key === 'stations') return page === 'stations';
+  return page === key;
+}
+---
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a href={pagePath(lang, 'home')} class="brand" aria-label={fa ? 'مترو تبریز — صفحه اصلی' : 'Tabriz Metro — home'}>
+      <img src="/images/brand/logo-navy-1024.png" alt="" class="brand__logo" width="40" height="40" />
+      <span class="brand__text">
+        <span class="brand__name">{c.brand}</span>
+        <span class="brand__sub">{c.brandSub}</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label={t.primaryNav}>
+      <ul>
+        {
+          items.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.key) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a
+        href={alt}
+        class="icon-btn lang-link"
+        aria-label={t.switchLanguage}
+        title={t.switchLanguage}
+        hreflang={fa ? 'en' : 'fa'}
+        data-lang-switch
+      >
+        <Icon name="globe" size={18} />
+        <span>{fa ? 'EN' : 'فا'}</span>
+      </a>
+      <button
+        type="button"
+        class="icon-btn"
+        data-theme-toggle
+        aria-label={t.themeToggle}
+        title={t.themeToggle}
+        data-label-light={t.themeLight}
+        data-label-dark={t.themeDark}
+      >
+        <Icon name="moon" size={18} class="theme-icon-moon" />
+        <Icon name="sun" size={18} class="theme-icon-sun" />
+      </button>
+      <a href={pagePath(lang, 'download')} class="btn btn--primary btn--sm header-cta">
+        <Icon name="download" size={16} />
+        {t.download}
+      </a>
+      <button
+        type="button"
+        class="icon-btn menu-toggle"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label={t.openMenu}
+        data-label-open={t.openMenu}
+        data-label-close={t.closeMenu}
+      >
+        <Icon name="menu" size={22} />
+      </button>
+    </div>
+  </div>
+  <div class="header-progress" aria-hidden="true" data-header-progress></div>
+
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu data-open="false">
+    <nav class="container" aria-label={t.primaryNav}>
+      <ul>
+        {
+          items.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.key) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href={pagePath(lang, 'download')} class="btn btn--primary btn--block">
+        <Icon name="download" size={18} />
+        {t.download}
+      </a>
+    </nav>
+  </div>
+</header>

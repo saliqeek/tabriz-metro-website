@@ -1,0 +1,81 @@
+---
+import '@/styles/global.css';
+import '@/styles/showcase.css';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import { SITE } from '@/config/site';
+import { getContent } from '@/i18n';
+import { pagePath, alternatePath, type Lang, type PageKey } from '@/utils/routes';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+  title: string;
+  description: string;
+  slug?: string;
+  canonicalPath?: string;
+  image?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+const { lang, page, title, description, slug, canonicalPath, image, noindex = false, jsonLd } = Astro.props;
+const c = getContent(lang).common;
+const site = Astro.site ?? new URL('https://tabriz-metro-website.pages.dev');
+const path = canonicalPath ?? Astro.url.pathname;
+const canonical = new URL(path, site).toString();
+const altUrl = new URL(alternatePath(lang, page, slug), site).toString();
+const faUrl = new URL(pagePath('fa', page) === '/' ? '/' : page === 'stations' && slug ? `/stations/${slug}/` : pagePath('fa', page), site).toString();
+const enUrl = new URL(page === 'stations' && slug ? `/en/stations/${slug}/` : pagePath('en', page), site).toString();
+const ogImage = new URL(image ?? '/images/og-cover.png', site).toString();
+const fullTitle = title.includes(c.brand) ? title : `${title} | ${c.brand}`;
+---
+<!doctype html>
+<html lang={c.htmlLang} dir={c.dir} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="alternate" hreflang="fa-IR" href={faUrl} />}
+    {!noindex && <link rel="alternate" hreflang="en" href={enUrl} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={faUrl} />}
+    <link rel="alternate" hreflang={lang === 'fa' ? 'en' : 'fa'} href={altUrl} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+    <meta name="theme-color" content="#0b5f66" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#07131f" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/png" href="/images/brand/logo-196.png" />
+    <link rel="apple-touch-icon" href="/images/brand/logo-navy-1024.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={c.brand} />
+    <meta property="og:locale" content={lang === 'fa' ? 'fa_IR' : 'en_US'} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="preload" href="/fonts/vazirmatn/Vazirmatn-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/vazirmatn/Vazirmatn-Bold.ttf" as="font" type="font/ttf" crossorigin />
+    {lang === 'en' && <link rel="preload" href="/fonts/manrope/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />}
+    <script is:inline src="/scripts/theme-init.js"></script>
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{c.skipToContent}</a>
+    <Header lang={lang} page={page} slug={slug} currentPath={path} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <script>
+      import '@/scripts/ui.ts';
+    </script>
+  </body>
+</html>

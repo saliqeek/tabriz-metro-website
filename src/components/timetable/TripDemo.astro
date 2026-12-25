@@ -1,0 +1,102 @@
+---
+/** Browser demo of the trip planner. */
+import { stations } from '@/data/line';
+import { getContent, num } from '@/i18n';
+import type { Lang } from '@/utils/routes';
+import Icon from '@/components/shared/Icon.astro';
+
+interface Props {
+  lang: Lang;
+  initialOrigin?: string;
+  initialDestination?: string;
+  presetWalk?: number;
+}
+const { lang, initialOrigin = 'eyl-goli', initialDestination = 'meydan-saat', presetWalk = 0 } = Astro.props;
+const fa = lang === 'fa';
+const c = getContent(lang).common.common;
+const pl = getContent(lang).home.planner;
+const name = (s: { nameFa: string; nameEn: string }) => (fa ? s.nameFa : s.nameEn);
+---
+<div
+  class="demo-shell"
+  data-trip-demo
+  data-invalid-same={pl.invalidSame}
+  data-no-service={pl.noService}
+  data-empty={fa ? 'در حال بارگذاری داده زمان‌بندی…' : 'Loading timetable data…'}
+  data-dir-to-noor={c.towardsNoor}
+  data-dir-to-eyl={c.towardsEylGoli}
+  data-label-stops={pl.stops}
+  data-label-wait={pl.wait}
+  data-label-ride={pl.ride}
+  data-label-arrival={pl.arrival}
+  data-label-depart={pl.depart}
+  data-label-total={pl.total}
+  data-label-min={fa ? 'دقیقه' : 'min'}
+  data-label-direction={pl.direction}
+>
+  <div class="demo-head">
+    <span class="demo-head__title">
+      <Icon name="compass" size={18} />
+      {pl.title}
+    </span>
+    <span class="chip chip--primary">{c.demo}</span>
+  </div>
+  <div class="demo-body">
+    <form class="stack" style="gap: 0.9rem" novalidate>
+      <div class="demo-grid">
+        <div class="field">
+          <label for="trip-origin">{pl.origin}</label>
+          <select id="trip-origin" data-trip-origin>
+            {
+              stations.map((s) => (
+                <option value={s.id} selected={s.id === initialOrigin}>
+                  {num(s.index + 1, lang)} · {name(s)}
+                </option>
+              ))
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="trip-destination">{pl.destination}</label>
+          <select id="trip-destination" data-trip-destination>
+            {
+              stations.map((s) => (
+                <option value={s.id} selected={s.id === initialDestination}>
+                  {num(s.index + 1, lang)} · {name(s)}
+                </option>
+              ))
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="trip-type">{pl.scheduleType}</label>
+          <select id="trip-type" data-trip-type>
+            <option value="weekday">{c.weekday}</option>
+            <option value="holiday">{c.holiday}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="trip-walk">{pl.walkLabel}</label>
+          <input id="trip-walk" data-trip-walk type="number" min="0" max="120" step="1" value={presetWalk} inputmode="numeric" />
+          <span class="field__hint">{pl.walkHint}</span>
+        </div>
+      </div>
+      <div class="cluster">
+        <button type="submit" class="btn btn--primary btn--sm">
+          <Icon name="route" size={16} />
+          {pl.calculate}
+        </button>
+        <span class="note">{c.estimateNote}</span>
+      </div>
+    </form>
+    <div class="demo-error" data-trip-error role="alert"></div>
+    <div style="margin-top: 1rem" data-trip-result aria-live="polite">
+      <div class="result-empty">{fa ? 'در حال بارگذاری داده زمان‌بندی…' : 'Loading timetable data…'}</div>
+    </div>
+    <p class="note" style="margin-top: 1rem">{pl.assumptions}</p>
+  </div>
+</div>
+
+<script>
+  import '@/scripts/trip-demo.ts';
+</script>

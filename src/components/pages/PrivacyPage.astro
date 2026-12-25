@@ -1,0 +1,80 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/shared/Icon.astro';
+import PageHead from '@/components/shared/PageHead.astro';
+import Breadcrumbs from '@/components/shared/Breadcrumbs.astro';
+import { SITE } from '@/config/site';
+import { getContent } from '@/i18n';
+import { pagePath, type Lang } from '@/utils/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const c = getContent(lang).common;
+const meta = getContent(lang).meta.privacy;
+const p = getContent(lang).pages.privacy;
+const a = p.app;
+const w = p.website;
+---
+<BaseLayout lang={lang} page="privacy" title={meta.title} description={meta.description} canonicalPath={pagePath(lang, 'privacy')}>
+  <PageHead title={p.title} intro={p.intro}>
+    <Breadcrumbs slot="breadcrumbs" lang={lang} items={[{ label: fa ? 'حریم خصوصی' : 'Privacy' }]} />
+    <p class="note" style="margin-top: var(--sp-4)">{p.updatedLabel}: {p.updated}</p>
+  </PageHead>
+
+  <section class="section">
+    <div class="container container--narrow prose">
+      <h2 id="app" style="margin-top: 0">{a.title}</h2>
+      <p class="info-box info-box--neutral">{a.source}</p>
+
+      <h3>{a.summaryTitle}</h3>
+      <ul>
+        {a.summary.map((item) => <li>{item}</li>)}
+      </ul>
+
+      <h3>{a.storedTitle}</h3>
+      <ul>
+        {a.stored.map((item) => <li>{item}</li>)}
+      </ul>
+      <p>{a.storedNote}</p>
+
+      <h3>{a.locationTitle}</h3>
+      <p>{a.location}</p>
+
+      <h3>{a.networkTitle}</h3>
+      <ul>
+        {a.network.map((item) => <li>{item}</li>)}
+      </ul>
+
+      <h3>{a.noTitle}</h3>
+      <ul>
+        {a.no.map((item) => <li>{item}</li>)}
+      </ul>
+
+      <h2 id="website">{w.title}</h2>
+      <p>{w.body}</p>
+      <h3>{w.localTitle}</h3>
+      <p>{w.local}</p>
+      <h3>{w.infraTitle}</h3>
+      <p>{w.infra}</p>
+      <p class="info-box info-box--neutral">{w.noCookies}</p>
+
+      <h2>{p.contactTitle}</h2>
+      <p>
+        {p.contact} <a href={`mailto:${SITE.supportEmail}`} class="ltr-num" style="direction: ltr">{SITE.supportEmail}</a>
+      </p>
+      <p>
+        <a href={`${SITE.appRepo}/blob/main/PRIVACY.md`} target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--sm">
+          <Icon name="external" size={15} />
+          {p.sourceLink}
+        </a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // (no client behaviour on this page)
+</script>

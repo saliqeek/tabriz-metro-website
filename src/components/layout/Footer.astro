@@ -1,0 +1,109 @@
+---
+import Icon from '@/components/shared/Icon.astro';
+import { SITE } from '@/config/site';
+import { getContent } from '@/i18n';
+import { pagePath, type Lang, type PageKey } from '@/utils/routes';
+import { num } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = getContent(lang).common;
+const f = c.footer;
+const t = c.common;
+const fa = lang === 'fa';
+const year = new Date().getFullYear();
+
+const productLinks: { key: PageKey; label: string }[] = [
+  { key: 'features', label: c.nav.features },
+  { key: 'download', label: c.nav.download },
+  { key: 'howItWorks', label: c.nav.howItWorks },
+  { key: 'about', label: c.nav.about },
+];
+const exploreLinks: { key: PageKey; label: string }[] = [
+  { key: 'stations', label: c.nav.stations },
+  { key: 'schedule', label: c.nav.schedule },
+  { key: 'features', label: c.nav.features },
+];
+const helpLinks: { key: PageKey; label: string }[] = [
+  { key: 'support', label: fa ? 'پشتیبانی' : 'Support' },
+  { key: 'faq', label: fa ? 'پرسش‌های پرتکرار' : 'FAQ' },
+  { key: 'privacy', label: fa ? 'حریم خصوصی' : 'Privacy' },
+];
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href={pagePath(lang, 'home')} class="brand">
+          <img src="/images/brand/logo-navy-1024.png" alt="" class="brand__logo" width="40" height="40" />
+          <span class="brand__text">
+            <span class="brand__name">{c.brand}</span>
+            <span class="brand__sub">{c.brandSub}</span>
+          </span>
+        </a>
+        <p>{f.tagline}</p>
+        <p class="note" style="margin-top: 0.75rem">
+          {f.appVersion}: <strong class="ltr-num">{SITE.observedLatestRelease}</strong> · <span class="ltr-num">{SITE.observedLatestReleaseDate}</span>
+        </p>
+      </div>
+
+      <nav class="footer-col" aria-label={f.product}>
+        <h2>{f.product}</h2>
+        <ul>
+          {productLinks.map((l) => <li><a href={pagePath(lang, l.key)}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label={f.explore}>
+        <h2>{f.explore}</h2>
+        <ul>
+          <li><a href={pagePath(lang, 'stations')}>{c.nav.stations}</a></li>
+          <li><a href={pagePath(lang, 'schedule')}>{c.nav.schedule}</a></li>
+          <li><a href={`${pagePath(lang, 'home')}#line`}>{c.nav.line}</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label={f.help}>
+        <h2>{f.help}</h2>
+        <ul>
+          {helpLinks.map((l) => <li><a href={pagePath(lang, l.key)}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label={f.legal}>
+        <h2>{f.legal}</h2>
+        <ul>
+          <li>
+            <a href={SITE.releasesLatest} target="_blank" rel="noopener noreferrer">
+              {t.githubReleases}
+            </a>
+          </li>
+          <li>
+            <a href={SITE.appRepo} target="_blank" rel="noopener noreferrer">{f.sourceCode}</a>
+          </li>
+          <li>
+            <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-wordmark" aria-hidden="true">
+      <span>{fa ? 'مترو تبریز' : 'TABRIZ METRO'}</span>
+    </div>
+
+    <div class="footer-bottom">
+      <p>{f.independent}</p>
+      <p>
+        {f.osm} · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>
+        · {f.fontLicense}
+        · <a href="/fonts/vazirmatn/OFL.txt">{fa ? 'متن مجوز' : 'Licence text'}</a>
+      </p>
+      <p>
+        © {num(year, lang)} {c.brand} · {f.rights} · {f.madeIn}
+      </p>
+    </div>
+  </div>
+</footer>

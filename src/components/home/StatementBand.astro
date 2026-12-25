@@ -1,0 +1,64 @@
+---
+/** Full-bleed dark chapter break with two counter-scrolling station marquees. */
+import { stations } from '@/data/line';
+import { getContent } from '@/i18n';
+import { pagePath, type Lang } from '@/utils/routes';
+import Icon from '@/components/shared/Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const s = getContent(lang).showcase.statement;
+const lineDir = fa ? 'rtl' : 'ltr';
+const namesA = stations.map((st) => (fa ? st.nameFa : st.nameEn));
+const namesB = stations.map((st) => (fa ? st.nameEn : st.nameFa));
+const kicker = fa ? 'خط یک متروی تبریز · ائل گؤلی تا نور' : 'Tabriz Metro Line 1 · Eyl Goli to Noor';
+---
+
+<section class="statement" aria-labelledby="statement-title">
+  <span class="statement__kicker" aria-hidden="true">{kicker}</span>
+  <div class="statement__marquee" aria-hidden="true">
+    <div class="statement__track statement__track--a" dir={lineDir}>
+      {
+        [0, 1].map(() => (
+          <span class="statement__group">
+            {namesA.map((name) => (
+              <span class="statement__word">
+                {name}
+                <i>✦</i>
+              </span>
+            ))}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="container statement__inner reveal">
+    <h2 id="statement-title">{s.title}</h2>
+    <p>{s.sub}</p>
+    <a href={`${pagePath(lang, 'home')}#line`} class="btn btn--outline-hero btn--sm">
+      {s.cta}
+      <Icon name="chevron" size={15} />
+    </a>
+  </div>
+
+  <div class="statement__marquee statement__marquee--outline" aria-hidden="true">
+    <div class="statement__track statement__track--b" dir={lineDir}>
+      {
+        [0, 1].map(() => (
+          <span class="statement__group">
+            {namesB.map((name) => (
+              <span class="statement__word">
+                {name}
+                <i>·</i>
+              </span>
+            ))}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+</section>

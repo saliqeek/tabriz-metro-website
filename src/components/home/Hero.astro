@@ -1,0 +1,184 @@
+---
+/**
+ * Cinematic home hero: 3D-tilted phone, animated tunnel scene, timetable-backed
+ * live next-train chip and the station marquee. All times come from the
+ * published timetable; the scene is decorative and never claims live tracking.
+ */
+import Icon from '@/components/shared/Icon.astro';
+import Logo from '@/components/shared/Logo.astro';
+import Phone from '@/components/shared/Phone.astro';
+import { stations } from '@/data/line';
+import { getContent } from '@/i18n';
+import { pagePath, type Lang } from '@/utils/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const h = getContent(lang).home;
+const s = getContent(lang).showcase;
+const words = h.hero.title.split(' ');
+const accentFrom = Math.max(0, words.length - 2);
+const trustIcons = ['phone', 'spark', 'shield'];
+const marqueeItems = fa
+  ? stations.map((st) => ({ primary: st.nameFa, secondary: st.nameEn }))
+  : stations.map((st) => ({ primary: st.nameEn, secondary: st.nameFa }));
+const liveLabel = `${s.hero.liveLabel} · ${s.hero.liveDirection}`;
+---
+
+<section
+  class="hero hero--stage"
+  aria-labelledby="hero-title"
+  data-hero
+  data-live-label={liveLabel}
+  data-live-empty={s.hero.liveEmpty}
+  data-live-min={s.hero.liveMin}
+  data-live-now={s.hero.liveNow}
+  data-live-loading={s.hero.liveLoading}
+>
+  <div class="hero__mesh" aria-hidden="true">
+    <span class="hero__blob hero__blob--a"></span>
+    <span class="hero__blob hero__blob--b"></span>
+    <span class="hero__blob hero__blob--c"></span>
+  </div>
+  <div class="hero__gridlines" aria-hidden="true"></div>
+
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <span class="hero__eyebrow">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        {h.hero.eyebrow}
+      </span>
+
+      <h1 id="hero-title" class="hero__title">
+        {
+          words.map((w, i) => (
+            <>
+              <span class:list={['hero-word', { 'hero-word--accent': i >= accentFrom }]} style={`--i:${i}`}>
+                {w}
+              </span>{' '}
+            </>
+          ))
+        }
+      </h1>
+
+      <p class="hero__sub">{h.hero.subtitle}</p>
+
+      <div class="hero__ctas">
+        <a href={pagePath(lang, 'download')} class="btn btn--on-hero btn--hero">
+          <Icon name="download" size={18} />
+          {h.hero.ctaPrimary}
+          <span class="btn__shine" aria-hidden="true"></span>
+        </a>
+        <a href="#features" class="btn btn--outline-hero">
+          {h.hero.ctaSecondary}
+          <Icon name="chevron" size={16} />
+        </a>
+      </div>
+
+      <ul class="hero__trust">
+        {
+          s.hero.trust.map((item, i) => (
+            <li>
+              <Icon name={trustIcons[i] ?? 'check'} size={15} />
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="hero__visual" data-hero-visual>
+      <div class="hero-scene" aria-hidden="true">
+        <span class="hero-ring hero-ring--1"></span>
+        <span class="hero-ring hero-ring--2"></span>
+        <span class="hero-ring hero-ring--3"></span>
+        <div class="hero-floor"></div>
+        <svg class="hero-track" viewBox="0 0 620 80" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="hero-rail" x1="0" x2="1">
+              <stop offset="0" stop-color="rgba(54,214,208,0)" />
+              <stop offset="0.5" stop-color="rgba(54,214,208,0.85)" />
+              <stop offset="1" stop-color="rgba(54,214,208,0)" />
+            </linearGradient>
+            <linearGradient id="hero-train-body" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f7fbfc" />
+              <stop offset="1" stop-color="#bfe9e7" />
+            </linearGradient>
+          </defs>
+          <line x1="0" y1="58" x2="620" y2="58" stroke="rgba(244,247,250,0.22)" stroke-width="2" />
+          <line x1="0" y1="68" x2="620" y2="68" stroke="rgba(244,247,250,0.14)" stroke-width="1.5" stroke-dasharray="2 10" stroke-linecap="round" />
+          <line class="hero-track__glow" x1="0" y1="63" x2="620" y2="63" stroke="url(#hero-rail)" stroke-width="2.5" stroke-linecap="round" />
+          <g class="hero-train">
+            <rect x="-74" y="30" width="148" height="27" rx="13.5" fill="url(#hero-train-body)" />
+            <rect x="-60" y="36" width="26" height="11" rx="3.5" fill="#0b5f66" opacity="0.85" />
+            <rect x="-27" y="36" width="26" height="11" rx="3.5" fill="#0b5f66" opacity="0.85" />
+            <rect x="6" y="36" width="26" height="11" rx="3.5" fill="#0b5f66" opacity="0.85" />
+            <rect x="39" y="35" width="22" height="13" rx="5" fill="#ffb648" />
+            <circle cx="74" cy="43.5" r="16" fill="rgba(255,182,72,0.28)" class="hero-train__beam" />
+          </g>
+        </svg>
+      </div>
+
+      <Logo class="hero-clock-ring" />
+      <span class="hero-badge" aria-hidden="true">
+        <Icon name="spark" size={13} />
+        {s.hero.sceneNote}
+      </span>
+
+      <div class="hero-device">
+        <div class="hero-tilt" data-hero-tilt>
+          <Phone shot="home" alt={h.hero.heroCard.alt} lang={lang} theme="light" eager />
+        </div>
+        <span class="hero-device__glow" aria-hidden="true"></span>
+      </div>
+
+      <div class="hero-chip hero-chip--live" data-hero-live>
+        <span class="hero-chip__icon"><Icon name="clock" size={18} /></span>
+        <span class="hero-live">
+          <span class="hero-live__label"><span class="pulse-dot" aria-hidden="true"></span><span data-hero-label>{liveLabel}</span></span>
+          <strong><span data-hero-time>…</span> <span class="hero-live__min" data-hero-min>{s.hero.liveLoading}</span></strong>
+        </span>
+      </div>
+
+      <div class="hero-chip hero-chip--route" aria-hidden="true">
+        <span class="hero-chip__icon"><Icon name="route" size={18} /></span>
+        <span>
+          {fa ? 'خط یک' : 'Line 1'}
+          <strong>{fa ? '۱۸ ایستگاه · ۳۵ دقیقه' : '18 stations · 35 min'}</strong>
+        </span>
+      </div>
+
+      <div class="hero-chip hero-chip--offline" aria-hidden="true">
+        <span class="hero-chip__icon"><Icon name="offline" size={18} /></span>
+        <span>
+          {fa ? 'آفلاین' : 'Offline'}
+          <strong>{fa ? 'بدون اینترنت' : 'Works without internet'}</strong>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-marquee" role="group" aria-label={s.marquee.label}>
+    <div class="hero-marquee__track" aria-hidden="true">
+      {
+        [0, 1].map((copy) => (
+          <div class="hero-marquee__group">
+            {marqueeItems.map((item, i) => (
+              <span class="hero-marquee__item">
+                <i class:list={['hero-marquee__dot', { 'is-hub': i === 8 }]} />
+                <b>{item.primary}</b>
+                <em>{item.secondary}</em>
+              </span>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  import '@/scripts/hero.ts';
+</script>

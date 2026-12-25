@@ -1,0 +1,103 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/shared/Icon.astro';
+import PageHead from '@/components/shared/PageHead.astro';
+import Breadcrumbs from '@/components/shared/Breadcrumbs.astro';
+import TimetableDemo from '@/components/timetable/TimetableDemo.astro';
+import TripDemo from '@/components/timetable/TripDemo.astro';
+import { timetable } from '@/data/line';
+import { getContent, num } from '@/i18n';
+import { pagePath, type Lang } from '@/utils/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const c = getContent(lang).common;
+const meta = getContent(lang).meta.schedule;
+const p = getContent(lang).pages.schedule;
+const w = timetable.schedules.weekday;
+const hd = timetable.schedules.holiday;
+---
+<BaseLayout lang={lang} page="schedule" title={meta.title} description={meta.description} canonicalPath={pagePath(lang, 'schedule')}>
+  <PageHead title={p.title} intro={p.intro}>
+    <Breadcrumbs slot="breadcrumbs" lang={lang} items={[{ label: c.nav.schedule }]} />
+  </PageHead>
+
+  <section class="section">
+    <div class="container">
+      <div class="reveal">
+        <TimetableDemo lang={lang} showAllToggle />
+      </div>
+
+      <div class="info-box reveal" style="margin-top: var(--sp-6)">
+        <strong>{p.disclaimerTitle}:</strong> {p.disclaimer}
+      </div>
+
+      <div class="scenario-grid reveal" style="margin-top: var(--sp-6)">
+        <article class="scenario">
+          <span class="chip chip--primary">{c.common.weekday}</span>
+          <h3>{fa ? 'روزهای عادی' : 'Weekdays'}</h3>
+          <p>
+            {c.common.towardsNoor}: {num(w.directions['eyl-goli-to-noor'].firstDeparture, lang)} – {num(w.directions['eyl-goli-to-noor'].lastDeparture, lang)}
+            <br />
+            {c.common.towardsEylGoli}: {num(w.directions['noor-to-eyl-goli'].firstDeparture, lang)} – {num(w.directions['noor-to-eyl-goli'].lastDeparture, lang)}
+          </p>
+          <p class="note">
+            {c.common.headway}: {num(w.headwayMinutes, lang)} {c.common.minutes} · {c.common.sourceDate}: <span class="ltr-num">{num(w.updatedAtJalali, lang)}</span>
+            <br />{c.common.source}: <span class="ltr-num">{w.sourceFile}</span>
+          </p>
+        </article>
+        <article class="scenario">
+          <span class="chip chip--primary">{c.common.holiday}</span>
+          <h3>{fa ? 'جمعه و تعطیلات رسمی' : 'Fridays and public holidays'}</h3>
+          <p>
+            {c.common.towardsNoor}: {num(hd.directions['eyl-goli-to-noor'].firstDeparture, lang)} – {num(hd.directions['eyl-goli-to-noor'].lastDeparture, lang)}
+            <br />
+            {c.common.towardsEylGoli}: {num(hd.directions['noor-to-eyl-goli'].firstDeparture, lang)} – {num(hd.directions['noor-to-eyl-goli'].lastDeparture, lang)}
+          </p>
+          <p class="note">
+            {c.common.headway}: {num(hd.headwayMinutes, lang)} {c.common.minutes} · {c.common.sourceDate}: <span class="ltr-num">{num(hd.updatedAtJalali, lang)}</span>
+            <br />{c.common.source}: <span class="ltr-num">{hd.sourceFile}</span>
+          </p>
+        </article>
+        <article class="scenario">
+          <span class="chip chip--line">{c.common.illustrative}</span>
+          <h3>{fa ? 'مدت سفر کامل خط' : 'Full line travel time'}</h3>
+          <p>
+            {fa
+              ? `مدت تقریبی سفر از ائل گؤلی تا نور حدود ${num(timetable.line.tripDurationMinutes, lang)} دقیقه است. بیشتر فاصله‌های بین ایستگاه‌های مجاور حدود دو دقیقه است و بین میدان ساعت و ایستگاه بعدی سه دقیقه.`
+              : `The full ride from Eyl Goli to Noor takes about ${num(timetable.line.tripDurationMinutes, lang)} minutes in the timetable. Most station-to-station gaps are about two minutes; between Meydan-e Sa'at and the next station it is three minutes.`}
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="planner" aria-labelledby="schedule-planner-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">{getContent(lang).home.planner.eyebrow}</span>
+        <h2 id="schedule-planner-title">{getContent(lang).home.planner.title}</h2>
+        <p>{getContent(lang).home.planner.subtitle}</p>
+      </div>
+      <div class="reveal">
+        <TripDemo lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Deep link support: /schedule/?station=<id> preselects the station.
+    const stationId = new URLSearchParams(window.location.search).get('station');
+    if (stationId) {
+      const select = document.querySelector<HTMLSelectElement>('[data-tt-station]');
+      const option = select ? Array.from(select.options).find((o) => o.dataset.id === stationId) : undefined;
+      if (select && option) {
+        select.value = option.value;
+        select.dispatchEvent(new Event('change'));
+      }
+    }
+  </script>
+</BaseLayout>

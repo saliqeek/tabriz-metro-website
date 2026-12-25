@@ -1,0 +1,363 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/shared/Icon.astro';
+import Phone from '@/components/shared/Phone.astro';
+import Hero from '@/components/home/Hero.astro';
+import StatsBand from '@/components/home/StatsBand.astro';
+import StatementBand from '@/components/home/StatementBand.astro';
+import StationDial from '@/components/home/StationDial.astro';
+import ThemeCompare from '@/components/home/ThemeCompare.astro';
+import SearchDemo from '@/components/home/SearchDemo.astro';
+import LineExplorer from '@/components/stations/LineExplorer.astro';
+import TimetableDemo from '@/components/timetable/TimetableDemo.astro';
+import TripDemo from '@/components/timetable/TripDemo.astro';
+import Gallery from '@/components/gallery/Gallery.astro';
+import FaqList from '@/components/faq/FaqList.astro';
+import { SITE } from '@/config/site';
+import { getContent } from '@/i18n';
+import { pagePath, type Lang } from '@/utils/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const c = getContent(lang).common;
+const cta = c.common;
+const meta = getContent(lang).home.meta;
+const h = getContent(lang).home;
+const features = getContent(lang).features;
+const faq = getContent(lang).faq;
+
+const editorialIds = ['nextTrain', 'lineMap', 'tripPlanner', 'reminders'];
+const editorial = editorialIds.map((id) => features.find((f) => f.id === id)!).filter(Boolean);
+const moreFeatures = features.filter((f) => !editorialIds.includes(f.id));
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: fa ? 'مترو تبریز' : 'Tabriz Metro',
+  alternateName: fa ? 'Tabriz Metro' : 'مترو تبریز',
+  operatingSystem: 'Android 7.0+',
+  applicationCategory: 'TravelApplication',
+  applicationSubCategory: 'Public transport',
+  inLanguage: ['fa-IR', 'en'],
+  url: pagePath(lang, 'home'),
+  downloadUrl: SITE.releasesLatest,
+  installUrl: SITE.releasesLatest,
+  license: 'https://opensource.org/license/mit',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  author: { '@type': 'Person', name: 'Salar Havizari' },
+  isAccessibleForFree: true,
+};
+---
+
+<BaseLayout lang={lang} page="home" title={meta.title} description={meta.description} canonicalPath={pagePath(lang, 'home')} jsonLd={jsonLd}>
+  <!-- Hero -->
+  <Hero lang={lang} />
+
+  <!-- Line 1 in numbers -->
+  <StatsBand lang={lang} />
+
+  <!-- Value proposition -->
+  <section class="section" aria-labelledby="values-title">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <h2 id="values-title">{h.values.title}</h2>
+        <p>{h.values.subtitle}</p>
+      </div>
+      <div class="values-grid">
+        {
+          h.values.items.map((item, i) => (
+            <article class="value-card reveal">
+              <span class="value-card__num" aria-hidden="true">{fa ? ['۰۱', '۰۲', '۰۳'][i] : `0${i + 1}`}</span>
+              <span class="icon-tile"><Icon name={['offline', 'shield', 'pin'][i] ?? 'info'} size={24} /></span>
+              <span class="value-card__tag">{item.tag}</span>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <LineExplorer lang={lang} />
+
+  <!-- Chapter break: station marquees -->
+  <StatementBand lang={lang} />
+
+  <!-- Next train live demo -->
+  <section class="section section--alt" aria-labelledby="next-demo-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">{fa ? 'دموی وب · قطار بعدی' : 'Web demo · Next train'}</span>
+        <h2 id="next-demo-title">{fa ? 'قطار بعدی را همین حالا امتحان کنید' : 'Try the next train right now'}</h2>
+        <p>{h.features.disclaimer}</p>
+      </div>
+      <div class="reveal">
+        <TimetableDemo lang={lang} compact />
+      </div>
+    </div>
+  </section>
+
+  <!-- 18-station clock -->
+  <StationDial lang={lang} />
+
+  <!-- Features editorial -->
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">{h.features.eyebrow}</span>
+        <h2 id="features-title">{h.features.title}</h2>
+        <p>{h.features.subtitle}</p>
+      </div>
+
+      <div class="feature-list">
+        {
+          editorial.map((f) => (
+            <article class="feature-row reveal" id={`feature-${f.id}`}>
+              <div class="feature-row__media">
+                <Phone
+                  shot={f.screenshot}
+                  alt={fa ? `تصویر واقعی صفحه برنامه: ${f.title}` : `Real app screenshot: ${f.title}`}
+                  lang={lang}
+                  theme={f.id === 'lineMap' || f.id === 'reminders' ? 'dark' : 'light'}
+                />
+              </div>
+              <div class="feature-row__body">
+                <span class="eyebrow">{features.find((x) => x.id === f.id)?.title}</span>
+                <h3>{f.benefit}</h3>
+                <p class="feature-row__benefit">{f.title}</p>
+                <p>{f.body}</p>
+                <ul class="feature-points">
+                  {f.points.map((pt) => <li>{pt}</li>)}
+                </ul>
+                {f.note && (
+                  <p class="feature-note">
+                    <Icon name="info" size={15} />
+                    <span>{f.note}</span>
+                  </p>
+                )}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="scenario-grid" style="margin-top: var(--sp-7)">
+        {
+          moreFeatures.map((f) => (
+            <article class="scenario reveal">
+              <span class="icon-tile icon-tile--line"><Icon name={f.icon} size={22} /></span>
+              <h3>{f.title}</h3>
+              <p>{f.body}</p>
+              {f.note && <p class="note">{f.note}</p>}
+            </article>
+          ))
+        }
+      </div>
+      <div class="cluster" style="margin-top: var(--sp-6)">
+        <a href={pagePath(lang, 'features')} class="btn btn--secondary">
+          {h.features.all}
+          <Icon name="chevron" size={16} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Light/dark comparison -->
+  <ThemeCompare lang={lang} />
+
+  <!-- Persian search demo -->
+  <SearchDemo lang={lang} />
+
+  <!-- How it works -->
+  <section class="section section--alt" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">{h.how.eyebrow}</span>
+        <h2 id="how-title">{h.how.title}</h2>
+        <p>{h.how.subtitle}</p>
+      </div>
+      <ol class="steps-grid">
+        {
+          h.how.steps.map((step, i) => (
+            <li class="step-card reveal">
+              <span class="step-card__num" aria-hidden="true">{fa ? ['۰۱', '۰۲', '۰۳', '۰۴', '۰۵'][i] : `0${i + 1}`}</span>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="cluster" style="margin-top: var(--sp-6)">
+        <a href={pagePath(lang, 'howItWorks')} class="btn btn--secondary">
+          {h.how.fullGuide}
+          <Icon name="chevron" size={16} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offline -->
+  <section class="section" aria-labelledby="offline-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">{h.offline.eyebrow}</span>
+        <h2 id="offline-title">{h.offline.title}</h2>
+        <p>{h.offline.subtitle}</p>
+      </div>
+      <div class="contrast-grid">
+        <article class="contrast-card contrast-card--on reveal">
+          <div class="contrast-card__head">
+            <span class="offline-badge"><Icon name="offline" size={22} /></span>
+            <h3>{h.offline.worksTitle}</h3>
+          </div>
+          <ul>
+            {h.offline.works.map((item) => <li><Icon name="check" size={16} /><span>{item}</span></li>)}
+          </ul>
+        </article>
+        <article class="contrast-card contrast-card--off reveal">
+          <div class="contrast-card__head">
+            <span class="offline-badge"><Icon name="wifi" size={22} /></span>
+            <h3>{h.offline.onlineTitle}</h3>
+          </div>
+          <ul>
+            {h.offline.online.map((item) => <li><Icon name="globe" size={16} /><span>{item}</span></li>)}
+          </ul>
+        </article>
+      </div>
+      <p class="note" style="margin-top: var(--sp-4)">{h.offline.footnote}</p>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section class="section section--alt" aria-labelledby="privacy-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">{h.privacy.eyebrow}</span>
+        <h2 id="privacy-title">{h.privacy.title}</h2>
+        <p>{h.privacy.subtitle}</p>
+      </div>
+      <div class="privacy-grid">
+        {
+          h.privacy.items.map((item, i) => (
+            <article class="privacy-tile reveal">
+              <span class="icon-tile"><Icon name={['lock', 'shield', 'pin', 'phone'][i] ?? 'info'} size={22} /></span>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <div class="privacy-network reveal">
+        <h3>{h.privacy.networkTitle}</h3>
+        <p>{h.privacy.network}</p>
+        <p style="margin-top: var(--sp-4)">
+          <a href={pagePath(lang, 'privacy')} class="btn btn--secondary btn--sm">
+            {h.privacy.link}
+            <Icon name="chevron" size={15} />
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section" aria-labelledby="gallery-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">{h.gallery.eyebrow}</span>
+        <h2 id="gallery-title">{h.gallery.title}</h2>
+        <p>{h.gallery.subtitle}</p>
+      </div>
+      <div class="reveal">
+        <Gallery lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Trip planner demo -->
+  <section class="section section--alt" aria-labelledby="planner-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">{h.planner.eyebrow}</span>
+        <h2 id="planner-title">{h.planner.title}</h2>
+        <p>{h.planner.subtitle}</p>
+      </div>
+      <div class="reveal">
+        <TripDemo lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Scenarios -->
+  <section class="section" aria-labelledby="scenarios-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">{h.scenarios.eyebrow}</span>
+        <h2 id="scenarios-title">{h.scenarios.title}</h2>
+        <p>{h.scenarios.subtitle}</p>
+      </div>
+      <div class="scenario-grid">
+        {
+          h.scenarios.items.map((item) => (
+            <article class="scenario reveal">
+              <span class="chip chip--primary">{item.tag}</span>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ preview -->
+  <section class="section section--alt" aria-labelledby="faq-title">
+    <div class="container container--narrow">
+      <div class="section-head section-head--center reveal">
+        <span class="eyebrow">{h.faqPreview.eyebrow}</span>
+        <h2 id="faq-title">{h.faqPreview.title}</h2>
+      </div>
+      <div class="reveal">
+        <FaqList items={faq.slice(0, 5)} lang={lang} openFirst />
+      </div>
+      <div class="cluster" style="margin-top: var(--sp-5); justify-content: center">
+        <a href={pagePath(lang, 'faq')} class="btn btn--secondary">
+          {h.faqPreview.all}
+          <Icon name="chevron" size={16} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Download CTA -->
+  <section class="section" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <h2 id="cta-title">{h.cta.title}</h2>
+          <p>{h.cta.body}</p>
+          <p class="cta-band__small">{SITE.bazaarListingUrl ? '' : h.cta.bazaarNote}</p>
+        </div>
+        <div>
+          <div class="cta-band__actions">
+            <a href={pagePath(lang, 'download')} class="btn btn--on-hero">
+              <Icon name="download" size={18} />
+              {h.cta.primary}
+            </a>
+            <a href={SITE.releasesLatest} target="_blank" rel="noopener noreferrer" class="btn btn--outline-hero">
+              <Icon name="github" size={18} />
+              {h.cta.secondary}
+              <span class="sr-only">({cta.externalLink})</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

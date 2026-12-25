@@ -1,0 +1,55 @@
+---
+/**
+ * Tabriz architectural motif: an eight-pointed star / clock ring inspired by
+ * Tabriz tile geometry and the Saat Tower clock. Original drawing.
+ */
+interface Props {
+  class?: string;
+  size?: number;
+}
+const { class: className, size = 520 } = Astro.props;
+---
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 520 520"
+  width={size}
+  height={size}
+  class={className}
+  aria-hidden="true"
+  fill="none"
+>
+  <g stroke="currentColor" stroke-width="1.4">
+    <circle cx="260" cy="260" r="236" />
+    <circle cx="260" cy="260" r="188" stroke-dasharray="2 10" />
+    <circle cx="260" cy="260" r="120" />
+    <!-- eight-pointed star (two overlapping squares rotated 45deg) -->
+    <rect x="146" y="146" width="228" height="228" rx="8" />
+    <rect x="146" y="146" width="228" height="228" rx="8" transform="rotate(45 260 260)" />
+    <rect x="196" y="196" width="128" height="128" rx="4" opacity="0.7" />
+    <rect x="196" y="196" width="128" height="128" rx="4" transform="rotate(45 260 260)" opacity="0.7" />
+    <!-- clock ticks: 18 marks for 18 stations around the dial -->
+    <g stroke-linecap="round">
+      {
+        Array.from({ length: 18 }, (_, i) => {
+          const angle = (i / 18) * Math.PI * 2 - Math.PI / 2;
+          const r1 = 206;
+          const r2 = i % 3 === 0 ? 228 : 218;
+          return (
+            <line
+              x1={260 + Math.cos(angle) * r1}
+              y1={260 + Math.sin(angle) * r1}
+              x2={260 + Math.cos(angle) * r2}
+              y2={260 + Math.sin(angle) * r2}
+              stroke-width={i % 3 === 0 ? 3 : 1.6}
+            />
+          );
+        })
+      }
+    </g>
+    <!-- rail crossing the dial -->
+    <path d="M24 260h472" stroke-width="3" stroke-linecap="round" opacity="0.8" />
+    <circle cx="260" cy="260" r="16" fill="currentColor" stroke="none" opacity="0.9" />
+    <circle cx="110" cy="260" r="7" fill="currentColor" stroke="none" opacity="0.8" />
+    <circle cx="410" cy="260" r="7" fill="currentColor" stroke="none" opacity="0.8" />
+  </g>
+</svg>

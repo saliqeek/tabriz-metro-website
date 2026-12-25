@@ -1,0 +1,164 @@
+---
+/**
+ * Interactive Line 1 explorer. SSR renders the SVG and station buttons;
+ * a small client script handles selection, direction and panel updates.
+ */
+import { stations } from '@/data/line';
+import { getContent, num } from '@/i18n';
+import { stationPath, type Lang } from '@/utils/routes';
+import Icon from '@/components/shared/Icon.astro';
+
+interface Props {
+  lang: Lang;
+  initial?: string;
+}
+const { lang, initial } = Astro.props;
+const fa = lang === 'fa';
+const c = getContent(lang).common.common;
+const l = getContent(lang).home.line;
+const dirNames = { fa: 'Persian', en: 'English' } as const;
+void dirNames;
+
+const W = 1040;
+const PAD = 62;
+const RAIL_Y = 130;
+const STEP = (W - PAD * 2) / (stations.length - 1);
+// In Persian (RTL), station 1 sits on the right so the line reads right-to-left.
+const xOf = (i: number) => (fa ? W - PAD - i * STEP : PAD + i * STEP);
+const initialIdx = Math.max(0, stations.findIndex((s) => s.id === (initial ?? stations[0]!.id)));
+
+const selected = stations[initialIdx]!;
+const prev = stationIdx(initialIdx - 1);
+const next = stationIdx(initialIdx + 1);
+function stationIdx(i: number) {
+  return stations[i];
+}
+const firstX = xOf(0);
+const lastX = xOf(stations.length - 1);
+const dirLabel = l.directionsLabel;
+---
+<section class="section" id="line" aria-labelledby="line-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{l.eyebrow}</span>
+      <h2 id="line-title">{l.title}</h2>
+      <p>{l.subtitle}</p>
+    </div>
+
+    <div class="route-explorer reveal" data-line-explorer>
+      <div class="route-stage">
+        <div class="route-toolbar">
+          <div class="segmented" role="group" aria-label={dirLabel}>
+            <button type="button" data-dir="eyl-goli-to-noor" aria-pressed="true">
+              <Icon name="arrow-end" size={15} />
+              {c.towardsNoor}
+            </button>
+            <button type="button" data-dir="noor-to-eyl-goli" aria-pressed="false">
+              <Icon name="arrow-start" size={15} />
+              {c.towardsEylGoli}
+            </button>
+          </div>
+          <span class="chip chip--line">
+            <Icon name="train" size={14} />
+            {c.illustrative}
+          </span>
+        </div>
+
+        <div class="route-scroll" tabindex="0" role="region" aria-label={l.title}>
+          <svg class="route-svg" viewBox={`0 0 ${W} 270`} role="group" aria-label={l.title}>
+            <line class="route-rail" x1={Math.min(firstX, lastX)} y1={RAIL_Y} x2={Math.max(firstX, lastX)} y2={RAIL_Y} />
+            <g class="route-train" aria-hidden="true" transform={`translate(${xOf(initialIdx)} 0)`}>
+              <rect x="-22" y={RAIL_Y - 11} width="44" height="22" rx="11" />
+              <circle cx="0" cy={RAIL_Y} r="8" />
+            </g>
+            {
+              stations.map((s, i) => {
+                const x = xOf(i);
+                const above = i % 2 === 0;
+                const faPrimary = fa;
+                const primary = faPrimary ? s.nameFa : s.nameEn;
+                const secondary = faPrimary ? s.nameEn : s.nameFa;
+                const labelY = above ? RAIL_Y - 40 : RAIL_Y + 48;
+                const labelY2 = above ? RAIL_Y - 24 : RAIL_Y + 64;
+                return (
+                  <g
+                    class:list={['route-station', { 'is-hub': s.isHub }]}
+                    data-id={s.id}
+                    data-index={s.index}
+                    data-name-fa={s.nameFa}
+                    data-name-en={s.nameEn}
+                    data-hub={s.isHub ? 'true' : 'false'}
+                    role="button"
+                    tabindex={i === initialIdx ? 0 : -1}
+                    aria-pressed={i === initialIdx ? 'true' : 'false'}
+                    aria-label={fa ? `${s.index + 1}. ${s.nameFa} — ${s.nameEn}` : `${s.index + 1}. ${s.nameEn} — ${s.nameFa}`}
+                  >
+                    <rect x={Math.max(0, x - STEP / 2)} y="24" width={STEP} height="210" fill="transparent" />
+                    <circle class="route-dot" cx={x} cy={RAIL_Y} r={s.isHub ? 9 : 7.5} />
+                    <text class="route-label" x={x} y={labelY} text-anchor={i === 0 ? (fa ? 'start' : 'start') : i === stations.length - 1 ? 'end' : 'middle'}>
+                      {s.isHub ? `★ ${primary}` : primary}
+                    </text>
+                    <text class="route-label-en" x={x} y={labelY2} text-anchor={i === 0 ? 'start' : i === stations.length - 1 ? 'end' : 'middle'}>
+                      {secondary}
+                    </text>
+                  </g>
+                );
+              })
+            }
+          </svg>
+        </div>
+
+        <div class="route-legend">
+          <span><i class="legend-dot"></i>{c.towardsNoor} → Noor</span>
+          <span><i class="legend-dot legend-dot--hub"></i>{l.hub}: Salar Melli</span>
+          <span><i class="legend-dot legend-dot--train"></i>{l.trainLabel}</span>
+        </div>
+        <p class="note" style="margin-top: 0.5rem">{l.selectHint} · {c.estimateNote}</p>
+      </div>
+
+      <aside class="station-panel" data-panel aria-live="polite">
+        <div class="station-panel__head">
+          <div>
+            <p class="note" style="margin-bottom: 2px">{l.panel.title}</p>
+            <h3 class="station-panel__name" data-p-fa style={fa ? '' : 'display:none'}>{selected.nameFa}</h3>
+            <h3 class="station-panel__name" data-p-en style={fa ? 'display:none' : ''}>{selected.nameEn}</h3>
+          </div>
+          <span class="station-panel__order" data-p-order>
+            {fa ? `ایستگاه ${num(initialIdx + 1, lang)} / ${num(18, lang)}` : `Station ${initialIdx + 1} / 18`}
+          </span>
+        </div>
+        <div class="cluster" data-p-hub hidden={!selected.isHub}>
+          <span class="chip chip--primary">{l.hub} · {fa ? 'سالار ملی (قطب)' : 'Salar Melli (Qotb)'}</span>
+        </div>
+
+        <div class="neighbour-grid">
+          <div class="neighbour">
+            <span data-p-prev-label>{l.panel.prev}</span>
+            <strong data-p-prev>{prev ? (fa ? prev.nameFa : prev.nameEn) : '—'}</strong>
+          </div>
+          <div class="neighbour">
+            <span data-p-next-label>{l.panel.next}</span>
+            <strong data-p-next>{next ? (fa ? next.nameFa : next.nameEn) : '—'}</strong>
+          </div>
+        </div>
+
+        <div class="panel-next">
+          <div>
+            <span data-p-nexttrain-label>{l.panel.nextTrain}</span>
+            <strong data-p-nexttrain style="display:block">…</strong>
+          </div>
+          <Icon name="clock" size={22} />
+        </div>
+
+        <a href={stationPath(lang, selected.id)} class="btn btn--secondary btn--block btn--sm" data-p-link>
+          {l.panel.open}
+          <Icon name="chevron" size={15} />
+        </a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '@/scripts/line-explorer.ts';
+</script>

@@ -1,0 +1,82 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/shared/Icon.astro';
+import Phone from '@/components/shared/Phone.astro';
+import PageHead from '@/components/shared/PageHead.astro';
+import Breadcrumbs from '@/components/shared/Breadcrumbs.astro';
+import { SITE } from '@/config/site';
+import { getContent } from '@/i18n';
+import { pagePath, type Lang } from '@/utils/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const c = getContent(lang).common;
+const meta = getContent(lang).meta.features;
+const p = getContent(lang).pages.features;
+const features = getContent(lang).features;
+const page = getContent(lang).pages.features;
+---
+<BaseLayout lang={lang} page="features" title={meta.title} description={meta.description} canonicalPath={pagePath(lang, 'features')}>
+  <PageHead title={page.title} intro={page.intro}>
+    <Breadcrumbs slot="breadcrumbs" lang={lang} items={[{ label: c.nav.features }]} />
+  </PageHead>
+
+  <section class="section">
+    <div class="container">
+      <p class="info-box info-box--neutral">{p.note}</p>
+
+      <div class="feature-list" style="margin-top: var(--sp-7)">
+        {
+          features.map((f, i) => (
+            <article class="feature-row reveal" id={`feature-${f.id}`}>
+              <div class="feature-row__media">
+                <Phone
+                  shot={f.screenshot}
+                  alt={fa ? `تصویر واقعی صفحه برنامه: ${f.title}` : `Real app screenshot: ${f.title}`}
+                  lang={lang}
+                  theme={i % 3 === 1 ? 'dark' : 'light'}
+                />
+              </div>
+              <div class="feature-row__body">
+                <span class="icon-tile icon-tile--line"><Icon name={f.icon} size={22} /></span>
+                <h2 style="font-size: var(--fs-h3); margin-top: var(--sp-4)">{f.title}</h2>
+                <p class="feature-row__benefit">{f.benefit}</p>
+                <p>{f.body}</p>
+                <ul class="feature-points">
+                  {f.points.map((pt) => <li>{pt}</li>)}
+                </ul>
+                {f.note && (
+                  <p class="feature-note">
+                    <Icon name="info" size={15} />
+                    <span>{f.note}</span>
+                  </p>
+                )}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="cta-band reveal" style="margin-top: var(--sp-8)">
+        <div>
+          <h2>{p.cta}</h2>
+          <p>{c.common.estimateNote}</p>
+        </div>
+        <div class="cta-band__actions">
+          <a href={pagePath(lang, 'download')} class="btn btn--on-hero">
+            <Icon name="download" size={18} />
+            {c.common.downloadApp}
+          </a>
+          <a href={SITE.releasesLatest} target="_blank" rel="noopener noreferrer" class="btn btn--outline-hero">
+            <Icon name="github" size={18} />
+            {c.common.githubReleases}
+            <span class="sr-only">({c.common.externalLink})</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

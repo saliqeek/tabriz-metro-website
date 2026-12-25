@@ -1,0 +1,35 @@
+---
+/** Animated statistics band. Every number comes from the timetable snapshot or app policy. */
+import { getContent, num } from '@/i18n';
+import type { Lang } from '@/utils/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = getContent(lang).showcase.stats;
+---
+
+<section class="section section--tight stats-band" aria-labelledby="stats-title">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <span class="eyebrow">{s.eyebrow}</span>
+      <h2 id="stats-title">{s.title}</h2>
+      <p>{s.subtitle}</p>
+    </div>
+    <dl class="stat-grid">
+      {
+        s.items.map((item, i) => (
+          <div class:list={['stat-tile', 'reveal', { 'stat-tile--accent': i === 0 || i === 3 }]} style={`--i:${i}`}>
+            <dt class="stat-tile__label">{item.label}</dt>
+            <dd class="stat-tile__value">
+              <span data-count={item.value} data-digits={lang}>{num(item.value, lang)}</span>
+              {item.suffix && <span class="stat-tile__suffix">{item.suffix}</span>}
+            </dd>
+            <dd class="stat-tile__note">{item.note}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

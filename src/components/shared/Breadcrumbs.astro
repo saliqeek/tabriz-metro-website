@@ -1,0 +1,23 @@
+---
+import Icon from '@/components/shared/Icon.astro';
+import { getContent } from '@/i18n';
+import { pagePath, type Lang } from '@/utils/routes';
+
+interface Props {
+  lang: Lang;
+  items: { label: string; href?: string }[];
+}
+const { lang, items } = Astro.props;
+const home = getContent(lang).common.nav.home;
+---
+<nav class="breadcrumbs" aria-label={lang === 'fa' ? 'مسیر صفحه' : 'Breadcrumb'}>
+  <a href={pagePath(lang, 'home')}>{home}</a>
+  {
+    items.map((item) => (
+      <>
+        <Icon name="chevron" size={12} />
+        {item.href ? <a href={item.href}>{item.label}</a> : <span aria-current="page">{item.label}</span>}
+      </>
+    ))
+  }
+</nav>

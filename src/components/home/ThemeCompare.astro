@@ -1,0 +1,82 @@
+---
+/** Light/dark theme comparison slider using two real app home screenshots. */
+import Icon from '@/components/shared/Icon.astro';
+import { getContent } from '@/i18n';
+import type { Lang } from '@/utils/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const c = getContent(lang).showcase.compare;
+const lightSrc = `/images/screenshots/${lang}-light-home.webp`;
+const darkSrc = `/images/screenshots/${lang}-dark-home.webp`;
+const lightAlt = fa
+  ? 'تصویر واقعی صفحه خانه برنامه مترو تبریز در حالت روشن'
+  : 'Real screenshot of the Tabriz Metro app home screen in light mode';
+const darkAlt = fa
+  ? 'تصویر واقعی صفحه خانه برنامه مترو تبریز در حالت تیره'
+  : 'Real screenshot of the Tabriz Metro app home screen in dark mode';
+---
+
+<section class="section section--alt compare-section" aria-labelledby="compare-title">
+  <div class="compare-layout">
+    <div class="compare-copy">
+      <span class="eyebrow">{c.eyebrow}</span>
+      <h2 id="compare-title">{c.title}</h2>
+      <p>{c.subtitle}</p>
+      <div class="compare-legend">
+        <span><i class="compare-swatch compare-swatch--light" aria-hidden="true"></i>{c.light}</span>
+        <span><i class="compare-swatch compare-swatch--dark" aria-hidden="true"></i>{c.dark}</span>
+      </div>
+      <p class="note compare-copy__hint">
+        <Icon name="sliders" size={15} />
+        {c.hint}
+      </p>
+    </div>
+
+    <div class="compare reveal" data-theme-compare>
+      <div class="compare__stage">
+        <span class="compare__ghost compare__ghost--a" aria-hidden="true"></span>
+        <span class="compare__ghost compare__ghost--b" aria-hidden="true"></span>
+        <div class="compare__frame" data-compare-frame style="--pos: 50%">
+          <div class="compare__screen">
+            <img
+              class="compare__img"
+              src={lightSrc}
+              alt={lightAlt}
+              width="780"
+              height="1688"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="compare__dark" data-compare-dark>
+              <img src={darkSrc} alt={darkAlt} width="780" height="1688" loading="lazy" decoding="async" />
+            </div>
+            <span class="compare__divider" aria-hidden="true">
+              <span class="compare__knob"><Icon name="sliders" size={16} /></span>
+            </span>
+            <input
+              class="compare__range"
+              data-compare-range
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+              value="50"
+              aria-label={c.sliderLabel}
+            />
+          </div>
+        </div>
+      </div>
+      <p class="note compare__caption">
+        {fa ? 'هر دو تصویر، صفحه واقعی برنامه‌اند؛ دستگیره را بکشید.' : 'Both images are real app screens; drag the handle.'}
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '@/scripts/theme-compare.ts';
+</script>

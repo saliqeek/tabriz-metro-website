@@ -1,0 +1,66 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/shared/Icon.astro';
+import Phone from '@/components/shared/Phone.astro';
+import PageHead from '@/components/shared/PageHead.astro';
+import Breadcrumbs from '@/components/shared/Breadcrumbs.astro';
+import { getContent, num } from '@/i18n';
+import { pagePath, type Lang } from '@/utils/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const c = getContent(lang).common;
+const meta = getContent(lang).meta.howItWorks;
+const p = getContent(lang).pages.howItWorks;
+const themeFor = (shot: string) => (['automations', 'map', 'about'].includes(shot) ? 'dark' : 'light');
+---
+<BaseLayout lang={lang} page="howItWorks" title={meta.title} description={meta.description} canonicalPath={pagePath(lang, 'howItWorks')}>
+  <PageHead title={p.title} intro={p.intro}>
+    <Breadcrumbs slot="breadcrumbs" lang={lang} items={[{ label: c.nav.howItWorks }]} />
+  </PageHead>
+
+  <section class="section">
+    <div class="container">
+      <div class="how-list">
+        {
+          p.steps.map((step, i) => (
+            <article class="how-item reveal">
+              <div class="how-item__media">
+                <Phone
+                  shot={step.shot}
+                  alt={fa ? `تصویر واقعی برنامه، گام ${i + 1}: ${step.title}` : `Real app screenshot, step ${i + 1}: ${step.title}`}
+                  lang={lang}
+                  theme={themeFor(step.shot)}
+                />
+              </div>
+              <div>
+                <span class="how-item__num" aria-hidden="true">{fa ? 'گام ' : 'STEP '}{num(i + 1, lang)}</span>
+                <h2>{step.title}</h2>
+                <p>{step.body}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="card reveal" style="margin-top: var(--sp-8); display: grid; gap: var(--sp-5); grid-template-columns: 1fr; align-items: center">
+        <div>
+          <h2 style="font-size: var(--fs-h3)">{p.settingsTitle}</h2>
+          <p class="muted" style="margin-top: var(--sp-3)">{p.settingsBody}</p>
+          <p style="margin-top: var(--sp-4)">
+            <a href={pagePath(lang, 'features')} class="btn btn--secondary btn--sm">
+              {c.nav.features}
+              <Icon name="chevron" size={15} />
+            </a>
+          </p>
+        </div>
+        <div style="display: flex; justify-content: center">
+          <Phone shot={p.settingsShot} alt={fa ? 'تصویر واقعی صفحه تنظیمات برنامه' : 'Real screenshot of the app settings screen'} lang={lang} theme="dark" />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

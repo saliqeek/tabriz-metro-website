@@ -1,0 +1,141 @@
+---
+/**
+ * Local timetable explorer. Renders selects server-side from the timetable
+ * snapshot; the client script computes the next departure from local time.
+ */
+import { timetable, stations } from '@/data/line';
+import { getContent, num } from '@/i18n';
+import type { Lang } from '@/utils/routes';
+import Icon from '@/components/shared/Icon.astro';
+
+interface Props {
+  lang: Lang;
+  compact?: boolean;
+  showAllToggle?: boolean;
+  initialStation?: string;
+}
+const { lang, compact = false, showAllToggle = true, initialStation } = Astro.props;
+const fa = lang === 'fa';
+const c = getContent(lang).common.common;
+const s = getContent(lang).home.line;
+const p = getContent(lang).pages.schedule;
+const stationName = (st: { nameFa: string; nameEn: string }) => (fa ? st.nameFa : st.nameEn);
+const sortDir = (a: { nameFa: string; nameEn: string }, b: { nameFa: string; nameEn: string }) =>
+  stationName(a).localeCompare(stationName(b), fa ? 'fa' : 'en');
+const weekday = timetable.schedules.weekday;
+const holiday = timetable.schedules.holiday;
+const initial = initialStation ?? stations[0]!.id;
+---
+<div
+  class="demo-shell"
+  data-timetable-demo
+  data-empty-title={p.nextNone}
+  data-empty-hint={p.nextNoneHint}
+  data-min-unit={fa ? 'دقیقه' : 'min'}
+  data-next-sub={fa ? 'حرکت بعدی بر اساس جدول منتشرشده خط یک' : 'Next departure from the published Line 1 timetable'}
+>
+  <div class="demo-head">
+    <span class="demo-head__title">
+      <Icon name="clock" size={18} />
+      {compact ? (fa ? 'قطار بعدی را همین‌جا ببینید' : 'Check the next train right here') : p.title}
+    </span>
+    <span class="chip chip--primary">{c.demo}</span>
+  </div>
+
+  <div class="demo-body">
+    <div class="demo-grid">
+      <form class="stack" style="gap: 0.9rem" onsubmit="return false">
+        <div class="field">
+          <label for={`tt-station-${compact ? 'home' : 'page'}`}>{p.stationLabel}</label>
+          <select id={`tt-station-${compact ? 'home' : 'page'}`} data-tt-station>
+            {
+              stations.map((st) => (
+                <option value={st.index} data-id={st.id} selected={st.id === initial}>
+                  {num(st.index + 1, lang)} · {stationName(st)}
+                </option>
+              ))
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for={`tt-dir-${compact ? 'home' : 'page'}`}>{p.directionLabel}</label>
+          <select id={`tt-dir-${compact ? 'home' : 'page'}`} data-tt-direction>
+            <option value="eyl-goli-to-noor">{fa ? 'به سمت نور' : 'Towards Noor'}</option>
+            <option value="noor-to-eyl-goli">{fa ? 'به سمت ائل گؤلی' : 'Towards Eyl Goli'}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for={`tt-type-${compact ? 'home' : 'page'}`}>{p.typeLabel}</label>
+          <select id={`tt-type-${compact ? 'home' : 'page'}`} data-tt-type>
+            <option value="weekday">{fa ? 'روزهای عادی (شنبه تا پنجشنبه)' : 'Weekdays (Saturday to Thursday)'}</option>
+            <option value="holiday">{fa ? 'جمعه و تعطیلات رسمی' : 'Fridays and public holidays'}</option>
+          </select>
+        </div>
+      </form>
+
+      <div class="stack" style="gap: 0.9rem">
+        <div class="next-train-card" data-tt-next aria-live="polite">
+          <span class="next-train-card__label">{p.nextTitle}</span>
+          <div class="next-train-card__time" data-tt-next-clock>…</div>
+          <span class="next-train-card__sub" data-tt-next-sub>{fa ? 'در حال محاسبه…' : 'Calculating…'}</span>
+          <div class="departure-chips" data-tt-upcoming></div>
+        </div>
+
+        {
+          !compact && (
+            <div class="stats-row" data-tt-stats>
+              <div class="stat">
+                <span>{p.tripsCount}</span>
+                <strong data-stat-count>—</strong>
+              </div>
+              <div class="stat">
+                <span>{p.headway}</span>
+                <strong>{num(weekday.headwayMinutes, lang)}–{num(holiday.headwayMinutes, lang)} {fa ? 'دقیقه' : 'min'}</strong>
+              </div>
+              <div class="stat">
+                <span>{p.first}</span>
+                <strong data-stat-first>—</strong>
+              </div>
+              <div class="stat">
+                <span>{p.last}</span>
+                <strong data-stat-last>—</strong>
+              </div>
+            </div>
+          )
+        }
+
+        {
+          showAllToggle && !compact && (
+            <div>
+              <button type="button" class="btn btn--secondary btn--sm" data-tt-toggle-all aria-expanded="false" aria-controls="tt-all-list">
+                {p.viewAll}
+              </button>
+              <div class="all-departures" id="tt-all-list" data-tt-all hidden></div>
+            </div>
+          )
+        }
+      </div>
+    </div>
+
+    {
+      !compact && (
+        <div class="source-box">
+          <div>
+            <strong>{p.sourceTitle}:</strong> {fa ? 'پوستر منتشرشده خط یک' : 'Published Line 1 poster'} ({weekday.sourceFile} · {holiday.sourceFile})
+          </div>
+          <div>
+            <strong>{p.sourceUpdated}:</strong>{' '}
+            <span class="ltr-num">{fa ? 'روزهای عادی ' : 'Weekdays '}{num(weekday.updatedAtJalali, lang)}</span> ·{' '}
+            <span class="ltr-num">{fa ? 'جمعه/تعطیلات ' : 'Fri/holiday '}{num(holiday.updatedAtJalali, lang)}</span>
+          </div>
+          <div>{p.clockNote} {p.sourceDateNote}</div>
+        </div>
+      )
+    }
+    <p class="note" style="margin-top: 0.75rem">{c.estimateNote}</p>
+  </div>
+</div>
+
+<script>
+  import '@/scripts/timetable-demo.ts';
+</script>

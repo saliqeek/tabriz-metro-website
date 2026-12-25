@@ -1,0 +1,110 @@
+---
+/**
+ * Live demo of the app's Persian-tolerant station search. The same
+ * normalization code from src/utils/persian.ts (ported from the app) runs in
+ * the browser against the real list of 18 stations.
+ */
+import { stations } from '@/data/line';
+import { getContent, num } from '@/i18n';
+import { stationPath, type Lang } from '@/utils/routes';
+import Icon from '@/components/shared/Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const s = getContent(lang).showcase.searchDemo;
+const payload = stations.map((st) => ({
+  id: st.id,
+  index: st.index,
+  fa: st.nameFa,
+  en: st.nameEn,
+  hub: st.isHub,
+  href: stationPath(lang, st.id),
+}));
+---
+
+<section class="section search-section" aria-labelledby="search-demo-title">
+  <div class="container">
+    <div class="search-layout">
+      <div class="search-copy">
+        <span class="eyebrow">{s.eyebrow}</span>
+        <h2 id="search-demo-title">{s.title}</h2>
+        <p>{s.subtitle}</p>
+        <p class="note search-copy__hint">
+          <Icon name="info" size={15} />
+          {s.hint}
+        </p>
+      </div>
+
+      <div
+        class="search-demo reveal"
+        data-search-demo
+        data-empty={s.none}
+        data-count-label={s.countLabel}
+        data-open-label={s.open}
+        data-stations={JSON.stringify(payload)}
+      >
+        <form class="search-demo__form" role="search" onsubmit="return false">
+          <label for={`station-search-demo-${lang}`}>{s.label}</label>
+          <div class="search-demo__field">
+            <Icon name="search" size={18} />
+            <input
+              id={`station-search-demo-${lang}`}
+              type="search"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder={s.placeholder}
+              data-search-input
+            />
+            <button type="button" class="search-demo__clear" data-search-clear aria-label={s.clear}>
+              <Icon name="close" size={15} />
+            </button>
+          </div>
+        </form>
+
+        <div class="search-demo__examples">
+          <span>{s.examplesLabel}</span>
+          {
+            s.examples.map((example) => (
+              <button type="button" class="chip chip--soft" data-search-example={example}>
+                {example}
+              </button>
+            ))
+          }
+        </div>
+
+        <div class="search-demo__meta">
+          <span class="chip chip--primary">{getContent(lang).common.common.demo}</span>
+          <span class="search-demo__count" data-search-count aria-live="polite">
+            {num(stations.length, lang)} {s.countLabel}
+          </span>
+        </div>
+
+        <ul class="search-demo__results" data-search-results>
+          {
+            stations.map((st, i) => (
+              <li class="search-demo__item" data-search-item>
+                <a href={stationPath(lang, st.id)}>
+                  <span class="search-demo__idx" aria-hidden="true">{num(i + 1, lang)}</span>
+                  <span class="search-demo__names">
+                    <b>{fa ? st.nameFa : st.nameEn}</b>
+                    <em dir={fa ? 'ltr' : 'rtl'}>{fa ? st.nameEn : st.nameFa}</em>
+                  </span>
+                  {st.isHub && <span class="chip chip--line chip--xs">{fa ? 'قطب' : 'Hub'}</span>}
+                  <Icon name="chevron" size={15} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '@/scripts/search-demo.ts';
+</script>

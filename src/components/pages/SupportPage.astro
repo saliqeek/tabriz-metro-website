@@ -1,0 +1,81 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/shared/Icon.astro';
+import PageHead from '@/components/shared/PageHead.astro';
+import Breadcrumbs from '@/components/shared/Breadcrumbs.astro';
+import { SITE } from '@/config/site';
+import { getContent } from '@/i18n';
+import { pagePath, type Lang } from '@/utils/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const c = getContent(lang).common;
+const meta = getContent(lang).meta.support;
+const p = getContent(lang).pages.support;
+---
+<BaseLayout lang={lang} page="support" title={meta.title} description={meta.description} canonicalPath={pagePath(lang, 'support')}>
+  <PageHead title={p.title} intro={p.intro}>
+    <Breadcrumbs slot="breadcrumbs" lang={lang} items={[{ label: fa ? 'پشتیبانی' : 'Support' }]} />
+  </PageHead>
+
+  <section class="section">
+    <div class="container">
+      <div class="link-cards">
+        <address class="link-card" style="font-style: normal">
+          <span class="icon-tile"><Icon name="mail" size={22} /></span>
+          <h2 style="font-size: 1.1rem">{p.emailTitle}</h2>
+          <p>{p.emailBody}</p>
+          <a href={`mailto:${SITE.supportEmail}`} class="btn btn--primary btn--sm" style="align-self: flex-start">
+            <span class="ltr-num" style="direction: ltr">{SITE.supportEmail}</span>
+          </a>
+        </address>
+
+        <div class="link-card">
+          <span class="icon-tile"><Icon name="github" size={22} /></span>
+          <h2 style="font-size: 1.1rem">{p.githubTitle}</h2>
+          <p>{p.githubBody}</p>
+          <a href={SITE.issuesNew} target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--sm" style="align-self: flex-start">
+            {c.common.openOnGithub}
+            <Icon name="external" size={15} />
+          </a>
+        </div>
+
+        <div class="link-card">
+          <span class="icon-tile"><Icon name="shield" size={22} /></span>
+          <h2 style="font-size: 1.1rem">{p.privacyTitle}</h2>
+          <p>{p.privacyBody}</p>
+          <a href={pagePath(lang, 'privacy')} class="btn btn--secondary btn--sm" style="align-self: flex-start">
+            {p.privacyCta}
+            <Icon name="chevron" size={15} />
+          </a>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-top: var(--sp-7)">
+        <div class="prose">
+          <h2 style="margin-top: 0">{p.reportTitle}</h2>
+          <p>{p.reportBody}</p>
+          <ul>
+            {p.reportItems.map((item) => <li>{item}</li>)}
+          </ul>
+          <p style="margin-top: var(--sp-4)">
+            <a href={`mailto:${SITE.supportEmail}?subject=${encodeURIComponent(fa ? 'گزارش خطای زمان‌بندی مترو تبریز' : 'Tabriz Metro timetable error report')}`} class="btn btn--primary">
+              <Icon name="mail" size={17} />
+              {p.emailTitle}
+            </a>
+          </p>
+        </div>
+        <aside class="stack" style="gap: var(--sp-4)">
+          <div class="card card--soft">
+            <h2 style="font-size: 1.05rem">{p.verifyTitle}</h2>
+            <p class="note" style="margin-top: var(--sp-2)">{p.verifyBody}</p>
+          </div>
+          <p class="note">{p.responseNote}</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

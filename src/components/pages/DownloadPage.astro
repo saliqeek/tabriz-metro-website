@@ -1,0 +1,113 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/shared/Icon.astro';
+import PageHead from '@/components/shared/PageHead.astro';
+import Breadcrumbs from '@/components/shared/Breadcrumbs.astro';
+import { SITE } from '@/config/site';
+import { getContent } from '@/i18n';
+import { pagePath, type Lang } from '@/utils/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const c = getContent(lang).common;
+const meta = getContent(lang).meta.download;
+const p = getContent(lang).pages.download;
+const bazaarUrl = SITE.bazaarListingUrl;
+---
+<BaseLayout lang={lang} page="download" title={meta.title} description={meta.description} canonicalPath={pagePath(lang, 'download')}>
+  <PageHead title={p.title} intro={p.intro}>
+    <Breadcrumbs slot="breadcrumbs" lang={lang} items={[{ label: c.nav.download }]} />
+  </PageHead>
+
+  <section class="section">
+    <div class="container two-col">
+      <div class="prose">
+        <div class="card">
+          <div class="cluster" style="justify-content: space-between">
+            <span class="icon-tile"><Icon name="phone" size={22} /></span>
+            <span class="chip chip--primary">{fa ? 'اندروید ۷ و بالاتر' : 'Android 7 and up'}</span>
+          </div>
+          <h2 style="font-size: var(--fs-h3); margin: var(--sp-4) 0 var(--sp-2)">{p.primaryTitle}</h2>
+          <p class="muted">{p.primaryBody}</p>
+          <p class="note" style="margin-top: var(--sp-3)">
+            {c.footer.appVersion}: <strong class="ltr-num">{SITE.observedLatestRelease}</strong> · <span class="ltr-num">{SITE.observedLatestReleaseDate}</span>
+          </p>
+          <div class="cluster" style="margin-top: var(--sp-5)">
+            <a href={SITE.releasesLatest} target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+              <Icon name="download" size={18} />
+              {p.primaryCta}
+              <span class="sr-only">({c.common.externalLink})</span>
+            </a>
+            <a href={SITE.releases} target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+              <Icon name="github" size={18} />
+              {p.releaseCta}
+            </a>
+          </div>
+          <p class="note" style="margin-top: var(--sp-3)">{c.common.estimateNote === '' ? '' : p.assetsNote}</p>
+        </div>
+
+        <h2>{p.assetsTitle}</h2>
+        <div class="asset-list">
+          {
+            p.assets.map((asset) => (
+              <div class="asset-row">
+                <code>{asset.name}</code>
+                <span>{asset.desc}</span>
+              </div>
+            ))
+          }
+        </div>
+
+        <h2>{p.checksumTitle}</h2>
+        <p>{p.checksumBody}</p>
+        <p class="info-box info-box--neutral">{p.checksumNote}</p>
+
+        <h2>{p.stepsTitle}</h2>
+        <ol style="padding-inline-start: 1.2rem; color: var(--fg-muted); display: flex; flex-direction: column; gap: 0.5rem">
+          {p.steps.map((step) => <li>{step}</li>)}
+        </ol>
+      </div>
+
+      <aside class="stack" style="gap: var(--sp-4)">
+        <div class="card card--soft">
+          <div class="cluster">
+            <span class="icon-tile"><Icon name="shield" size={22} /></span>
+            <h2 style="font-size: 1.05rem">{p.bazaarTitle}</h2>
+          </div>
+          <p class="note" style="margin-top: var(--sp-3)">{p.bazaarBody}</p>
+          {
+            bazaarUrl && (
+              <p style="margin-top: var(--sp-4)">
+                <a href={bazaarUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm btn--block">
+                  {fa ? 'مشاهده در بازار' : 'View on Cafe Bazaar'}
+                  <Icon name="external" size={15} />
+                </a>
+              </p>
+            )
+          }
+          {!bazaarUrl && (
+            <p class="note" style="margin-top: var(--sp-3)">
+              {fa ? 'وضعیت: صفحه فروشگاه هنوز منتشر نشده است.' : 'Status: the store page is not published yet.'}
+            </p>
+          )}
+        </div>
+
+        <div class="card">
+          <h2 style="font-size: 1.05rem">{p.releaseTitle}</h2>
+          <p class="note" style="margin-top: var(--sp-2)">{p.releaseBody}</p>
+          <p style="margin-top: var(--sp-4)">
+            <a href={`${SITE.appRepo}/blob/main/CHANGELOG.md`} target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--sm btn--block">
+              <Icon name="external" size={15} />
+              CHANGELOG.md
+            </a>
+          </p>
+        </div>
+
+        <p class="note">{c.common.independentNotice}</p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
