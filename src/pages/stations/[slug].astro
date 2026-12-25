@@ -1,0 +1,10 @@
+---
+import StationPage from '@/components/pages/StationPage.astro';
+import { stations } from '@/data/line';
+
+export function getStaticPaths() {
+  return stations.map((s) => ({ params: { slug: s.id }, props: { id: s.id } }));
+}
+const { id } = Astro.props;
+---
+<StationPage lang="fa" id={id} />
