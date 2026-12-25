@@ -76,6 +76,10 @@ This copies the timetable, station coordinates, holidays, closures, screenshots,
 ## Documentation
 
 - [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) — tokens, type, components, motion, RTL/LTR rules
+- [ART_DIRECTION.md](ART_DIRECTION.md) — V2 art direction: "one continuous route", Tabriz motifs, hero scene, imagery and motion rules
+- [VISUAL_AUDIT.md](VISUAL_AUDIT.md) — findings from the V1 inspection that drove the redesign
+- [ASSET_SOURCES.md](ASSET_SOURCES.md) — provenance and license of every screenshot, font and authored artwork
+- `.agents/skills/*/SKILL.md` — six project-local agent skills: art direction, metro scene/3D rules, motion choreography, Persian/RTL, asset license audit, visual QA
 - [RESEARCH-AND-ART-DIRECTION.md](RESEARCH-AND-ART-DIRECTION.md) — reference research and original direction
 - [CONTENT-SOURCE.md](CONTENT-SOURCE.md) — every claim and its source; open owner items
 - [ASSET-CREDITS.md](ASSET-CREDITS.md) — fonts, logo, screenshots, map attribution

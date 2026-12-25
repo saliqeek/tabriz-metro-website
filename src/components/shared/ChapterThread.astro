@@ -1,0 +1,28 @@
+---
+/**
+ * A short route thread with station nodes: the recurring "one continuous
+ * journey" motif that marks a new chapter between major sections.
+ * Decorative; the label is readable text so the chapter context is also
+ * available to assistive tech.
+ */
+interface Props {
+  label: string;
+  /** Mark a node as the interchange hub (warm accent). */
+  hub?: number;
+  class?: string;
+}
+const { label, hub = 2, class: className } = Astro.props;
+const nodes = [0, 1, 2, 3];
+---
+
+<div class:list={['chapter', className]}>
+  <span class="chapter__label">{label}</span>
+  <span class="chapter__line" aria-hidden="true"></span>
+  <span class="chapter__nodes" aria-hidden="true">
+    {
+      nodes.map((n) => (
+        <span class:list={['chapter__node', { 'chapter__node--hub': n === hub }]} />
+      ))
+    }
+  </span>
+</div>

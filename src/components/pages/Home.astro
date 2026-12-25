@@ -12,6 +12,7 @@ import LineExplorer from '@/components/stations/LineExplorer.astro';
 import TimetableDemo from '@/components/timetable/TimetableDemo.astro';
 import TripDemo from '@/components/timetable/TripDemo.astro';
 import Gallery from '@/components/gallery/Gallery.astro';
+import ChapterThread from '@/components/shared/ChapterThread.astro';
 import FaqList from '@/components/faq/FaqList.astro';
 import { SITE } from '@/config/site';
 import { getContent } from '@/i18n';
@@ -62,7 +63,8 @@ const jsonLd = {
   <!-- Value proposition -->
   <section class="section" aria-labelledby="values-title">
     <div class="container">
-      <div class="section-head section-head--center reveal">
+      <ChapterThread label={fa ? 'فصل ۰۱ · چرا این برنامه' : 'Chapter 01 · Why this app'} class="reveal" />
+      <div class="section-head reveal">
         <h2 id="values-title">{h.values.title}</h2>
         <p>{h.values.subtitle}</p>
       </div>
@@ -107,6 +109,7 @@ const jsonLd = {
   <!-- Features editorial -->
   <section class="section" id="features" aria-labelledby="features-title">
     <div class="container">
+      <ChapterThread label={fa ? 'فصل ۰۲ · قابلیت‌ها' : 'Chapter 02 · Capabilities'} class="reveal" />
       <div class="section-head reveal">
         <span class="eyebrow">{h.features.eyebrow}</span>
         <h2 id="features-title">{h.features.title}</h2>
@@ -269,6 +272,7 @@ const jsonLd = {
   <!-- Gallery -->
   <section class="section" aria-labelledby="gallery-title">
     <div class="container">
+      <ChapterThread label={fa ? 'فصل ۰۳ · نمای برنامه' : 'Chapter 03 · Inside the app'} class="reveal" />
       <div class="section-head reveal">
         <span class="eyebrow">{h.gallery.eyebrow}</span>
         <h2 id="gallery-title">{h.gallery.title}</h2>
