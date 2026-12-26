@@ -110,9 +110,16 @@
 }
 
 /* Names stay quiet to avoid crowding; the selected and hub stations keep theirs,
-   and any marker shows its name on hover or keyboard focus. */
+   and any marker shows its name on hover or keyboard focus. The label is out of
+   flow and ignores the pointer, so a hidden name never covers a neighbour's dot
+   and the button's hit area stays the size of its dot. */
 .n3d__marker-name {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
   opacity: 0;
+  pointer-events: none;
   transition: opacity var(--dur-2) var(--ease);
 }
 
