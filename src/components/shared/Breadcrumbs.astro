@@ -9,6 +9,19 @@ interface Props {
 }
 const { lang, items } = Astro.props;
 const home = getContent(lang).common.nav.home;
+const site = Astro.site ?? new URL('https://tabriz-metro-website.pages.dev');
+const homePath = pagePath(lang, 'home');
+const trail = [{ label: home, href: homePath }, ...items];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map((item, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: item.label,
+    item: new URL(item.href ?? Astro.url.pathname, site).toString(),
+  })),
+};
 ---
 <nav class="breadcrumbs" aria-label={lang === 'fa' ? 'مسیر صفحه' : 'Breadcrumb'}>
   <a href={pagePath(lang, 'home')}>{home}</a>
@@ -21,3 +34,4 @@ const home = getContent(lang).common.nav.home;
     ))
   }
 </nav>
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

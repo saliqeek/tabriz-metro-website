@@ -1,0 +1,179 @@
+---
+/**
+ * V4 "The Line in its own pictures": a photographic index of Line 1.
+ * Rail 1 — the first six stations in line order, each with its own archival
+ * street-entrance photograph (Ziraksima, 1 Oct 2015, CC BY-SA 4.0).
+ * Rail 2 — under the roof: platform and underpass photographs (AmirAK,
+ * 31 Oct 2015, CC BY-SA 4.0).
+ * Captions, dates and credits are always visible; every card links to its
+ * station page. No JavaScript is needed to scroll; the buttons are an
+ * enhancement added by `archive-rail.ts`.
+ */
+import Photo from '@/components/shared/Photo.astro';
+import Icon from '@/components/shared/Icon.astro';
+import manifest from '@/data/media-assets.json';
+import { stations as allStations } from '@/data/line';
+import { getContent, num } from '@/i18n';
+import { pagePath, stationPath, type Lang } from '@/utils/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const m = getContent(lang).media.archive;
+const assets = manifest.assets as Array<{
+  id: string; group: 'tabriz-metro' | 'tabriz-architecture'; creator: string;
+  altFa: string; altEn: string; captured: string;
+}>;
+const asset = (id: string) => {
+  const a = assets.find((x) => x.id === id);
+  if (!a) throw new Error(`Unknown photo: ${id}`);
+  return a;
+};
+
+type Card = { stationId: string; photoId: string; role: string; no: string };
+const entrances: Card[] = [
+  { stationId: 'eyl-goli', photoId: 'tabriz-metro-elgoli-station-2015', role: m.roleEntrance, no: '01' },
+  { stationId: 'sahand', photoId: 'tabriz-metro-sahand-station-2015', role: m.roleEntrance, no: '02' },
+  { stationId: 'emam-reza', photoId: 'tabriz-metro-emam-reza-station-2015', role: m.roleEntrance, no: '03' },
+  { stationId: 'khayyam', photoId: 'tabriz-metro-khayyam-station-2015', role: m.roleEntrance, no: '04' },
+  { stationId: '29-bahman', photoId: 'tabriz-metro-29-bahman-station-2015', role: m.roleEntrance, no: '05' },
+  { stationId: 'ostad-shahriar', photoId: 'tabriz-metro-ostad-shahriar-entrance-2015', role: m.roleEntrance, no: '06' },
+];
+const below: Array<Card & { tall?: boolean }> = [
+  { stationId: 'khayyam', photoId: 'tabriz-metro-khayyam-platform-2015', role: m.rolePlatform, no: '01' },
+  { stationId: 'sahand', photoId: 'tabriz-metro-sahand-platform-2015', role: m.rolePlatform, no: '02' },
+  { stationId: 'khayyam', photoId: 'tabriz-metro-khayyam-concourse-2015', role: m.roleConcourse, no: '03', tall: true },
+];
+const pad = (n: string) => (fa ? n.replace(/[0-9]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]!) : n);
+const nameOf = (id: string) => allStations.find((x) => x.id === id)!;
+const cardName = (id: string) => {
+  const st = nameOf(id);
+  return fa ? st.nameFa : st.nameEn;
+};
+const cardSub = (id: string) => {
+  const st = nameOf(id);
+  return fa ? st.nameEn : st.nameFa;
+};
+const orderOf = (id: string) => allStations.find((x) => x.id === id)!.index;
+---
+
+<section class="section archive" aria-labelledby="archive-title" data-archive-scope>
+  <div class="container archive__head reveal">
+    <div>
+      <span class="eyebrow">{m.label}</span>
+      <h2 id="archive-title">{m.title}</h2>
+    </div>
+    <div class="archive__intro">
+      <p>{m.body}</p>
+      <div class="archive__nav" data-archive-nav hidden>
+        <button type="button" class="icon-btn archive__btn" data-archive-prev aria-label={m.prev}>
+          <Icon name={fa ? 'arrow-end' : 'arrow-start'} size={18} />
+        </button>
+        <button type="button" class="icon-btn archive__btn" data-archive-next aria-label={m.next}>
+          <Icon name={fa ? 'arrow-start' : 'arrow-end'} size={18} />
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="archive__rail" data-archive-rail tabindex="0" role="region" aria-label={m.railLabel}>
+    <ol class="archive__track">
+      {
+        entrances.map((c) => {
+          const a = asset(c.photoId);
+          return (
+            <li class="archive__card">
+              <a class="archive__link" href={stationPath(lang, c.stationId)} aria-label={`${m.openStation}: ${cardName(c.stationId)}`}>
+                <Photo
+                  id={a.id}
+                  group={a.group}
+                  width={2560}
+                  height={1920}
+                  alt={fa ? a.altFa : a.altEn}
+                  sizes="(min-width: 1080px) 420px, (min-width: 640px) 360px, 80vw"
+                />
+                <span class="archive__cap">
+                  <span class="archive__no" aria-hidden="true">{pad(c.no)}</span>
+                  <span class="archive__names">
+                    <strong>{cardName(c.stationId)}</strong>
+                    <span class="archive__sub" dir="ltr">{cardSub(c.stationId)}</span>
+                  </span>
+                  <span class="archive__meta">
+                    <span>{c.role} · {m.date}</span>
+                    <span class="archive__credit">{a.creator} · CC BY-SA 4.0</span>
+                  </span>
+                </span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </div>
+
+  <div class="container archive__sub-head reveal">
+    <h3>{m.belowTitle}</h3>
+    <p>{m.belowBody}</p>
+    <div class="archive__nav" data-archive-nav hidden>
+      <button type="button" class="icon-btn archive__btn" data-archive-prev aria-label={m.prev}>
+        <Icon name={fa ? 'arrow-end' : 'arrow-start'} size={18} />
+      </button>
+      <button type="button" class="icon-btn archive__btn" data-archive-next aria-label={m.next}>
+        <Icon name={fa ? 'arrow-start' : 'arrow-end'} size={18} />
+      </button>
+    </div>
+  </div>
+
+  <div class="archive__rail archive__rail--below" data-archive-rail tabindex="0" role="region" aria-label={m.belowTitle}>
+    <ol class="archive__track">
+      {
+        below.map((c) => {
+          const a = asset(c.photoId);
+          const st = allStations[orderOf(c.stationId)]!;
+          return (
+            <li class:list={['archive__card', { 'archive__card--tall': c.tall }]}>
+              <a class="archive__link" href={stationPath(lang, c.stationId)} aria-label={`${m.openStation}: ${cardName(c.stationId)}`}>
+                <Photo
+                  id={a.id}
+                  group={a.group}
+                  width={c.tall ? 1913 : 2560}
+                  height={c.tall ? 2551 : 1920}
+                  alt={fa ? a.altFa : a.altEn}
+                  sizes="(min-width: 1080px) 420px, (min-width: 640px) 360px, 80vw"
+                />
+                <span class="archive__cap">
+                  <span class="archive__no" aria-hidden="true">{pad(c.no)}</span>
+                  <span class="archive__names">
+                    <strong>{cardName(c.stationId)}</strong>
+                    <span class="archive__sub" dir="ltr">{cardSub(c.stationId)}</span>
+                  </span>
+                  <span class="archive__meta">
+                    <span>{c.role} · {m.date}</span>
+                    <span class="archive__credit">{a.creator} · CC BY-SA 4.0</span>
+                  </span>
+                </span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </div>
+
+  <div class="container archive__foot reveal">
+    <p>
+      <Icon name="info" size={15} />
+      <span>{m.foot}</span>
+    </p>
+    <a href={pagePath(lang, 'credits')} class="archive__link-more">
+      {m.credits}
+      <Icon name="chevron" size={15} />
+    </a>
+  </div>
+</section>
+
+<script>
+  import '@/scripts/archive-rail.ts';
+</script>

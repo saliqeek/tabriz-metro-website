@@ -26,3 +26,6 @@ Thumbs.db
 # Desktop tooling metadata
 .freebuff/
 .cloud-attachments/
+
+# V4 photo originals (local only, not committed)
+media-src/

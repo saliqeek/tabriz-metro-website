@@ -15,6 +15,7 @@ export const commonEn: CommonCopy = {
     schedule: 'Schedule',
     howItWorks: 'How to Use',
     about: 'About',
+    guide: 'Metro guide',
     download: 'Download App',
     menu: 'Menu',
     closeMenu: 'Close menu',

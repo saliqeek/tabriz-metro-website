@@ -58,6 +58,7 @@ export interface CommonCopy {
     schedule: string;
     howItWorks: string;
     about: string;
+    guide: string;
     download: string;
     menu: string;
     closeMenu: string;

@@ -42,6 +42,27 @@ Audited source: `https://github.com/saliqeek/tabriz-metro`, commit `853915338642
 ## Things deliberately not published
 
 - No ratings, download counts, user counts, reviews, awards, press mentions or social links (none are verified).
-- No fares, opening hours, station facilities, parking, accessibility or ticketing information (not in the source).
+- The app pages do not publish fares, opening hours, station facilities, parking or accessibility information (not in the app source). Since V5, the separate `/guide/` page publishes some of these **as public operator facts, each with a source and check date**, and never as app features (see the section at the end).
 - No real-time train tracking, live service alerts or GPS claims.
 - No claim of official affiliation with Tabriz Urban Railway Organization, Tabriz Municipality or the metro operator.
+## V5 guide sources (public operator facts, not from the app repo)
+
+Page: `/guide/` (fa) and `/en/guide/` (en). All links were checked on 2026-12-26 (= 5 Dey 1405). The guide is independent content and does not change what the app or its timetable claim. Full research notes and confidence levels: `REFERENCE-RESEARCH.md`.
+
+| Guide fact | Source | Source date | Caveat shown on the page |
+|---|---|---|---|
+| Operator: سازمان حمل‌ونقل ریلی شهرداری تبریز (قطارشهری تبریز و حومه), site tabrizmetro.ir | Official website http://tabrizmetro.ir/ | checked 2026-12-26 | Independence notice |
+| Line 1 is the only operating line; 18 stations, El Goli ↔ Noor Laleh; phases in Shahrivar 1394, 1395, Bahman 1398 | Official station table and network pages | — | — |
+| Length: 17.2 km official network page; ~18 km in 2026 report | http://tabrizmetro.ir/?PageID=69; http://tabrizmetro.ir/?MID=21&Type=News&id=1926 | report 2026-12-05 | Both official values are shown |
+| Hours: every day 06:00–22:00 | Official report, id=1926 | 2026-12-05 | — |
+| Thursday/Friday/holidays 07:30–21:00 | Official notice, id=1929 | 2026-12-08 | Notices are not fully consistent; check the day's official timetable |
+| Headway about 15 minutes | IRNA https://www.irna.ir/news/86028360/ | 2025-12-17 | — |
+| 1404 fare: 4,400 toman card / 5,000 toman paper single, from 1 Farvardin 1404 | Official fare notice http://tabrizmetro.ir/?ID=1567&MID=21&Type=News | 2025-03-17 | — |
+| Reported 1405 fare: 6,000 / 7,000 toman from 6 Farvardin 1405 | ILNA report | Farvardin 1405 | Not confirmed on the official site |
+| Free travel: Manzelat card and Behzisti card | 1404 fare notice | 2025-03-17 | Attributed to the 1404 notice |
+| Lines 2, 3, 4 under construction; approximate lengths and station counts; no opening dates | Official report, id=1926 | 2026-12-05 | — |
+| New entrances and 10 escalators at Salar-e Melli, Meydan Qonqa, Imam Hossein, Shahid Bakeri (Laleh) | Official release, id=1902 | 2026-11-03 | — |
+| Escalators/lifts are station equipment; no per-station accessibility list found | Official equipment page | — | Stated as unknown per station |
+| Line 1 does not serve the airport or railway station | Derived from the official 18-station list | — | — |
+
+Open items for the owner: review the 1405 fare once the operator publishes it; re-check hours and line status before each release (the guide states its check date).

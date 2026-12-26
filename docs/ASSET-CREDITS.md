@@ -78,3 +78,6 @@ The seven files above and their derivatives under `public/media/photos/` are CC 
 - No video assets: no freely licensed Tabriz Metro video was found (Commons category and video search, 2026-12-25).
 - No stock photography, no AI-generated images.
 - Source originals are not committed to this repository.
+## V4 additions (26 December 2026)
+
+Nine archival photographs (Ziraksima, 6 station entrances, 1 Oct 2015; AmirAK, 2 platforms + 1 underpass, 31 Oct 2015; all CC BY-SA 4.0, Wikimedia Commons) were added for the home archive rail and six station page headers. Asset ids, SHA-256 of the downloaded originals, alt text (fa/en), dimensions and intended use are kept in `src/data/media-assets.json`; the full attribution table with Commons source links is in the root `ASSET-CREDITS.md` ("Documentary photographs added in V4").

@@ -11,7 +11,8 @@ export type PageKey =
   | 'about'
   | 'support'
   | 'download'
-  | 'credits';
+  | 'credits'
+  | 'guide';
 
 const EN_SEGMENT: Record<Exclude<PageKey, 'home'>, string> = {
   features: 'features',
@@ -24,6 +25,7 @@ const EN_SEGMENT: Record<Exclude<PageKey, 'home'>, string> = {
   support: 'support',
   download: 'download',
   credits: 'credits',
+  guide: 'guide',
 };
 
 /** Extra routes that only get crawled through the sitemap. */

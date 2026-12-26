@@ -8,6 +8,7 @@ import { stations, timetable, stationGeo } from '@/data/line';
 import { departureClocks } from '@/utils/timetable';
 import { getContent, num } from '@/i18n';
 import { pagePath, stationPath, type Lang } from '@/utils/routes';
+import { stationPhoto } from '@/utils/pagePhotos';
 
 interface Props {
   lang: Lang;
@@ -46,9 +47,34 @@ const description = fa
   : `${station.nameEn} station, stop ${index + 1} on Tabriz Metro Line 1. First and last train times, neighbouring stations and trip planning.`;
 const shotFor = station.isHub ? 'map' : index % 2 === 0 ? 'home' : 'map';
 const destDefault = next ?? prev ?? station;
+const archivePhoto = stationPhoto(lang, station.id);
+const photoBase = archivePhoto ? `/media/photos/${archivePhoto.group}/${archivePhoto.id}` : '';
+const photoWidths = [640, 960, 1440, 1920];
+const photoSrcset = (ext: string) => photoWidths.map((w) => `${photoBase}-${w}.${ext} ${w}w`).join(', ');
 ---
 <BaseLayout lang={lang} page="stations" slug={station.id} title={title} description={description} canonicalPath={stationPath(lang, station.id)}>
-  <section class="page-head">
+  <section class:list={['page-head', 'station-head', { 'page-head--photo': archivePhoto }]}>
+    {
+      archivePhoto && (
+        <div class="page-head__photo station-head__photo" aria-hidden="true">
+          <picture>
+            <source type="image/avif" srcset={photoSrcset('avif')} sizes="100vw" />
+            <source type="image/webp" srcset={photoSrcset('webp')} sizes="100vw" />
+            <img
+              src={`${photoBase}-1440.jpg`}
+              srcset={photoSrcset('jpg')}
+              sizes="100vw"
+              alt=""
+              width={archivePhoto.width}
+              height={archivePhoto.height}
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </picture>
+        </div>
+      )
+    }
     <div class="container">
     <div class="page-head__inner">
     <Breadcrumbs
@@ -99,6 +125,13 @@ const destDefault = next ?? prev ?? station;
         </div>
         {station.isHub && <p class="info-box">{sp.hubNote}</p>}
         {(!prev || !next) && <p class="info-box info-box--neutral">{sp.terminalNote}</p>}
+        {
+          archivePhoto && (
+            <p class="page-head__credit station-head__credit">
+              <span>{archivePhoto.credit}</span>
+            </p>
+          )
+        }
       </div>
       <div style="display: flex; justify-content: center">
         <Phone

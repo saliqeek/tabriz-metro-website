@@ -36,6 +36,7 @@ Node 22+ is recommended (tested on Node 26).
 | About | `/about/` | `/en/about/` |
 | Support | `/support/` | `/en/support/` |
 | Download | `/download/` | `/en/download/` |
+| Tabriz Metro passenger guide (hours, fares, lines, sources) | `/guide/` | `/en/guide/` |
 | Photo credits and licences | `/credits/` | `/en/credits/` |
 | 404 | `/404.html` | `/en/404/` |
 
@@ -77,6 +78,10 @@ This copies the timetable, station coordinates, holidays, closures, screenshots,
 
 ## Documentation
 
+- [CREATIVE-DIRECTION.md](CREATIVE-DIRECTION.md) — V4/V5 concept: "The Line, in Its Own Pictures", art direction and motion principles
+- [REFERENCE-RESEARCH.md](REFERENCE-RESEARCH.md) — V4/V5 references, imagery sources and the sourced passenger facts behind the guide
+- [SEO-CONTENT-STRATEGY.md](SEO-CONTENT-STRATEGY.md) — V5 audience, qualitative keyword map, page architecture, technical SEO and structured data
+- [PRODUCTION-LOG.md](PRODUCTION-LOG.md) — what was done in V4/V5, tools, checks and remaining gaps
 - [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) — tokens, type, components, motion, RTL/LTR rules
 - [ART_DIRECTION.md](ART_DIRECTION.md) — V2 art direction: "one continuous route", Tabriz motifs, hero scene, imagery and motion rules
 - [VISUAL_AUDIT.md](VISUAL_AUDIT.md) — findings from the V1 inspection that drove the redesign

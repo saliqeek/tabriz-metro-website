@@ -14,6 +14,7 @@ import TripDemo from '@/components/timetable/TripDemo.astro';
 import Gallery from '@/components/gallery/Gallery.astro';
 import ChapterThread from '@/components/shared/ChapterThread.astro';
 import LineStory from '@/components/home/LineStory.astro';
+import LineArchive from '@/components/home/LineArchive.astro';
 import CityBand from '@/components/home/CityBand.astro';
 import FaqList from '@/components/faq/FaqList.astro';
 import { SITE } from '@/config/site';
@@ -31,12 +32,14 @@ const meta = getContent(lang).home.meta;
 const h = getContent(lang).home;
 const features = getContent(lang).features;
 const faq = getContent(lang).faq;
+const guide = getContent(lang).guide;
 
 const editorialIds = ['nextTrain', 'lineMap', 'tripPlanner', 'reminders'];
 const editorial = editorialIds.map((id) => features.find((f) => f.id === id)!).filter(Boolean);
 const moreFeatures = features.filter((f) => !editorialIds.includes(f.id));
 
-const jsonLd = {
+const jsonLd = [
+  {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: fa ? 'مترو تبریز' : 'Tabriz Metro',
@@ -52,7 +55,16 @@ const jsonLd = {
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   author: { '@type': 'Person', name: 'Salar Havizari' },
   isAccessibleForFree: true,
-};
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: fa ? 'مترو تبریز' : 'Tabriz Metro',
+    url: new URL(pagePath(lang, 'home'), Astro.site ?? 'https://tabriz-metro-website.pages.dev').toString(),
+    inLanguage: ['fa-IR', 'en'],
+    publisher: { '@type': 'Person', name: 'Salar Havizari' },
+  },
+];
 ---
 
 <BaseLayout lang={lang} page="home" title={meta.title} description={meta.description} canonicalPath={pagePath(lang, 'home')} jsonLd={jsonLd}>
@@ -62,32 +74,11 @@ const jsonLd = {
   <!-- Real Line 1 photographs (archival, credited) -->
   <LineStory lang={lang} />
 
+  <!-- V4: the line's own picture archive, station by station -->
+  <LineArchive lang={lang} />
+
   <!-- Line 1 in numbers -->
   <StatsBand lang={lang} />
-
-  <!-- Value proposition -->
-  <section class="section" aria-labelledby="values-title">
-    <div class="container">
-      <ChapterThread label={fa ? 'فصل ۰۱ · چرا این برنامه' : 'Chapter 01 · Why this app'} class="reveal" />
-      <div class="section-head reveal">
-        <h2 id="values-title">{h.values.title}</h2>
-        <p>{h.values.subtitle}</p>
-      </div>
-      <div class="values-grid">
-        {
-          h.values.items.map((item, i) => (
-            <article class="value-card reveal">
-              <span class="value-card__num" aria-hidden="true">{fa ? ['۰۱', '۰۲', '۰۳'][i] : `0${i + 1}`}</span>
-              <span class="icon-tile"><Icon name={['offline', 'shield', 'pin'][i] ?? 'info'} size={24} /></span>
-              <span class="value-card__tag">{item.tag}</span>
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
 
   <LineExplorer lang={lang} />
 
@@ -117,7 +108,7 @@ const jsonLd = {
   <!-- Features editorial -->
   <section class="section" id="features" aria-labelledby="features-title">
     <div class="container">
-      <ChapterThread label={fa ? 'فصل ۰۲ · قابلیت‌ها' : 'Chapter 02 · Capabilities'} class="reveal" />
+      <ChapterThread label={fa ? 'فصل ۰۱ · قابلیت‌ها' : 'Chapter 01 · Capabilities'} class="reveal" />
       <div class="section-head reveal">
         <span class="eyebrow">{h.features.eyebrow}</span>
         <h2 id="features-title">{h.features.title}</h2>
@@ -156,19 +147,7 @@ const jsonLd = {
         }
       </div>
 
-      <div class="scenario-grid" style="margin-top: var(--sp-7)">
-        {
-          moreFeatures.map((f) => (
-            <article class="scenario reveal">
-              <span class="icon-tile icon-tile--line"><Icon name={f.icon} size={22} /></span>
-              <h3>{f.title}</h3>
-              <p>{f.body}</p>
-              {f.note && <p class="note">{f.note}</p>}
-            </article>
-          ))
-        }
-      </div>
-      <div class="cluster" style="margin-top: var(--sp-6)">
+      <div class="cluster" style="margin-top: var(--sp-7)">
         <a href={pagePath(lang, 'features')} class="btn btn--secondary">
           {h.features.all}
           <Icon name="chevron" size={16} />
@@ -280,7 +259,7 @@ const jsonLd = {
   <!-- Gallery -->
   <section class="section" aria-labelledby="gallery-title">
     <div class="container">
-      <ChapterThread label={fa ? 'فصل ۰۳ · نمای برنامه' : 'Chapter 03 · Inside the app'} class="reveal" />
+      <ChapterThread label={fa ? 'فصل ۰۲ · نمای برنامه' : 'Chapter 02 · Inside the app'} class="reveal" />
       <div class="section-head reveal">
         <span class="eyebrow">{h.gallery.eyebrow}</span>
         <h2 id="gallery-title">{h.gallery.title}</h2>
@@ -306,24 +285,33 @@ const jsonLd = {
     </div>
   </section>
 
-  <!-- Scenarios -->
-  <section class="section" aria-labelledby="scenarios-title">
+  <!-- V5: sourced Tabriz Metro guide teaser -->
+  <section class="section" aria-labelledby="guide-band-title">
     <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">{h.scenarios.eyebrow}</span>
-        <h2 id="scenarios-title">{h.scenarios.title}</h2>
-        <p>{h.scenarios.subtitle}</p>
-      </div>
-      <div class="scenario-grid">
-        {
-          h.scenarios.items.map((item) => (
-            <article class="scenario reveal">
-              <span class="chip chip--primary">{item.tag}</span>
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-            </article>
-          ))
-        }
+      <div class="guide-band__inner reveal">
+        <div class="guide-band__intro">
+          <span class="eyebrow">{fa ? 'راهنمای مستقل · منبع‌دار' : 'Independent guide · sourced'}</span>
+          <h2 id="guide-band-title">{guide.title}</h2>
+          <p>{guide.intro}</p>
+        </div>
+        <div class="guide-band__links">
+          <a href={pagePath(lang, 'guide') + '#hours'}>
+            <strong>{guide.toc[1]!.label}</strong>
+            <span>{guide.hours.rows[0]!.value} · {guide.hours.rows[2]!.value}</span>
+          </a>
+          <a href={pagePath(lang, 'guide') + '#fares'}>
+            <strong>{guide.toc[2]!.label}</strong>
+            <span>{guide.fares.rows[0]!.value} · {guide.fares.rows[1]!.value}</span>
+          </a>
+          <a href={pagePath(lang, 'guide') + '#lines'}>
+            <strong>{guide.toc[3]!.label}</strong>
+            <span>{fa ? 'خط ۲، ۳ و ۴ هنوز در دست ساخت‌اند' : 'Lines 2, 3 and 4 are still under construction'}</span>
+          </a>
+          <a class="btn btn--secondary btn--sm" href={pagePath(lang, 'guide')}>
+            {fa ? 'خواندن راهنمای کامل' : 'Read the full guide'}
+            <Icon name="chevron" size={15} />
+          </a>
+        </div>
       </div>
     </div>
   </section>

@@ -59,6 +59,7 @@ const helpLinks: { key: PageKey; label: string }[] = [
       <nav class="footer-col" aria-label={f.explore}>
         <h2>{f.explore}</h2>
         <ul>
+          <li><a href={pagePath(lang, 'guide')}>{c.nav.guide}</a></li>
           <li><a href={pagePath(lang, 'stations')}>{c.nav.stations}</a></li>
           <li><a href={pagePath(lang, 'schedule')}>{c.nav.schedule}</a></li>
           <li><a href={`${pagePath(lang, 'home')}#line`}>{c.nav.line}</a></li>

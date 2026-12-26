@@ -46,3 +46,20 @@ Licence text: https://creativecommons.org/licenses/by-sa/4.0/. Changes: files re
 ## Not used
 
 No assets, code, fonts, images or logos from Bevel Health, YumLog, Awwwards, CSS Design Awards or any stock photo/illustration service are used. No external image hotlinks exist; all assets are served from this site. No video is used (no free-licensed Tabriz Metro footage was found). No AI-generated imagery is used.
+## Documentary photographs added in V4 (CC BY-SA 4.0)
+
+Nine more real photographs from Wikimedia Commons, verified 2026-12-26 (originals downloaded to a local, git-ignored `media-src/`; only resized AVIF/WebP/JPEG derivatives are committed). Per-photo hash, alt text and intended use: `src/data/media-assets.json`; public attribution: `/credits/`.
+
+| Photo (asset id) | Author | Captured | Source (Commons) | Licence | Used on |
+|---|---|---|---|---|---|
+| Eyl Goli station entrance, 2015 (`tabriz-metro-elgoli-station-2015`) | Ziraksima | 2015-10-01 | [ElgoliStation.jpg](https://commons.wikimedia.org/wiki/File:ElgoliStation.jpg) | CC BY-SA 4.0 | Home archive (plate 01), Eyl Goli station header |
+| Sahand station entrance, 2015 (`tabriz-metro-sahand-station-2015`) | Ziraksima | 2015-10-01 | [SahandStation.jpg](https://commons.wikimedia.org/wiki/File:SahandStation.jpg) | CC BY-SA 4.0 | Home archive (02), Sahand station header |
+| Emam Reza station entrance, 2015 (`tabriz-metro-emam-reza-station-2015`) | Ziraksima | 2015-10-01 | [EmamRezaStation.jpg](https://commons.wikimedia.org/wiki/File:EmamRezaStation.jpg) | CC BY-SA 4.0 | Home archive (03), Emam Reza station header |
+| Khayyam station entrance, 2015 (`tabriz-metro-khayyam-station-2015`) | Ziraksima | 2015-10-01 | [KhayyamStation.jpg](https://commons.wikimedia.org/wiki/File:KhayyamStation.jpg) | CC BY-SA 4.0 | Home archive (04), Khayyam station header |
+| 29 Bahman station entrance, 2015 (`tabriz-metro-29-bahman-station-2015`) | Ziraksima | 2015-10-01 | [29BahmanStation.jpg](https://commons.wikimedia.org/wiki/File:29BahmanStation.jpg) | CC BY-SA 4.0 | Home archive (05), 29 Bahman station header |
+| Ostad Shahriar station entrance wall, 2015 (`tabriz-metro-ostad-shahriar-entrance-2015`) | Ziraksima | 2015-10-01 | [OstadShahryarStation.jpg](https://commons.wikimedia.org/wiki/File:OstadShahryarStation.jpg) | CC BY-SA 4.0 | Home archive (06), Ostad Shahriar station header |
+| Khayyam station platform, 2015 (`tabriz-metro-khayyam-platform-2015`) | AmirAK | 2015-10-31 | [Khayyam Metro Station2.jpg](https://commons.wikimedia.org/wiki/File:Khayyam_Metro_Station2.jpg) | CC BY-SA 4.0 | Home archive "under the roof", guide banner |
+| Khayyam station underpass, 2015 (`tabriz-metro-khayyam-concourse-2015`) | AmirAK | 2015-10-31 | [Khayyam Metro Station.jpg](https://commons.wikimedia.org/wiki/File:Khayyam_Metro_Station.jpg) | CC BY-SA 4.0 | Home archive "under the roof" |
+| Sahand station platform, 2015 (`tabriz-metro-sahand-platform-2015`) | AmirAK | 2015-10-31 | [Sahand Station2.jpg](https://commons.wikimedia.org/wiki/File:Sahand_Station2.jpg) | CC BY-SA 4.0 | Home archive "under the roof" |
+
+Changes: resized (640–1920 px), re-encoded to AVIF/WebP/JPEG, colour slightly reduced in CSS, cropped by fixed aspect ratios in the archive rail, shown under dark scrims in station headers. Derivatives remain CC BY-SA 4.0. Author, source, licence, change notice and share-alike are kept together on `/credits/`, in this file, in `docs/ASSET-CREDITS.md` and in `src/data/media-assets.json`. All are archival (October 2015) and are labelled as such; they are not current views.

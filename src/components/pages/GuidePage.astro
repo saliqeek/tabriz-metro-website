@@ -1,0 +1,214 @@
+---
+/**
+ * Tabriz Metro passenger guide (V5). Sourced, dated facts about Line 1,
+ * hours, fares, lines under construction and station access. Independent
+ * website: every time-sensitive number carries a source and a check date.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHead from '@/components/shared/PageHead.astro';
+import Breadcrumbs from '@/components/shared/Breadcrumbs.astro';
+import FaqList from '@/components/faq/FaqList.astro';
+import Icon from '@/components/shared/Icon.astro';
+import { getContent } from '@/i18n';
+import { pagePath, type Lang } from '@/utils/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const c = getContent(lang).common;
+const g = getContent(lang).guide;
+const ct = c.common;
+
+const banner = {
+  id: 'tabriz-metro-khayyam-platform-2015',
+  group: 'tabriz-metro' as const,
+  alt: fa
+    ? 'عکس آرشیوی: قطار خط یک کنار سکوی ایستگاه خیام زیر نور پیوستهٔ سقف، آبان ۱۳۹۴'
+    : 'Archival photo: a Line 1 train along the platform at Khayyam station under a continuous strip of ceiling light, October 2015',
+  credit: fa
+    ? 'سکوی ایستگاه خیام، آبان ۱۳۹۴ — عکس آرشیوی · AmirAK · CC BY-SA 4.0'
+    : 'Khayyam station platform, October 2015 — archival photo · AmirAK · CC BY-SA 4.0',
+  width: 2560,
+  height: 1920,
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: c.htmlLang,
+  mainEntity: g.faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+const ext = (url: string) => (url.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {});
+void ct;
+---
+
+<BaseLayout lang={lang} page="guide" title={g.meta.title} description={g.meta.description} canonicalPath={pagePath(lang, 'guide')} jsonLd={jsonLd}>
+  <PageHead title={g.title} intro={g.intro} eyebrow={c.nav.guide} photo={banner}>
+    <Breadcrumbs slot="breadcrumbs" lang={lang} items={[{ label: c.nav.guide }]} />
+  </PageHead>
+
+  <section class="section guide">
+    <div class="container guide__layout">
+      <aside class="guide__aside">
+        <p class="guide__checked">
+          <Icon name="clock" size={16} />
+          <span>{g.updatedLabel}: <strong>{g.updated}</strong></span>
+        </p>
+        <p class="info-box">{g.notice}</p>
+        <a class="guide__official" href={g.officialUrl} target="_blank" rel="noopener noreferrer">
+          <Icon name="globe" size={16} />
+          <span>{g.officialLabel}<strong dir="ltr">tabrizmetro.ir</strong></span>
+        </a>
+        <nav class="guide__toc" aria-label={g.tocLabel}>
+          <h2>{g.tocLabel}</h2>
+          <ol>
+            {g.toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}
+          </ol>
+        </nav>
+      </aside>
+
+      <div class="guide__body">
+        <section id="line-1" class="guide__section" aria-labelledby="g-line1">
+          <h2 id="g-line1">{g.line1.title}</h2>
+          <p>{g.line1.body}</p>
+          <dl class="guide-facts">
+            {g.line1.facts.map((f) => (
+              <div class="guide-fact">
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="guide__note">{g.line1.note}</p>
+          <div class="guide__actions">
+            <a class="btn btn--primary btn--sm" href={pagePath(lang, 'stations')}>
+              {g.line1.stationsCta}
+              <Icon name="chevron" size={15} />
+            </a>
+            <a class="btn btn--secondary btn--sm" href={pagePath(lang, 'schedule')}>{g.line1.timetableCta}</a>
+          </div>
+        </section>
+
+        <section id="hours" class="guide__section" aria-labelledby="g-hours">
+          <h2 id="g-hours">{g.hours.title}</h2>
+          <p>{g.hours.lead}</p>
+          <dl class="guide-rows">
+            {g.hours.rows.map((r) => (
+              <div class="guide-row">
+                <dt>{r.label}</dt>
+                <dd>
+                  <strong class="guide-row__value">{r.value}</strong>
+                  <span class="guide-row__src">{r.source}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <div class="guide__split">
+            <div class="guide__card">
+              <h3>{g.hours.conflictTitle}</h3>
+              <p>{g.hours.conflict}</p>
+            </div>
+            <div class="guide__card">
+              <h3>{g.hours.appTitle}</h3>
+              <p>{g.hours.appNote}</p>
+              <a class="guide__inline-link" href={pagePath(lang, 'schedule')}>{g.hours.cta}<Icon name="chevron" size={14} /></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="fares" class="guide__section" aria-labelledby="g-fares">
+          <h2 id="g-fares">{g.fares.title}</h2>
+          <p>{g.fares.lead}</p>
+          <dl class="guide-rows guide-rows--compact">
+            {g.fares.rows.map((r) => (
+              <div class="guide-row">
+                <dt>{r.label}</dt>
+                <dd><strong class="guide-row__value">{r.value}</strong></dd>
+              </div>
+            ))}
+          </dl>
+          <p class="guide__note">{g.fares.source}</p>
+          <div class="guide__split">
+            <div class="guide__card">
+              <h3>{g.fares.newerTitle}</h3>
+              <p>{g.fares.newer}</p>
+            </div>
+            <div class="guide__card">
+              <h3>{g.fares.freeTitle}</h3>
+              <p>{g.fares.free}</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="lines" class="guide__section" aria-labelledby="g-lines">
+          <h2 id="g-lines">{g.lines.title}</h2>
+          <p>{g.lines.lead}</p>
+          <ul class="guide-lines">
+            {g.lines.items.map((it) => (
+              <li class="guide-line">
+                <div class="guide-line__head">
+                  <strong>{it.name}</strong>
+                  <span class="chip chip--primary">{it.status}</span>
+                </div>
+                <p>{it.body}</p>
+              </li>
+            ))}
+          </ul>
+          <div class="guide__card">
+            <h3>{g.lines.airportTitle}</h3>
+            <p>{g.lines.airport}</p>
+          </div>
+        </section>
+
+        <section id="access" class="guide__section" aria-labelledby="g-access">
+          <h2 id="g-access">{g.access.title}</h2>
+          <p>{g.access.body} <span class="guide-row__src">{g.access.bodySource}</span></p>
+          <div class="guide__card">
+            <h3>{g.access.a11yTitle}</h3>
+            <p>{g.access.a11y}</p>
+          </div>
+        </section>
+
+        <section id="app" class="guide__section" aria-labelledby="g-app">
+          <h2 id="g-app">{g.app.title}</h2>
+          <p>{g.app.body}</p>
+          <div class="guide__actions">
+            <a class="btn btn--primary btn--sm" href={pagePath(lang, 'schedule')}>{g.app.schedule.trim()}</a>
+            <a class="btn btn--secondary btn--sm" href={pagePath(lang, 'stations')}>{g.app.stations.trim()}</a>
+            <a class="btn btn--secondary btn--sm" href={pagePath(lang, 'download')}>{g.app.download.trim()}</a>
+          </div>
+        </section>
+
+        <section id="guide-faq" class="guide__section" aria-labelledby="g-faq">
+          <h2 id="g-faq">{g.faqTitle}</h2>
+          <FaqList items={g.faq} lang={lang} openFirst />
+        </section>
+
+        <section id="sources" class="guide__section" aria-labelledby="g-sources">
+          <h2 id="g-sources">{g.sources.title}</h2>
+          <p>{g.sources.intro}</p>
+          <ol class="guide-sources">
+            {g.sources.items.map((s) => (
+              <li>
+                <a href={s.url} {...ext(s.url)}>{s.label}</a>
+                <span>{s.note}</span>
+              </li>
+            ))}
+          </ol>
+          <p>
+            <a class="btn btn--secondary btn--sm" href={g.officialUrl} target="_blank" rel="noopener noreferrer">
+              <Icon name="globe" size={15} />
+              {g.sources.officialCta}
+            </a>
+          </p>
+        </section>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

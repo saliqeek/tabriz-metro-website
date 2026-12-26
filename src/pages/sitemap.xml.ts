@@ -14,6 +14,7 @@ const keys: PageKey[] = [
   'support',
   'download',
   'credits',
+  'guide',
 ];
 
 export const GET: APIRoute = ({ site }) => {
@@ -37,7 +38,7 @@ export const GET: APIRoute = ({ site }) => {
       const other = abs(stationPath(lang === 'fa' ? 'en' : 'fa', s.id));
       const faUrl = abs(stationPath('fa', s.id));
       urls.push(
-        `<url><loc>${self}</loc><xhtml:link rel="alternate" hreflang="fa-IR" href="${faUrl}"/><xhtml:link rel="alternate" hreflang="en" href="${other}"/></url>`,
+        `<url><loc>${self}</loc><xhtml:link rel="alternate" hreflang="fa-IR" href="${faUrl}"/><xhtml:link rel="alternate" hreflang="en" href="${abs(stationPath('en', s.id))}"/><xhtml:link rel="alternate" hreflang="x-default" href="${faUrl}"/></url>`,
       );
     }
   }

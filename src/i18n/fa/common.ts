@@ -15,6 +15,7 @@ export const commonFa: CommonCopy = {
     schedule: 'زمان‌بندی',
     howItWorks: 'راهنمای استفاده',
     about: 'درباره برنامه',
+    guide: 'راهنمای مترو',
     download: 'دانلود برنامه',
     menu: 'فهرست',
     closeMenu: 'بستن فهرست',
