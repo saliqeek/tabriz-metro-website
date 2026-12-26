@@ -4,11 +4,11 @@
 
 | Requirement | Where it is met on this site |
 |---|---|
-| Attribution to the author | On-page caption/credit line, `/credits/`, `docs/ASSET-CREDITS.md`, `RESOURCE-REGISTER.md`, manifest `attribution` |
+| Attribution to the author | On-page caption/credit line, `/credits/`, `docs/media/PHOTO-CREDITS.md`, `docs/assets/RESOURCE-REGISTER.md`, manifest `attribution` |
 | Licence link | `/credits/` notes + card licence links to https://creativecommons.org/licenses/by-sa/4.0/ |
 | Source link | Each credit card links the Commons file page; manifest `sourcePage` |
-| Indicate changes | Manifest `changes`; `/credits/` intro says resized/re-encoded/CSS-cropped; `ASSET-LICENSES.md` |
-| Share-alike | `public/media/photos/**` stays CC BY-SA 4.0; credits page + `ASSET-LICENSES.md` say so; MIT code licence excludes photos |
+| Indicate changes | Manifest `changes`; `/credits/` intro says resized/re-encoded/CSS-cropped; `docs/assets/ASSET-LICENSES.md` |
+| Share-alike | `public/media/photos/**` stays CC BY-SA 4.0; credits page + `docs/assets/ASSET-LICENSES.md` say so; MIT code licence excludes photos |
 
 ## Verified files (2026-12-25, Commons API)
 

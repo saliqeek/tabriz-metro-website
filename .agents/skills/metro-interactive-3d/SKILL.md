@@ -6,7 +6,7 @@ Rules for the Three.js layer added in V7 (`src/components/home/Network3D.astro`,
 ## When to use
 
 - Use this skill before changing the 3D scene, the route planner, or the `/api/v1/*` data contract.
-- Only one 3D scene exists on the site. Do not add a second canvas or a new 3D library without a measured need and a change to `V7-REPORT.md`.
+- Only one 3D scene exists on the site. Do not add a second canvas or a new 3D library without a measured need and a change to `docs/reports/V7-REPORT.md`.
 
 ## Non-negotiable rules
 

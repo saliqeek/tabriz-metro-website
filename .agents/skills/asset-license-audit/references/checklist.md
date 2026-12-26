@@ -8,7 +8,7 @@ Run through this before committing any media change:
 - [ ] Derivatives exist for every width listed; `du -sh public/media` still under budget.
 - [ ] On-page credit + date/archival label visible in both languages.
 - [ ] `/credits/` card is generated (it reads the manifest) and `use`/`subject` copy exists for the id in fa and en.
-- [ ] `docs/ASSET-CREDITS.md`, `docs/ASSET-CREDITS` root, `RESOURCE-REGISTER.md` updated.
+- [ ] `docs/media/PHOTO-CREDITS.md`, `docs/assets/ASSET-CREDITS.md`, `docs/assets/RESOURCE-REGISTER.md` updated.
 - [ ] `npm run check`, `npm run build`, `npm run test`, `npx playwright test` pass.
 - [ ] No temp scripts/screenshots left in `scripts/`; originals not in Git.
 - [ ] CSP still allows everything used: images are self-hosted (`img-src 'self' data:`), no external image hosts.

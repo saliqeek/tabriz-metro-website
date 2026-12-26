@@ -388,8 +388,15 @@ tests/
 .github/workflows/
   ci.yml          check + test + build + Playwright e2e
   deploy.yml      check + test + build + wrangler deploy
-docs/             6 media docs (see Documentation index)
-*.md              65 Markdown files: 42 at the repo root, 6 in docs/, 8 SKILL.md in .agents/skills/
+docs/
+  README.md       Folder index
+  design/         10 docs: design system, art direction, creative direction, motion
+  engineering/    10 docs: deploy, testing, data, performance, API, 3D, section specs
+  research/       6 docs: references, content sources, SEO, historical research
+  assets/         5 docs: licences, credits, provenance, resource register
+  reports/        10 docs: build reports V7/V8/V9, a11y, performance, QA, checklists
+  media/          6 docs: shot list, media guidelines, content gaps, per-photo credits
+*.md              66 Markdown files: 1 at the repo root (README.md), 48 in docs/, 17 in .agents/skills/ (8 SKILL.md + 9 references)
 wrangler.jsonc    Cloudflare Workers static-assets config + custom domain
 astro.config.mjs  Astro config (site URL, static output, CSP-safe assetsInlineLimit)
 tsconfig.json     Strict TypeScript
@@ -407,53 +414,84 @@ Totals: 490 tracked files, 30,285 lines in `src/`, 62 built HTML pages, 27 MB `d
 
 | File | Topic |
 |---|---|
-| [DEPLOYMENT.md](DEPLOYMENT.md) | Hosting, Cloudflare, wrangler, custom domain |
-| [TESTING.md](TESTING.md) | Commands, coverage, CI |
-| [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) | Tokens, type, components, motion, RTL/LTR rules |
-| [V9-DESIGN-SYSTEM.md](V9-DESIGN-SYSTEM.md) | V9 token additions |
-| [V9-3D-ARCHITECTURE.md](V9-3D-ARCHITECTURE.md) | 3D scene: geometry, camera, train engine, fallback |
-| [V9-CREATIVE-DIRECTION.md](V9-CREATIVE-DIRECTION.md) | V9 art direction and concept |
-| [V9-MOTION-SYSTEM.md](V9-MOTION-SYSTEM.md) | V9 motion levels and reduced-motion |
-| [V9-SECTION-SPECS.md](V9-SECTION-SPECS.md) | V9 per-section specifications |
-| [V9-REPORT.md](V9-REPORT.md) | V9 build report |
-| [V9-RELEASE-CHECKLIST.md](V9-RELEASE-CHECKLIST.md) | Pre-release checks |
-| [V9-ACCESSIBILITY-REPORT.md](V9-ACCESSIBILITY-REPORT.md) | A11y audit |
-| [V9-PERFORMANCE-REPORT.md](V9-PERFORMANCE-REPORT.md) | Payload and budget |
-| [V9-RESPONSIVE-QA.md](V9-RESPONSIVE-QA.md) | Responsive QA notes |
-| [V9-ASSET-LICENSES.md](V9-ASSET-LICENSES.md) | V9 asset licences |
-| [V9-HISTORICAL-RESEARCH.md](V9-HISTORICAL-RESEARCH.md) | Tabriz landmark research for the silhouette layer |
-| [CREATIVE-DIRECTION.md](CREATIVE-DIRECTION.md) | V4/V5 concept: "The Line, in Its Own Pictures" |
-| [ART_DIRECTION.md](ART_DIRECTION.md) | V2 art direction: photo-first hero, motifs, motion |
-| [DESIGN-DECISIONS.md](DESIGN-DECISIONS.md) | V3 decisions: hero, archival dating, CSS grading |
-| [MOTION-SPEC.md](MOTION-SPEC.md) | V3 motion levels, timings, reduced-motion |
-| [VISUAL_AUDIT.md](VISUAL_AUDIT.md) | V1 inspection findings that drove the redesign |
-| [REFERENCE-RESEARCH.md](REFERENCE-RESEARCH.md) | V4/V5 references and imagery sources |
-| [RESEARCH-AND-ART-DIRECTION.md](RESEARCH-AND-ART-DIRECTION.md) | Reference research and original direction |
-| [SEO-CONTENT-STRATEGY.md](SEO-CONTENT-STRATEGY.md) | Audience, keyword map, page architecture, structured data |
-| [CONTENT-SOURCE.md](CONTENT-SOURCE.md) | Every claim and its source; open owner items |
-| [PRODUCTION-LOG.md](PRODUCTION-LOG.md) | What was done in V4/V5, tools, checks |
-| [PERFORMANCE-BUDGET.md](PERFORMANCE-BUDGET.md) | Measured media payload and budgets |
-| [ASSET-CREDITS.md](ASSET-CREDITS.md) | Fonts, logo, screenshots, map attribution |
-| [ASSET-LICENSES.md](ASSET-LICENSES.md) | CC BY-SA 4.0 obligations |
-| [ASSET_SOURCES.md](ASSET_SOURCES.md) | Provenance and licence of every asset |
-| [RESOURCE-REGISTER.md](RESOURCE-REGISTER.md) | V3 register of every media asset checked |
-| [REPOSITORY-DISCOVERY.md](REPOSITORY-DISCOVERY.md) | Repo discovery notes |
-| [AGENT-ECOSYSTEM.md](AGENT-ECOSYSTEM.md) | Agent skill ecosystem overview |
-| [DATA-ARCHITECTURE.md](DATA-ARCHITECTURE.md) | Data pipeline and source-of-truth rules |
-| [V7-REPORT.md](V7-REPORT.md) | V7 build report |
-| [V8-REPORT.md](V8-REPORT.md) | V8 build report |
-| [V8-3D-ARCHITECTURE.md](V8-3D-ARCHITECTURE.md) | V8 3D scene architecture |
-| [V8-API-INTEGRATION.md](V8-API-INTEGRATION.md) | V8 JSON API integration |
-| [V8-DESIGN-SYSTEM.md](V8-DESIGN-SYSTEM.md) | V8 design system additions |
-| [V8-EDITORIAL-REPORT.md](V8-EDITORIAL-REPORT.md) | V8 editorial report |
-| [V8-RELEASE-CHECKLIST.md](V8-RELEASE-CHECKLIST.md) | V8 pre-release checks |
-| [V8-SECTION-SPECS.md](V8-SECTION-SPECS.md) | V8 per-section specs |
-| docs/VISUAL-CONTENT-STRATEGY.md | V3 visual content strategy |
-| docs/SHOT-LIST.md | V3 shot list |
-| docs/ASSET-CREDITS.md | Per-photo attribution |
-| docs/MEDIA-GUIDELINES.md | Media handling rules |
-| docs/CONTENT-GAPS.md | Known content gaps |
-| docs/VISUAL-QA-REPORT.md | V3 visual QA |
+47 topic docs live under `docs/` in six groups (`design`, `engineering`, `research`, `assets`, `reports`, `media`); `docs/README.md` indexes them.
+
+### docs/design/ — visual language (10)
+
+| File | Topic |
+|---|---|
+| [DESIGN-SYSTEM.md](docs/design/DESIGN-SYSTEM.md) | Tokens, type, components, motion, RTL/LTR rules |
+| [V8-DESIGN-SYSTEM.md](docs/design/V8-DESIGN-SYSTEM.md) | V8 design system additions |
+| [V9-DESIGN-SYSTEM.md](docs/design/V9-DESIGN-SYSTEM.md) | V9 token additions |
+| [ART_DIRECTION.md](docs/design/ART_DIRECTION.md) | V2 art direction: photo-first hero, motifs, motion |
+| [CREATIVE-DIRECTION.md](docs/design/CREATIVE-DIRECTION.md) | V4/V5 concept: "The Line, in Its Own Pictures" |
+| [V9-CREATIVE-DIRECTION.md](docs/design/V9-CREATIVE-DIRECTION.md) | V9 art direction and concept |
+| [DESIGN-DECISIONS.md](docs/design/DESIGN-DECISIONS.md) | V3 decisions: hero, archival dating, CSS grading |
+| [MOTION-SPEC.md](docs/design/MOTION-SPEC.md) | V3 motion levels, timings, reduced-motion |
+| [V9-MOTION-SYSTEM.md](docs/design/V9-MOTION-SYSTEM.md) | V9 motion levels and reduced-motion |
+| [VISUAL_AUDIT.md](docs/design/VISUAL_AUDIT.md) | V1 inspection findings that drove the redesign |
+
+### docs/engineering/ — how it is built (10)
+
+| File | Topic |
+|---|---|
+| [DEPLOYMENT.md](docs/engineering/DEPLOYMENT.md) | Hosting, Cloudflare, wrangler, custom domain |
+| [TESTING.md](docs/engineering/TESTING.md) | Commands, coverage, CI |
+| [DATA-ARCHITECTURE.md](docs/engineering/DATA-ARCHITECTURE.md) | Data pipeline and source-of-truth rules |
+| [PERFORMANCE-BUDGET.md](docs/engineering/PERFORMANCE-BUDGET.md) | Measured media payload and budgets |
+| [AGENT-ECOSYSTEM.md](docs/engineering/AGENT-ECOSYSTEM.md) | Agent skill ecosystem overview |
+| [V8-API-INTEGRATION.md](docs/engineering/V8-API-INTEGRATION.md) | V8 JSON API integration |
+| [V8-3D-ARCHITECTURE.md](docs/engineering/V8-3D-ARCHITECTURE.md) | V8 3D scene architecture |
+| [V9-3D-ARCHITECTURE.md](docs/engineering/V9-3D-ARCHITECTURE.md) | 3D scene: geometry, camera, train engine, fallback |
+| [V8-SECTION-SPECS.md](docs/engineering/V8-SECTION-SPECS.md) | V8 per-section specs |
+| [V9-SECTION-SPECS.md](docs/engineering/V9-SECTION-SPECS.md) | V9 per-section specifications |
+
+### docs/research/ — sources and claims (6)
+
+| File | Topic |
+|---|---|
+| [REFERENCE-RESEARCH.md](docs/research/REFERENCE-RESEARCH.md) | V4/V5 references and imagery sources |
+| [RESEARCH-AND-ART-DIRECTION.md](docs/research/RESEARCH-AND-ART-DIRECTION.md) | Reference research and original direction |
+| [V9-HISTORICAL-RESEARCH.md](docs/research/V9-HISTORICAL-RESEARCH.md) | Tabriz landmark research for the silhouette layer |
+| [CONTENT-SOURCE.md](docs/research/CONTENT-SOURCE.md) | Every claim and its source; open owner items |
+| [SEO-CONTENT-STRATEGY.md](docs/research/SEO-CONTENT-STRATEGY.md) | Audience, keyword map, page architecture, structured data |
+| [REPOSITORY-DISCOVERY.md](docs/research/REPOSITORY-DISCOVERY.md) | Repo discovery notes |
+
+### docs/assets/ — licences and provenance (5)
+
+| File | Topic |
+|---|---|
+| [ASSET-CREDITS.md](docs/assets/ASSET-CREDITS.md) | Fonts, logo, screenshots, map attribution |
+| [ASSET-LICENSES.md](docs/assets/ASSET-LICENSES.md) | CC BY-SA 4.0 obligations |
+| [V9-ASSET-LICENSES.md](docs/assets/V9-ASSET-LICENSES.md) | V9 asset licences |
+| [ASSET_SOURCES.md](docs/assets/ASSET_SOURCES.md) | Provenance and licence of every asset |
+| [RESOURCE-REGISTER.md](docs/assets/RESOURCE-REGISTER.md) | V3 register of every media asset checked |
+
+### docs/reports/ — build reports and QA (10)
+
+| File | Topic |
+|---|---|
+| [V7-REPORT.md](docs/reports/V7-REPORT.md) | V7 build report |
+| [V8-REPORT.md](docs/reports/V8-REPORT.md) | V8 build report |
+| [V9-REPORT.md](docs/reports/V9-REPORT.md) | V9 build report |
+| [V8-EDITORIAL-REPORT.md](docs/reports/V8-EDITORIAL-REPORT.md) | V8 editorial report |
+| [V9-ACCESSIBILITY-REPORT.md](docs/reports/V9-ACCESSIBILITY-REPORT.md) | A11y audit |
+| [V9-PERFORMANCE-REPORT.md](docs/reports/V9-PERFORMANCE-REPORT.md) | Payload and budget |
+| [V9-RESPONSIVE-QA.md](docs/reports/V9-RESPONSIVE-QA.md) | Responsive QA notes |
+| [V8-RELEASE-CHECKLIST.md](docs/reports/V8-RELEASE-CHECKLIST.md) | V8 pre-release checks |
+| [V9-RELEASE-CHECKLIST.md](docs/reports/V9-RELEASE-CHECKLIST.md) | Pre-release checks |
+| [PRODUCTION-LOG.md](docs/reports/PRODUCTION-LOG.md) | What was done in V4/V5, tools, checks |
+
+### docs/media/ — photographs and media handling (6)
+
+| File | Topic |
+|---|---|
+| [VISUAL-CONTENT-STRATEGY.md](docs/media/VISUAL-CONTENT-STRATEGY.md) | V3 visual content strategy |
+| [SHOT-LIST.md](docs/media/SHOT-LIST.md) | V3 shot list |
+| [PHOTO-CREDITS.md](docs/media/PHOTO-CREDITS.md) | Per-photo attribution record |
+| [MEDIA-GUIDELINES.md](docs/media/MEDIA-GUIDELINES.md) | Media handling rules |
+| [CONTENT-GAPS.md](docs/media/CONTENT-GAPS.md) | Known content gaps |
+| [VISUAL-QA-REPORT.md](docs/media/VISUAL-QA-REPORT.md) | V3 visual QA |
 
 ## Agent skills (8)
 
@@ -486,7 +524,7 @@ Project-local skills in `.agents/skills/`, each with a `SKILL.md`:
 |---|---|
 | Website code and original artwork | MIT ([LICENSE](LICENSE)) |
 | App logo, screenshots, Vazirmatn font | From the app repo; keep their own licences |
-| Photographs in `public/media/photos/` | CC BY-SA 4.0 (see [ASSET-CREDITS.md](ASSET-CREDITS.md), [ASSET-LICENSES.md](ASSET-LICENSES.md)) |
+| Photographs in `public/media/photos/` | CC BY-SA 4.0 (see [docs/assets/ASSET-CREDITS.md](docs/assets/ASSET-CREDITS.md), [docs/assets/ASSET-LICENSES.md](docs/assets/ASSET-LICENSES.md)) |
 | Manrope font | SIL OFL 1.1 (@fontsource-variable/manrope) |
 | Station coordinates | (c) OpenStreetMap contributors, ODbL |
 | Timetable data | From the published Line 1 poster; transcribed and validated |

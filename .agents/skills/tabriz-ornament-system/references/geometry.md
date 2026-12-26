@@ -4,9 +4,9 @@
 
 | Motif | Evidence | What we use |
 |---|---|---|
-| "Whirling Kites" square, Blue Mosque (Goy Masjid) portal, Tabriz | Cromwell, P. R. (2016), analysis of the Blue Mosque portal pattern: kites with 45° geometry, two-level whirling arrangement (scanned references in `REFERENCE-RESEARCH.md`) | The idea of two levels of kite blades rotated around a common centre, 8-fold |
+| "Whirling Kites" square, Blue Mosque (Goy Masjid) portal, Tabriz | Cromwell, P. R. (2016), analysis of the Blue Mosque portal pattern: kites with 45° geometry, two-level whirling arrangement (scanned references in `docs/research/REFERENCE-RESEARCH.md`) | The idea of two levels of kite blades rotated around a common centre, 8-fold |
 | Girih plinth / 8-point geometry | Nexus Network Journal (2024) study of a Tabriz girih plinth; eight-pointed star and cross as a standard Tabriz tile module | The frieze module: eight-pointed star = two squares at 45°, plus a Greek cross between stars |
-| Saat Tower (1935–39, ~30.4–30.5 m, four clock faces) | Existing project research (see `REFERENCE-RESEARCH.md`) | The four-fold clock ring already present in `Logo.astro`; not duplicated in V6 |
+| Saat Tower (1935–39, ~30.4–30.5 m, four clock faces) | Existing project research (see `docs/research/REFERENCE-RESEARCH.md`) | The four-fold clock ring already present in `Logo.astro`; not duplicated in V6 |
 | El Goli octagonal pavilion (rebuilt 1967–68) | Existing project research | Not used in V6 |
 | Colours | Cobalt, turquoise, white, gold in tilework; no official hex palette exists for the motifs or for Tabriz Metro | Site tokens only: petrol/teal, ivory, amber. No new palette |
 

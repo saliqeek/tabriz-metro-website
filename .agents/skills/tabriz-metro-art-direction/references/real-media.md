@@ -4,7 +4,7 @@
 
 1. Real photograph or video of the actual place/train/stations with a verified free licence.
 2. Real photograph/video that is archival — use it **dated and labelled**.
-3. Nothing. State the gap in `docs/CONTENT-GAPS.md`; keep the section text/UI-only.
+3. Nothing. State the gap in `docs/media/CONTENT-GAPS.md`; keep the section text/UI-only.
 
 Never go to: stock photo of another city, AI-generated “Tabriz”, CSS/SVG cartoon city posing as real, generic footage.
 
@@ -28,4 +28,4 @@ Never go to: stock photo of another city, AI-generated “Tabriz”, CSS/SVG car
 
 ## Video policy
 
-No video is used while no verified free Tabriz Metro footage exists. Do not embed other cities' clips, stock “metro” reels or AI video. Record the absence in `docs/CONTENT-GAPS.md` and on `/credits/`.
+No video is used while no verified free Tabriz Metro footage exists. Do not embed other cities' clips, stock “metro” reels or AI video. Record the absence in `docs/media/CONTENT-GAPS.md` and on `/credits/`.

@@ -40,4 +40,4 @@ Pass criteria: `resp.status() === 200 && over === 0 && broken.length === 0 && er
 
 ## Performance capture shape
 
-Measure response bodies by content-type (`image/`, `css`, `javascript`, `font`, `html`) on network idle after full scroll; see `PERFORMANCE-BUDGET.md` for the last numbers. Run against the built `dist/` preview, not `astro dev`.
+Measure response bodies by content-type (`image/`, `css`, `javascript`, `font`, `html`) on network idle after full scroll; see `docs/engineering/PERFORMANCE-BUDGET.md` for the last numbers. Run against the built `dist/` preview, not `astro dev`.

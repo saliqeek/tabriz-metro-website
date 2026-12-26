@@ -1,7 +1,7 @@
 {
   "generatedBy": "scripts/optimize-media.mjs",
   "verifiedOn": "2026-12-25",
-  "licenseNote": "Photographs are CC BY-SA 4.0. Derivatives (resized, cropped in CSS, re-encoded to AVIF/WebP/JPEG) remain under CC BY-SA 4.0 by the same authors. Full attribution: docs/ASSET-CREDITS.md and the /credits/ page.",
+  "licenseNote": "Photographs are CC BY-SA 4.0. Derivatives (resized, cropped in CSS, re-encoded to AVIF/WebP/JPEG) remain under CC BY-SA 4.0 by the same authors. Full attribution: docs/media/PHOTO-CREDITS.md and the /credits/ page.",
   "assets": [
     {
       "id": "tabriz-metro-khayam-2018",

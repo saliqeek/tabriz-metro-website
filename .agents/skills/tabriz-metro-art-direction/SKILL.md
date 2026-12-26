@@ -12,7 +12,7 @@ Concept: «شهر در حرکت، یک مسیر پیوسته» — a city in mot
 - **Real media first.** Use real, freely licensed photographs of Tabriz Metro and Tabriz architecture (`public/media/photos/`, manifest `src/data/media-assets.json`) and the 32 real app screenshots. See `references/real-media.md`.
 - **Photo-first hero.** The full-bleed Khayam 2018 photograph is the stage; a restrained route overlay, one live chip and the framed phone sit on top. Keep the photographic layer clean.
 - **Date archival photos.** Every photo caption or credit states the capture date and that the photo is archival (2012–2018).
-- **Credit where shown.** `Author · CC BY-SA 4.0 · Wikimedia Commons` on the section, and full record on `/credits/` + `/en/credits/` + `docs/ASSET-CREDITS.md`.
+- **Credit where shown.** `Author · CC BY-SA 4.0 · Wikimedia Commons` on the section, and full record on `/credits/` + `/en/credits/` + `docs/media/PHOTO-CREDITS.md`.
 - Use tokens from `src/styles/tokens.css` (app `lib/core/theme/tokens.dart`). Hero/dark bands layer petrol `#06202A→#07131F`, turquoise light `#7FF3EE`, amber `#FFB648` (`src/styles/art.css`, `src/styles/media.css`).
 - Build identity from original SVG linework only: logo, route thread/nodes, dial, eight-point star lattice, `aria-hidden` when decorative.
 - Keep the route thread recurring: hero route overlay → `ChapterThread` → LineExplorer → timetable/dial → CTA/footer.
@@ -25,7 +25,7 @@ Concept: «شهر در حرکت، یک مسیر پیوسته» — a city in mot
 - Do not reuse the Android repo `docs/banner.webp` (inaccurate figures). No blurred gradient blobs, glowing orbs, random particles, glassmorphism everywhere, emoji icons, stacked pills.
 - Do not replace the token palette with purple/magenta gradients.
 
-Read `references/real-media.md`, `references/photo-presentation.md`, and the root docs `ART_DIRECTION.md`, `DESIGN-DECISIONS.md`, `RESOURCE-REGISTER.md`, `ASSET-LICENSES.md`, `docs/MEDIA-GUIDELINES.md` before a redesign pass.
+Read `references/real-media.md`, `references/photo-presentation.md`, and the docs `docs/design/ART_DIRECTION.md`, `docs/design/DESIGN-DECISIONS.md`, `docs/assets/RESOURCE-REGISTER.md`, `docs/assets/ASSET-LICENSES.md`, `docs/media/MEDIA-GUIDELINES.md` before a redesign pass.
 
 ## V6 — ornament system (see `tabriz-ornament-system` skill)
 

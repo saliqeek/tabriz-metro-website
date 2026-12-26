@@ -1,6 +1,6 @@
 /**
  * Single central site configuration.
- * Owner-verification items are marked TODO(owner) and listed in CONTENT-SOURCE.md.
+ * Owner-verification items are marked TODO(owner) and listed in docs/research/CONTENT-SOURCE.md.
  */
 export const SITE = {
   name: 'Tabriz Metro',
