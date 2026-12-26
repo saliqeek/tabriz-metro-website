@@ -7,5 +7,9 @@
     "directory": "./dist",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
-  }
+  },
+  // Custom domain attached by Wrangler (zone metrotabriz.loc.cc is active in Cloudflare).
+  "routes": [
+    { "pattern": "metrotabriz.loc.cc", "custom_domain": true }
+  ]
 }
