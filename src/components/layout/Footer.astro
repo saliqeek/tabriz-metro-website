@@ -1,5 +1,6 @@
 ---
 import Icon from '@/components/shared/Icon.astro';
+import BrandMark from '@/components/shared/BrandMark.astro';
 import Ornament from '@/components/shared/Ornament.astro';
 import { SITE } from '@/config/site';
 import { getContent } from '@/i18n';
@@ -38,7 +39,7 @@ const helpLinks: { key: PageKey; label: string }[] = [
     <div class="footer-grid">
       <div class="footer-brand">
         <a href={pagePath(lang, 'home')} class="brand">
-          <img src="/images/brand/logo-navy-1024.png" alt="" class="brand__logo" width="40" height="40" />
+          <BrandMark size={56} loading="lazy" />
           <span class="brand__text">
             <span class="brand__name">{c.brand}</span>
             <span class="brand__sub">{c.brandSub}</span>

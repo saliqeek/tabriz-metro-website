@@ -1,0 +1,26 @@
+---
+/**
+ * The real Tabriz Metro app logo (public/images/brand/logo.png), served as
+ * small AVIF/WebP/PNG derivatives. Decorative inside a labelled brand link.
+ */
+interface Props {
+  class?: string;
+  size?: number;
+  loading?: 'eager' | 'lazy';
+}
+const { class: className, size = 44, loading = 'eager' } = Astro.props;
+const srcset = (ext: string) =>
+  [96, 192, 384].map((w) => `/images/brand/logo-${w}.${ext} ${w}w`).join(', ');
+---
+<picture class:list={['brand__logo', className]}>
+  <source type="image/avif" srcset={srcset('avif')} sizes={`${size}px`} />
+  <source type="image/webp" srcset={srcset('webp')} sizes={`${size}px`} />
+  <img
+    src="/images/brand/logo-192.png"
+    alt=""
+    width={size}
+    height={size}
+    loading={loading}
+    decoding="async"
+  />
+</picture>

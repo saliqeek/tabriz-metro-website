@@ -5,7 +5,9 @@ import PageHead from '@/components/shared/PageHead.astro';
 import Breadcrumbs from '@/components/shared/Breadcrumbs.astro';
 import TimetableDemo from '@/components/timetable/TimetableDemo.astro';
 import TripDemo from '@/components/timetable/TripDemo.astro';
+import ServiceAlertRow from '@/components/timetable/ServiceAlertRow.astro';
 import { timetable } from '@/data/line';
+import rawClosures from '@/data/metro-service-closures.json';
 import { getContent, num } from '@/i18n';
 import { pagePath, type Lang } from '@/utils/routes';
 import { pagePhotos } from '@/utils/pagePhotos';
@@ -21,6 +23,37 @@ const p = getContent(lang).pages.schedule;
 const w = timetable.schedules.weekday;
 const hd = timetable.schedules.holiday;
 const banner = pagePhotos(lang).bridge;
+
+/* V8: sourced full-day closures. The browser script re-checks the date for each row. */
+type Closure = { date: string; jalali: string; nameFa: string; nameEn: string; kind: string; sourceFa: string; sourceEn: string };
+const closures = (rawClosures as { closures: Closure[] }).closures;
+const todayIso = new Date().toISOString().slice(0, 10);
+const upcomingClosures = closures.filter((item) => item.date >= todayIso).sort((a, b) => a.date.localeCompare(b.date));
+const archiveClosures = closures.filter((item) => item.date < todayIso).sort((a, b) => b.date.localeCompare(a.date));
+
+/* V8: service-day timeline from the published first/last departures. */
+const dayStart = 5 * 60;
+const dayEnd = 22 * 60;
+const toMinutes = (time: string) => {
+  const [h, m] = time.split(':').map(Number);
+  return h! * 60 + m!;
+};
+const position = (time: string) => ((toMinutes(time) - dayStart) / (dayEnd - dayStart)) * 100;
+const laneData = [
+  { key: 'weekday-noor', day: p.timelineWeekday, direction: p.timelineToNoor, first: w.directions['eyl-goli-to-noor'].firstDeparture, last: w.directions['eyl-goli-to-noor'].lastDeparture },
+  { key: 'weekday-eyl', day: p.timelineWeekday, direction: p.timelineToEylGoli, first: w.directions['noor-to-eyl-goli'].firstDeparture, last: w.directions['noor-to-eyl-goli'].lastDeparture },
+  { key: 'holiday-noor', day: p.timelineHoliday, direction: p.timelineToNoor, first: hd.directions['eyl-goli-to-noor'].firstDeparture, last: hd.directions['eyl-goli-to-noor'].lastDeparture },
+  { key: 'holiday-eyl', day: p.timelineHoliday, direction: p.timelineToEylGoli, first: hd.directions['noor-to-eyl-goli'].firstDeparture, last: hd.directions['noor-to-eyl-goli'].lastDeparture },
+];
+const serviceLanes = laneData.map((lane) => ({
+  ...lane,
+  start: position(lane.first),
+  span: Math.max(1, position(lane.last) - position(lane.first)),
+}));
+const axisTicks = [6, 9, 12, 15, 18, 21].map((hour) => ({
+  at: position(`${String(hour).padStart(2, '0')}:00`),
+  label: num(`${String(hour).padStart(2, '0')}:00`, lang),
+}));
 ---
 <BaseLayout lang={lang} page="schedule" title={meta.title} description={meta.description} canonicalPath={pagePath(lang, 'schedule')}>
   <PageHead title={p.title} intro={p.intro} photo={banner}>
@@ -29,6 +62,44 @@ const banner = pagePhotos(lang).bridge;
 
   <section class="section">
     <div class="container">
+      <div class="service-day reveal" data-service-day>
+        <div class="service-day__head">
+          <span class="eyebrow">{fa ? 'روز سرویس' : 'Service day'}</span>
+          <h2 id="service-day-title">{p.timelineTitle}</h2>
+          <p>{p.timelineIntro}</p>
+        </div>
+        <div class="service-day__nowline">
+          <span class="service-day__nowdot" aria-hidden="true"></span>
+          <span data-service-now-label data-label-now={p.timelineNow}>{p.timelineNow}</span>
+        </div>
+        <div class="service-day__chart">
+          {
+            serviceLanes.map((lane) => (
+              <div class="service-lane" data-service-lane={lane.key}>
+                <div class="service-lane__label">
+                  <span>{lane.day}</span>
+                  <strong>{lane.direction}</strong>
+                </div>
+                <div class="service-lane__track">
+                  <span class="service-lane__bar" style={`--start:${lane.start.toFixed(2)}%;--span:${lane.span.toFixed(2)}%`}>
+                    <span class="service-lane__time">{num(lane.first, lang)}</span>
+                    <span class="service-lane__time">{num(lane.last, lang)}</span>
+                  </span>
+                  <span class="service-lane__now" aria-hidden="true"></span>
+                </div>
+              </div>
+            ))
+          }
+          <div class="service-lane service-lane--axis" aria-hidden="true">
+            <span class="service-lane__label"></span>
+            <div class="service-day__axis">
+              {axisTicks.map((tick) => <span style={`--at:${tick.at.toFixed(2)}%`}>{tick.label}</span>)}
+            </div>
+          </div>
+        </div>
+        <p class="note">{p.timelineClockNote}</p>
+      </div>
+
       <div class="reveal">
         <TimetableDemo lang={lang} showAllToggle />
       </div>
@@ -36,6 +107,51 @@ const banner = pagePhotos(lang).bridge;
       <div class="info-box reveal" style="margin-top: var(--sp-6)">
         <strong>{p.disclaimerTitle}:</strong> {p.disclaimer}
       </div>
+
+      <section
+        class="service-alerts reveal"
+        id="alerts"
+        aria-labelledby="alerts-title"
+        data-service-alerts
+        data-label-upcoming={p.alertsUpcoming}
+        data-label-past={p.alertsPast}
+        data-label-count={p.alertsCount}
+        data-empty-upcoming={p.alertsEmpty}
+        data-empty-archive={p.alertsArchiveEmpty}
+      >
+        <div class="service-alerts__head">
+          <div>
+            <span class="eyebrow">{p.alertsEyebrow}</span>
+            <h2 id="alerts-title">{p.alertsTitle}</h2>
+            <p>{p.alertsIntro}</p>
+          </div>
+          <span class="chip chip--line service-alerts__live">
+            <span class="service-alerts__livedot" aria-hidden="true"></span>
+            {p.alertsNoLive}
+          </span>
+        </div>
+
+        <div class="service-alerts__group">
+          <h3>{p.alertsUpcoming} <span class="service-alerts__count" data-alerts-upcoming-count>{num(upcomingClosures.length, lang)} {p.alertsCount}</span></h3>
+          <ul class="alert-list" data-alerts-upcoming>
+            {upcomingClosures.map((item) => <ServiceAlertRow lang={lang} item={item} badge={p.alertsUpcoming} sourceLabel={p.alertsSource} />)}
+          </ul>
+          <p class="alert-empty" data-alerts-upcoming-empty hidden={upcomingClosures.length > 0}>{p.alertsEmpty}</p>
+        </div>
+
+        <details class="service-alerts__archive">
+          <summary>
+            {p.alertsArchive}
+            <span class="service-alerts__count" data-alerts-archive-count>{num(archiveClosures.length, lang)} {p.alertsCount}</span>
+          </summary>
+          <ul class="alert-list alert-list--archive" data-alerts-archive>
+            {archiveClosures.map((item) => <ServiceAlertRow lang={lang} item={item} badge={p.alertsPast} sourceLabel={p.alertsSource} />)}
+          </ul>
+          <p class="alert-empty" data-alerts-archive-empty hidden={archiveClosures.length > 0}>{p.alertsArchiveEmpty}</p>
+        </details>
+
+        <p class="note">{p.alertsNote}</p>
+      </section>
 
       <div class="scenario-grid reveal" style="margin-top: var(--sp-6)">
         <article class="scenario">
@@ -100,6 +216,76 @@ const banner = pagePhotos(lang).bridge;
         select.value = option.value;
         select.dispatchEvent(new Event('change'));
       }
+    }
+
+    // V8: service-day timeline. The “now” marker uses Tehran time, not the visitor’s timezone.
+    const serviceDay = document.querySelector<HTMLElement>('[data-service-day]');
+    if (serviceDay) {
+      const persian = document.documentElement.lang.startsWith('fa');
+      const localise = (value: string) => (persian ? value.replace(/[0-9]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]!) : value);
+      const updateNow = () => {
+        try {
+          const parts = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Tehran',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false,
+          }).formatToParts(new Date());
+          const hour = Number(parts.find((part) => part.type === 'hour')?.value ?? 0);
+          const minute = Number(parts.find((part) => part.type === 'minute')?.value ?? 0);
+          const minutes = hour * 60 + minute;
+          const start = 5 * 60;
+          const end = 22 * 60;
+          const inRange = minutes >= start && minutes <= end;
+          const position = Math.max(0, Math.min(100, ((minutes - start) / (end - start)) * 100));
+          serviceDay.style.setProperty('--now', `${position.toFixed(2)}%`);
+          serviceDay.classList.toggle('has-now', inRange);
+          const label = serviceDay.querySelector<HTMLElement>('[data-service-now-label]');
+          if (label) {
+            const clock = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+            label.textContent = `${label.dataset.labelNow ?? ''} · ${localise(clock)}`;
+          }
+        } catch {
+          // Intl/timezone unavailable: keep the static label and hide the marker.
+          serviceDay.classList.remove('has-now');
+        }
+      };
+      updateNow();
+      window.setInterval(updateNow, 60_000);
+    }
+
+    // V8: re-check the closure date in the visitor’s browser so the page does not stay stale when rebuilt data ages.
+    const alertsRoot = document.querySelector<HTMLElement>('[data-service-alerts]');
+    if (alertsRoot) {
+      const upcomingList = alertsRoot.querySelector<HTMLElement>('[data-alerts-upcoming]');
+      const archiveList = alertsRoot.querySelector<HTMLElement>('[data-alerts-archive]');
+      const upcomingEmpty = alertsRoot.querySelector<HTMLElement>('[data-alerts-upcoming-empty]');
+      const archiveEmpty = alertsRoot.querySelector<HTMLElement>('[data-alerts-archive-empty]');
+      const upcomingCount = alertsRoot.querySelector<HTMLElement>('[data-alerts-upcoming-count]');
+      const archiveCount = alertsRoot.querySelector<HTMLElement>('[data-alerts-archive-count]');
+      const persian = document.documentElement.lang.startsWith('fa');
+      const localise = (value: number) => {
+        const text = String(value);
+        return persian ? text.replace(/[0-9]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]!) : text;
+      };
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      alertsRoot.querySelectorAll<HTMLElement>('[data-alert-row]').forEach((row) => {
+        const date = new Date(`${row.dataset.alertDate}T00:00:00`);
+        const upcoming = date >= today;
+        const target = upcoming ? upcomingList : archiveList;
+        if (target && row.parentElement !== target) target.append(row);
+        const badge = row.querySelector<HTMLElement>('[data-alert-badge]');
+        if (badge) badge.textContent = upcoming ? (alertsRoot.dataset.labelUpcoming ?? '') : (alertsRoot.dataset.labelPast ?? '');
+        row.classList.toggle('is-past', !upcoming);
+      });
+      const up = upcomingList?.querySelectorAll('[data-alert-row]').length ?? 0;
+      const old = archiveList?.querySelectorAll('[data-alert-row]').length ?? 0;
+      const unit = alertsRoot.dataset.labelCount ?? '';
+      if (upcomingCount) upcomingCount.textContent = `${localise(up)} ${unit}`.trim();
+      if (archiveCount) archiveCount.textContent = `${localise(old)} ${unit}`.trim();
+      if (upcomingEmpty) upcomingEmpty.hidden = up > 0;
+      if (archiveEmpty) archiveEmpty.hidden = old > 0;
     }
   </script>
 </BaseLayout>

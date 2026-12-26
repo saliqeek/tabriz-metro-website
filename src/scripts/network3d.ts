@@ -59,6 +59,7 @@ function init(root: HTMLElement) {
   const routeEl = root.querySelector<HTMLElement>('[data-n3d-route]')!;
   const selName = root.querySelector<HTMLElement>('[data-n3d-selected-name]')!;
   const selLink = root.querySelector<HTMLAnchorElement>('[data-n3d-selected-link]')!;
+  const resetBtn = root.querySelector<HTMLButtonElement>('[data-n3d-reset]');
 
   let selectedIndex = stationData.findIndex((s) => s.isHub);
   if (selectedIndex < 0) selectedIndex = 0;
@@ -90,7 +91,10 @@ function init(root: HTMLElement) {
       b.setAttribute('aria-pressed', String(i === selectedIndex));
       b.classList.toggle('is-hub', stationData[i]!.isHub);
     });
-    selName.textContent = `${digits(s.index + 1)} · ${nameOf(s)}${s.isHub ? (lang === 'fa' ? ' · قطب' : ' · Hub') : ''}`;
+    const hubWord = lang === 'fa' ? 'قطب' : 'Hub';
+    const baseName = nameOf(s);
+    const duplicateHub = s.isHub && (lang === 'fa' ? baseName.includes('قطب') : baseName.toLowerCase().includes('qotb'));
+    selName.textContent = `${digits(s.index + 1)} · ${baseName}${s.isHub && !duplicateHub ? ` · ${hubWord}` : ''}`;
     selLink.setAttribute('href', stationHref(s.id));
     selLink.dataset.stationId = s.id;
   }
@@ -148,6 +152,7 @@ function init(root: HTMLElement) {
   interface SceneApi {
     setRoute: (ids: string[]) => void;
     select: (index: number) => void;
+    resetView: () => void;
     renderOnce: () => void;
     dispose: () => void;
   }
@@ -160,6 +165,15 @@ function init(root: HTMLElement) {
     sceneApi?.select(index);
     if (sceneApi) sceneApi.renderOnce();
   }
+
+  function resetStation() {
+    const hub = stationData.findIndex((s) => s.isHub);
+    selectedIndex = hub >= 0 ? hub : 0;
+    updateSelectedDom();
+    sceneApi?.resetView();
+    if (sceneApi) sceneApi.renderOnce();
+  }
+  resetBtn?.addEventListener('click', resetStation);
 
   updateSelectedDom();
   computePlan();
@@ -206,6 +220,7 @@ function init(root: HTMLElement) {
     const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 80);
     const baseCam = new THREE.Vector3(0, 8.4, 18.6);
     const lookAt = new THREE.Vector3(0, 0.55, 0);
+    const lookTarget = lookAt.clone();
 
     /* ----- lights ----- */
     scene.add(new THREE.HemisphereLight(0xbfe9ff, 0x041018, 1.0));
@@ -382,6 +397,8 @@ function init(root: HTMLElement) {
     const tmpT = new THREE.Vector3();
     const camState = { x: 0, y: 0 };
     const pointer = { x: 0, y: 0 };
+    let focusX = 0;
+    let focusTargetX = 0;
     let width = 1;
     let height = 1;
 
@@ -447,11 +464,12 @@ function init(root: HTMLElement) {
 
     function render() {
       camera.position.set(
-        baseCam.x + camState.x * 1.7 + Math.sin(clock * 0.1) * 0.7,
+        baseCam.x + focusX + camState.x * 1.7 + Math.sin(clock * 0.1) * 0.7,
         baseCam.y - camState.y * 0.8 + Math.sin(clock * 0.16) * 0.16,
         baseCam.z,
       );
-      camera.lookAt(lookAt);
+      lookTarget.set(focusX * 0.35, 0.55, 0);
+      camera.lookAt(lookTarget);
       updateMarkers();
       renderer.render(scene, camera);
     }
@@ -469,6 +487,7 @@ function init(root: HTMLElement) {
       clock += dt;
       camState.x += (pointer.x - camState.x) * 0.07;
       camState.y += (pointer.y - camState.y) * 0.07;
+      focusX += (focusTargetX - focusX) * 0.06;
       placeTrain((clock * 0.032) % 1);
       render();
       raf = window.requestAnimationFrame(frame);
@@ -541,6 +560,13 @@ function init(root: HTMLElement) {
         const i = Math.max(0, Math.min(stationData.length - 1, index));
         const obj = stations3d[i]!;
         obj.ring.userData.pulse = performance.now();
+        focusTargetX = positions[i]!.x * 0.22;
+        if (reduce) focusX = focusTargetX;
+        applyHighlight();
+      },
+      resetView() {
+        focusTargetX = 0;
+        if (reduce) focusX = 0;
         applyHighlight();
       },
       renderOnce() {
@@ -579,6 +605,7 @@ function init(root: HTMLElement) {
     fallback.hidden = true;
     badge.hidden = false;
     markersEl.hidden = false;
+    if (resetBtn) resetBtn.hidden = false;
     root.dataset.n3dState = 'ready';
     root.dataset.ready = 'true';
     window.addEventListener('pagehide', () => sceneApi?.dispose(), { once: true });

@@ -13,6 +13,7 @@ export const commonEn: CommonCopy = {
     line: 'Metro Line',
     stations: 'Stations',
     schedule: 'Schedule',
+    planner: 'Trip planner',
     howItWorks: 'How to Use',
     about: 'About',
     guide: 'Metro guide',

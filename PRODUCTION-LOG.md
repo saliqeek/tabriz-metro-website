@@ -112,3 +112,17 @@ Base commit `d764abd`. Full report: `V7-REPORT.md`; data contract: `DATA-ARCHITE
 - **Tests:** `tests/unit/network.test.ts` (5), `tests/e2e/v7.spec.ts` (5 × 2 projects).
 - **Checks:** build 62 pages + 27 API files; check 0 errors / 0 warnings / 21 hints; unit 28/28; e2e 52/52; screenshots reviewed (1440 FA light/dark, EN, 390, fallback, reduced motion); lab load: 599 KB before scroll → 783 KB after 3D starts (+184 KB Three.js chunk).
 - **Not done:** Android integration (no repo/remote), admin/auth, Service Worker, full site editorial rewrite, Firefox/Safari, Lighthouse/axe, push/deploy.
+
+---
+
+# V8 — Brand, service sections and release-candidate pass (26 December 2026)
+
+Base commit `5ae2099`; branch `v8-section-experience`. V7 `8711483` untouched. Full report: `V8-REPORT.md`; specs: `V8-SECTION-SPECS.md`.
+
+- **Audit fixes:** Persian CSS matched `lang='fa'` while pages are `lang='fa-IR'`, so Vazirmatn never applied (22 selectors fixed); header/footer/OG used the old navy tile instead of the real app logo; non-photo station headers reused white-on-photo colours; footer wordmark clipped.
+- **Brand:** `BrandMark.astro` + AVIF/WebP/PNG derivatives of `public/images/brand/logo.png`; real logo in header, footer, touch icon and regenerated OG cover.
+- **New sections:** `QuickAccess.astro` (6 real shortcuts as route stops); `StationRail.astro` (18-stop atlas on directory and station pages, active stop centred); schedule service-day timeline (4 lanes, Tehran-time marker) and sourced closures (`#alerts`, 12 rows, archive); fare ticket stubs; 3D camera focus + reset view; English hero/offline/privacy copy aligned.
+- **3D/WebGPU:** production stays Three.js WebGL 2. Real temp prototype: `WebGPURenderer` initialised with `WebGPUBackend` and rendered a cube; `forceWebGL` used `WebGLBackend`. Not shipped; reasons in `V8-3D-ARCHITECTURE.md`.
+- **Checks:** build 62 pages + 27 API JSON; check 0 errors/0 warnings/21 hints; unit 28/28; full e2e 68/68 (Chrome desktop + Pixel 7 emulation); width audit 19 routes × 11 widths (320–1920) no overflow; console clean except intentional 404; 3D reset manual check passed.
+- **Lab load (1440×900, cache disabled):** 699,607 B before 3D / 888,087 B after ready; V7 was 599 KB / 783 KB. The increase is mostly Vazirmatn now actually loading (281 KB WOFF2) after the font fix.
+- **Not done / not verified:** Safari/Firefox, real device, GPU memory, Lighthouse, axe, full sourced history timeline, landmarks/access dataset, Android deep links, website Service Worker, admin/write API/live feed, push/deploy (owner approval).

@@ -1,5 +1,6 @@
 ---
 import Icon from '@/components/shared/Icon.astro';
+import BrandMark from '@/components/shared/BrandMark.astro';
 import { SITE } from '@/config/site';
 import { getContent } from '@/i18n';
 import { pagePath, alternatePath, type Lang, type PageKey } from '@/utils/routes';
@@ -36,7 +37,7 @@ function isCurrent(key: PageKey | 'line') {
 <header class="site-header" data-header>
   <div class="container header-inner">
     <a href={pagePath(lang, 'home')} class="brand" aria-label={fa ? 'مترو تبریز — صفحه اصلی' : 'Tabriz Metro — home'}>
-      <img src="/images/brand/logo-navy-1024.png" alt="" class="brand__logo" width="40" height="40" />
+      <BrandMark size={44} />
       <span class="brand__text">
         <span class="brand__name">{c.brand}</span>
         <span class="brand__sub">{c.brandSub}</span>
@@ -58,6 +59,14 @@ function isCurrent(key: PageKey | 'line') {
     </nav>
 
     <div class="header-actions">
+      <a
+        href={`${pagePath(lang, 'schedule')}#planner`}
+        class="icon-btn header-planner"
+        aria-label={t.planner}
+        title={t.planner}
+      >
+        <Icon name="compass" size={18} />
+      </a>
       <a
         href={alt}
         class="icon-btn lang-link"
@@ -114,6 +123,10 @@ function isCurrent(key: PageKey | 'line') {
           ))
         }
       </ul>
+      <a href={`${pagePath(lang, 'schedule')}#planner`} class="mobile-menu__planner">
+        <Icon name="compass" size={18} />
+        {t.planner}
+      </a>
       <a href={pagePath(lang, 'download')} class="btn btn--primary btn--block">
         <Icon name="download" size={18} />
         {t.download}

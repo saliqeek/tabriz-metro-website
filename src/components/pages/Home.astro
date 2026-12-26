@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/shared/Icon.astro';
 import Phone from '@/components/shared/Phone.astro';
 import Hero from '@/components/home/Hero.astro';
+import QuickAccess from '@/components/home/QuickAccess.astro';
 import StatsBand from '@/components/home/StatsBand.astro';
 import StatementBand from '@/components/home/StatementBand.astro';
 import StationDial from '@/components/home/StationDial.astro';
@@ -73,6 +74,9 @@ const jsonLd = [
 <BaseLayout lang={lang} page="home" title={meta.title} description={meta.description} canonicalPath={pagePath(lang, 'home')} jsonLd={jsonLd}>
   <!-- Hero -->
   <Hero lang={lang} />
+
+  <!-- V8: real service shortcuts as stations on one route -->
+  <QuickAccess lang={lang} />
 
   <!-- Real Line 1 photographs (archival, credited) -->
   <LineStory lang={lang} />

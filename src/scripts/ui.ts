@@ -26,10 +26,31 @@ if (menuToggle && mobileMenu) {
   menuToggle.addEventListener('click', () => {
     setOpen(mobileMenu.getAttribute('data-open') !== 'true');
   });
+  const focusableInMenu = () =>
+    Array.from(mobileMenu.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')).filter(
+      (el) => el.getClientRects().length > 0,
+    );
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && mobileMenu.getAttribute('data-open') === 'true') {
+    if (mobileMenu.getAttribute('data-open') !== 'true') return;
+    if (event.key === 'Escape') {
       setOpen(false);
       menuToggle.focus();
+      return;
+    }
+    // Keep keyboard focus inside the open menu until it closes.
+    if (event.key === 'Tab') {
+      const items = focusableInMenu();
+      if (items.length === 0) return;
+      const first = items[0]!;
+      const last = items[items.length - 1]!;
+      const active = document.activeElement as HTMLElement | null;
+      if (event.shiftKey && (active === first || !mobileMenu.contains(active))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
   });
   mobileMenu.addEventListener('click', (event) => {

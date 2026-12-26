@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/shared/Icon.astro';
 import PageHead from '@/components/shared/PageHead.astro';
 import Breadcrumbs from '@/components/shared/Breadcrumbs.astro';
+import StationRail from '@/components/stations/StationRail.astro';
 import { stations } from '@/data/line';
 import { getContent, num } from '@/i18n';
 import { pagePath, stationPath, type Lang } from '@/utils/routes';
@@ -33,6 +34,15 @@ const sorted = [...items].sort((a, b) => a.primary.localeCompare(b.primary, fa ?
 
   <section class="section">
     <div class="container" data-stations-explorer>
+      <div class="station-atlas reveal" id="station-atlas">
+        <div class="station-atlas__head">
+          <span class="eyebrow">{p.railEyebrow}</span>
+          <h2>{p.railTitle}</h2>
+          <p>{p.railIntro}</p>
+        </div>
+        <StationRail lang={lang} label={p.railLabel} />
+      </div>
+
       <div class="explorer-controls">
         <div class="field">
           <label for="stations-search">{p.searchLabel}</label>

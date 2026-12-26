@@ -8,10 +8,10 @@ export const homeEn: typeof homeFa = {
   },
   hero: {
     eyebrow: 'Tabriz Metro Line 1 · Eyl Goli to Noor',
-    title: 'Move Through Tabriz, With Confidence.',
-    subtitle: 'A smarter companion for Tabriz Metro Line 1. Discover the next scheduled train, explore stations, plan your journey and stay on schedule — even offline.',
-    ctaPrimary: 'Download App',
-    ctaSecondary: 'Explore Features',
+    title: 'The city is moving. Move with it.',
+    subtitle: 'A practical companion for Tabriz Metro Line 1: check departure times, plan your route and use the useful parts of the app even without a connection.',
+    ctaPrimary: 'Download the app',
+    ctaSecondary: 'See features',
     note: 'Android 7 and up · Free and open source · No account needed',
     heroCard: {
       label: 'Real app home screen',
@@ -21,6 +21,19 @@ export const homeEn: typeof homeFa = {
       clock: '08:12',
       alt: 'Real screenshot of the Tabriz Metro app home screen showing the next train time',
     },
+  },
+  quick: {
+    eyebrow: 'Quick access',
+    title: 'Start your trip from here',
+    label: 'Line 1 service shortcuts',
+    items: [
+      { id: 'line', label: 'Line map', meta: '18 stations on one line' },
+      { id: 'planner', label: 'Trip planner', meta: 'Pick an origin and destination' },
+      { id: 'stations', label: 'Stations', meta: 'Search and open any station' },
+      { id: 'schedule', label: 'Timetable', meta: 'Next train today' },
+      { id: 'alerts', label: 'Service alerts', meta: 'Announced closures' },
+      { id: 'guide', label: 'Passenger guide', meta: 'Hours, fares and access' },
+    ],
   },
   values: {
     title: 'Simple by design, for every day',
@@ -72,7 +85,8 @@ export const homeEn: typeof homeFa = {
     minutesSuffix: 'minutes by train (timetable estimate)',
     selectedTitle: 'Selected station',
     openStation: 'Station page',
-    hint: 'Moving the pointer shifts the scene a little. If you turned on Reduce Motion in your system, the scene stays still.',
+    resetView: 'Back to the first view',
+    hint: 'Selecting a station moves the camera a little towards it. Moving the pointer also shifts the scene slightly. If you turned on Reduce Motion in your system, the scene stays still.',
   },
   features: {
     eyebrow: 'Features',
@@ -96,7 +110,7 @@ export const homeEn: typeof homeFa = {
   },
   offline: {
     eyebrow: 'Offline',
-    title: 'Your Metro Companion, Even Offline.',
+    title: 'Your companion on the route, even offline.',
     subtitle: 'The timetable is bundled inside the app. The core experience does not need the internet.',
     worksTitle: 'Works without a connection',
     works: ['Next scheduled train from any station', 'Schematic line map with all 18 stations', 'Trip planner and time estimates', 'Station search and favourites', 'Local reminders'],
@@ -106,7 +120,7 @@ export const homeEn: typeof homeFa = {
   },
   privacy: {
     eyebrow: 'Privacy',
-    title: 'Your Journey Is Personal. Your Data Should Be Too.',
+    title: 'Your route is personal. Your data should stay that way.',
     subtitle: 'The app does not ask you for anything to work, and there is no sign-up.',
     items: [
       { title: 'No sign-up, no account', body: 'No email, phone number or user account is needed to use the app.' },

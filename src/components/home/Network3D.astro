@@ -57,7 +57,7 @@ const initialDestination = 'meydan-saat';
                 <li>
                   <a href={stationPath(lang, s.id)}>
                     <span class="n3d__fallback-index">{num(s.index + 1, lang)}</span>
-                    <span>{fa ? s.nameFa : s.nameEn}</span>
+                    <span>{fa ? s.nameFa.replace(/\s*\(قطب\)\s*/, '') : s.nameEn.replace(/\s*\(Qotb\)\s*/, '')}</span>
                     {s.isHub && <em>{fa ? 'قطب' : 'Hub'}</em>}
                   </a>
                 </li>
@@ -71,6 +71,10 @@ const initialDestination = 'meydan-saat';
           <span class="pulse-dot" aria-hidden="true"></span>
           {t.badge}
         </p>
+        <button type="button" class="n3d__reset" data-n3d-reset hidden>
+          <Icon name="refresh" size={15} />
+          <span>{t.resetView}</span>
+        </button>
       </div>
 
       <aside class="n3d__panel">

@@ -6,6 +6,7 @@ import '@/styles/media.css';
 import '@/styles/guide.css';
 import '@/styles/v6.css';
 import '@/styles/v7.css';
+import '@/styles/v8.css';
 import Header from '@/components/layout/Header.astro';
 import Footer from '@/components/layout/Footer.astro';
 import { SITE } from '@/config/site';
@@ -48,7 +49,7 @@ const fullTitle = title.includes(c.brand) ? title : `${title} | ${c.brand}`;
     <meta name="theme-color" content="#0b5f66" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#07131f" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/png" href="/images/brand/logo-196.png" />
-    <link rel="apple-touch-icon" href="/images/brand/logo-navy-1024.png" />
+    <link rel="apple-touch-icon" href="/images/brand/apple-touch-icon.png" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={c.brand} />

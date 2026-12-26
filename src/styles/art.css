@@ -106,7 +106,7 @@ html[dir='ltr'] .hero__bg::before {
   font-size: clamp(2.2rem, 1.25rem + 4.1vw, 4.7rem);
   color: #f7fafa;
 }
-html[lang='fa'] .hero__title {
+html[lang='fa-IR'] .hero__title {
   line-height: 1.38;
   font-weight: 800;
 }
@@ -445,7 +445,7 @@ html[dir='ltr'] .chapter__line {
   text-transform: uppercase;
   white-space: nowrap;
 }
-html[lang='fa'] .chapter__label {
+html[lang='fa-IR'] .chapter__label {
   letter-spacing: 0;
   font-size: var(--fs-sm);
 }
@@ -513,7 +513,7 @@ html[dir='ltr'] .value-card:hover {
   color: var(--line);
   min-inline-size: 2.2ch;
 }
-html[lang='fa'] .value-card__num {
+html[lang='fa-IR'] .value-card__num {
   font-family: var(--font-fa);
 }
 .value-card__tag {
@@ -528,7 +528,7 @@ html[lang='fa'] .value-card__num {
   margin-bottom: 0.15rem;
   letter-spacing: 0.04em;
 }
-html[lang='fa'] .value-card__tag {
+html[lang='fa-IR'] .value-card__tag {
   letter-spacing: 0;
 }
 .value-card:nth-child(2) .value-card__tag {
@@ -617,7 +617,7 @@ html[lang='fa'] .value-card__tag {
   letter-spacing: 0.05em;
   margin-bottom: 0.3rem;
 }
-html[lang='fa'] .scenario .chip--primary {
+html[lang='fa-IR'] .scenario .chip--primary {
   letter-spacing: 0;
 }
 .scenario h3 {

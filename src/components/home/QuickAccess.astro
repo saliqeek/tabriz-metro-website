@@ -1,0 +1,54 @@
+---
+/**
+ * V8 quick access: six real service shortcuts drawn as stations on one route.
+ * No cards and no invented service — every link goes to an existing page or
+ * section of this site.
+ */
+import Icon from '@/components/shared/Icon.astro';
+import { getContent } from '@/i18n';
+import { pagePath, type Lang } from '@/utils/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const q = getContent(lang).home.quick;
+const fa = lang === 'fa';
+const links: Record<string, { href: string; icon: string }> = {
+  line: { href: '#line', icon: 'route' },
+  planner: { href: `${pagePath(lang, 'schedule')}#planner`, icon: 'compass' },
+  stations: { href: pagePath(lang, 'stations'), icon: 'pin' },
+  schedule: { href: pagePath(lang, 'schedule'), icon: 'clock' },
+  alerts: { href: `${pagePath(lang, 'schedule')}#alerts`, icon: 'bell' },
+  guide: { href: pagePath(lang, 'guide'), icon: 'info' },
+};
+const items = q.items.map((item, i) => ({ ...item, ...links[item.id]!, order: i + 1 }));
+---
+<section class="quick-access" aria-labelledby="quick-access-title" data-quick-access>
+  <div class="container">
+    <div class="quick-access__head">
+      <span class="eyebrow">{q.eyebrow}</span>
+      <h2 id="quick-access-title">{q.title}</h2>
+    </div>
+    <nav class="quick-access__nav" aria-label={q.label}>
+      <ol class="quick-rail">
+        {
+          items.map((item) => (
+            <li class="quick-rail__item" style={`--i:${item.order}`}>
+              <a href={item.href} data-quick-link={item.id}>
+                <span class="quick-rail__node" aria-hidden="true">
+                  <Icon name={item.icon} size={19} />
+                </span>
+                <span class="quick-rail__text">
+                  <strong>{item.label}</strong>
+                  <span>{item.meta}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+    <span class="sr-only">{fa ? 'شش میان‌بر خدمات خط یک' : 'Six Line 1 service shortcuts'}</span>
+  </div>
+</section>

@@ -56,6 +56,7 @@ export interface CommonCopy {
     line: string;
     stations: string;
     schedule: string;
+    planner: string;
     howItWorks: string;
     about: string;
     guide: string;

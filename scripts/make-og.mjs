@@ -1,4 +1,4 @@
-// Generates public/images/og-cover.png (1200x630) from vector shapes and the app logo.
+// Generates public/images/og-cover.png (1200x630) from vector shapes and the real Tabriz Metro app logo.
 import sharp from 'sharp';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -27,15 +27,28 @@ const bg = Buffer.from(`
   <circle cx="120" cy="500" r="13" fill="#07131f" stroke="#ffb648" stroke-width="5"/>
   <circle cx="1140" cy="500" r="13" fill="#07131f" stroke="#ffb648" stroke-width="5"/>
   <circle cx="620" cy="500" r="17" fill="#ffb648"/>
-  <text x="80" y="250" fill="#f4f7fa" font-family="DejaVu Sans, Arial, sans-serif" font-size="86" font-weight="800">Tabriz Metro</text>
-  <text x="82" y="330" fill="#cfeceb" font-family="DejaVu Sans, Arial, sans-serif" font-size="34">Line 1 · Next train · Map · Trip planner</text>
-  <text x="82" y="386" fill="#8fd6d3" font-family="DejaVu Sans, Arial, sans-serif" font-size="28">Offline first · No account · Built for Tabriz</text>
+  <text x="190" y="170" fill="#f4f7fa" font-family="DejaVu Sans, Arial, sans-serif" font-size="78" font-weight="800">Tabriz Metro</text>
+  <text x="192" y="252" fill="#cfeceb" font-family="DejaVu Sans, Arial, sans-serif" font-size="34">Line 1 · Next train · Map · Trip planner</text>
+  <text x="192" y="306" fill="#8fd6d3" font-family="DejaVu Sans, Arial, sans-serif" font-size="28">Offline first · No account · Built for Tabriz</text>
 </svg>`);
 
-const logo = await sharp(join(root, 'public/images/brand/logo-navy-1024.png')).resize(96, 96).png().toBuffer();
+// Brand mark: the real app icon (public/images/brand/logo.png), cropped to its rounded tile.
+const logoTile = await sharp(join(root, 'public/images/brand/logo.png'))
+  .resize(148, 148, { fit: 'cover' })
+  .extract({ left: 8, top: 8, width: 132, height: 132 })
+  .composite([
+    {
+      input: Buffer.from(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="132" height="132"><rect width="132" height="132" rx="34" fill="#fff"/></svg>',
+      ),
+      blend: 'dest-in',
+    },
+  ])
+  .png()
+  .toBuffer();
 
 await sharp(bg)
-  .composite([{ input: logo, left: 80, top: 60 }])
+  .composite([{ input: logoTile, left: 24, top: 58 }])
   .png()
   .toFile(join(root, 'public/images/og-cover.png'));
 console.log('og-cover.png written');

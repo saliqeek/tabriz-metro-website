@@ -4,6 +4,7 @@ import Icon from '@/components/shared/Icon.astro';
 import Breadcrumbs from '@/components/shared/Breadcrumbs.astro';
 import Phone from '@/components/shared/Phone.astro';
 import TripDemo from '@/components/timetable/TripDemo.astro';
+import StationRail from '@/components/stations/StationRail.astro';
 import { stations, timetable, stationGeo } from '@/data/line';
 import { departureClocks } from '@/utils/timetable';
 import { getContent, num } from '@/i18n';
@@ -143,6 +144,19 @@ const photoSrcset = (ext: string) => photoWidths.map((w) => `${photoBase}-${w}.$
       </div>
     </div>
     </div>
+    </div>
+  </section>
+
+  <section class="section section--alt station-position" aria-labelledby="station-position-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">{sp.railEyebrow}</span>
+        <h2 id="station-position-title">{sp.railTitle}</h2>
+        <p>{sp.railIntro}</p>
+      </div>
+      <div class="reveal">
+        <StationRail lang={lang} activeId={station.id} label={sp.railTitle} />
+      </div>
     </div>
   </section>
 

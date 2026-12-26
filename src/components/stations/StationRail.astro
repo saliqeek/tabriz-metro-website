@@ -1,0 +1,68 @@
+---
+/**
+ * V8 station atlas: the 18 real Line 1 stations on one route rail. Used on the
+ * station directory and on individual station pages (with the active stop).
+ * Names come from the shared timetable data; no station or order is invented.
+ */
+import { stations } from '@/data/line';
+import { num } from '@/i18n';
+import { stationPath, type Lang } from '@/utils/routes';
+
+interface Props {
+  lang: Lang;
+  activeId?: string;
+  label: string;
+}
+const { lang, activeId, label } = Astro.props;
+const fa = lang === 'fa';
+const shortName = (s: (typeof stations)[number]) =>
+  (fa ? s.nameFa : s.nameEn).replace(/\s*\([^)]*\)\s*/g, '').trim();
+---
+<div class="station-rail" data-station-rail>
+  <div class="station-rail__scroll" tabindex="0" role="region" aria-label={label}>
+    <ol class="station-rail__list">
+      {
+        stations.map((s) => {
+          const primary = fa ? s.nameFa : s.nameEn;
+          const secondary = fa ? s.nameEn : s.nameFa;
+          const active = s.id === activeId;
+          return (
+            <li
+              class:list={['station-rail__item', { 'is-hub': s.isHub, 'is-active': active }]}
+              data-station-rail-item={s.id}
+            >
+              <a
+                href={stationPath(lang, s.id)}
+                aria-current={active ? 'page' : undefined}
+                aria-label={`${s.index + 1}. ${primary} — ${secondary}${s.isHub ? (fa ? ' — قطب' : ' — hub') : ''}`}
+                title={`${primary} · ${secondary}`}
+              >
+                <span class="station-rail__dot" aria-hidden="true">{num(s.index + 1, lang)}</span>
+                <span class="station-rail__name">{shortName(s)}</span>
+                {s.isHub && <span class="station-rail__hub">{fa ? 'قطب' : 'Hub'}</span>}
+              </a>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </div>
+  <div class="station-rail__ends" aria-hidden="true">
+    <span>{fa ? 'ائل گؤلی' : 'Eyl Goli'}</span>
+    <span>{fa ? 'نور' : 'Noor'}</span>
+  </div>
+</div>
+
+<script>
+  // Bring the active station to the centre of the rail on station pages (mobile scroll).
+  document.querySelectorAll<HTMLElement>('[data-station-rail]').forEach((rail) => {
+    const scroller = rail.querySelector<HTMLElement>('.station-rail__scroll');
+    const active = rail.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!scroller || !active) return;
+    requestAnimationFrame(() => {
+      const s = scroller.getBoundingClientRect();
+      const a = active.getBoundingClientRect();
+      scroller.scrollLeft += a.left + a.width / 2 - (s.left + s.width / 2);
+    });
+  });
+</script>

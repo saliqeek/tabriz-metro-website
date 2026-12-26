@@ -1,0 +1,24 @@
+---
+import { num } from '@/i18n';
+import type { Lang } from '@/utils/routes';
+
+interface Props {
+  lang: Lang;
+  item: { date: string; jalali: string; nameFa: string; nameEn: string; sourceFa: string; sourceEn: string };
+  badge: string;
+  sourceLabel: string;
+}
+const { lang, item, badge, sourceLabel } = Astro.props;
+const fa = lang === 'fa';
+---
+<li class="alert-row" data-alert-row data-alert-date={item.date}>
+  <span class="alert-row__date">
+    <strong class="ltr-num">{num(item.jalali, lang)}</strong>
+    <span class="ltr-num">{num(item.date, lang)}</span>
+  </span>
+  <span class="alert-row__body">
+    <strong>{fa ? item.nameFa : item.nameEn}</strong>
+    <span>{sourceLabel}: {fa ? item.sourceFa : item.sourceEn}</span>
+  </span>
+  <span class="alert-row__badge" data-alert-badge>{badge}</span>
+</li>

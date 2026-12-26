@@ -13,6 +13,7 @@ export const commonFa: CommonCopy = {
     line: 'خط مترو',
     stations: 'ایستگاه‌ها',
     schedule: 'زمان‌بندی',
+    planner: 'برنامه‌ریز سفر',
     howItWorks: 'راهنمای استفاده',
     about: 'درباره برنامه',
     guide: 'راهنمای مترو',
