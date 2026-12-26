@@ -32,6 +32,16 @@ const payload = stations.map((st) => ({
         <span class="eyebrow">{s.eyebrow}</span>
         <h2 id="search-demo-title">{s.title}</h2>
         <p>{s.subtitle}</p>
+        <ul class="search-copy__points">
+          {
+            s.points.map((point) => (
+              <li>
+                <Icon name="check" size={15} />
+                <span>{point}</span>
+              </li>
+            ))
+          }
+        </ul>
         <p class="note search-copy__hint">
           <Icon name="info" size={15} />
           {s.hint}

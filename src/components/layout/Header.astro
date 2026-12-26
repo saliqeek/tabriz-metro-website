@@ -25,7 +25,7 @@ const items: { key: PageKey | 'anchor'; label: string; href: string; section?: s
   { key: 'anchor', label: v9Nav.line, href: `${home}#line`, section: 'line' },
   { key: 'stations', label: t.stations, href: pagePath(lang, 'stations') },
   { key: 'anchor', label: v9Nav.preview, href: `${home}#preview`, section: 'preview' },
-  { key: 'credits', label: v9Nav.about, href: pagePath(lang, 'credits') },
+  { key: 'anchor', label: v9Nav.about, href: `${home}#credits`, section: 'credits' },
 ];
 function isCurrent(item: (typeof items)[number]) {
   if (item.key === 'anchor') return false;

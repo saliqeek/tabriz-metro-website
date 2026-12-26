@@ -9,7 +9,7 @@ import Icon from '@/components/shared/Icon.astro';
 import Breadcrumbs from '@/components/shared/Breadcrumbs.astro';
 import PageHead from '@/components/shared/PageHead.astro';
 import manifest from '@/data/media-assets.json';
-import { getContent, num } from '@/i18n';
+import { getContent } from '@/i18n';
 import { pagePath, type Lang } from '@/utils/routes';
 import { SITE } from '@/config/site';
 
@@ -18,7 +18,6 @@ interface Props {
 }
 const { lang } = Astro.props;
 const fa = lang === 'fa';
-const c = getContent(lang).common;
 const m = getContent(lang).media.credits;
 const mf = getContent(lang).media.footer;
 const title = m.title;
@@ -105,10 +104,6 @@ const rows = manifest.assets;
             </li>
           ))}
         </ul>
-
-        <p class="info-box">
-          <Icon name="info" size={16} /> {m.noVideo}
-        </p>
 
         <p>
           <a href={pagePath(lang, 'home')} class="btn btn--secondary btn--sm">

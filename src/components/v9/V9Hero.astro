@@ -118,20 +118,22 @@ const stars = Array.from({ length: 12 }, (_, i) => i);
         <span class="v9-hero__phone-halo" aria-hidden="true"></span>
         <Phone shot="home" alt={v.screenAlt} lang={lang} theme="light" eager />
       </div>
-      <div class="v9-hero__chip v9-hero__chip--live" data-hero-live>
-        <span class="v9-hero__chip-icon"><Icon name="clock" size={18} /></span>
-        <span class="v9-hero__live">
-          <span class="v9-hero__live-label"><span class="pulse-dot" aria-hidden="true"></span><span data-hero-label>{liveLabel}</span></span>
-          <strong><span data-hero-time>…</span> <span class="v9-hero__live-min" data-hero-min>{s.liveLoading}</span></strong>
-        </span>
-      </div>
-      <div class="v9-hero__chip v9-hero__chip--offline">
-        <Icon name="offline" size={17} />
-        {v.offlineChip}
-      </div>
-      <div class="v9-hero__chip v9-hero__chip--count">
-        <strong>{v.stationsLabel}</strong>
-        <span>{v.routeStart} ← {v.routeEnd}</span>
+      <div class="v9-hero__chips">
+        <div class="v9-hero__chip v9-hero__chip--live" data-hero-live>
+          <span class="v9-hero__chip-icon"><Icon name="clock" size={18} /></span>
+          <span class="v9-hero__live">
+            <span class="v9-hero__live-label"><span class="pulse-dot" aria-hidden="true"></span><span data-hero-label>{liveLabel}</span></span>
+            <strong><span data-hero-time>…</span> <span class="v9-hero__live-min" data-hero-min>{s.liveLoading}</span></strong>
+          </span>
+        </div>
+        <div class="v9-hero__chip v9-hero__chip--offline">
+          <Icon name="offline" size={17} />
+          {v.offlineChip}
+        </div>
+        <div class="v9-hero__chip v9-hero__chip--count">
+          <strong>{v.stationsLabel}</strong>
+          <span>{v.routeStart} ← {v.routeEnd}</span>
+        </div>
       </div>
     </div>
   </div>

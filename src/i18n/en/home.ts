@@ -68,7 +68,7 @@ export const homeEn: typeof homeFa = {
     eyebrow: 'Line 1, in space',
     title: 'Eighteen stations, one route, now in three dimensions',
     subtitle:
-      'See the Line 1 route in a 3D scene. Pick an origin and destination to light up the path, or select any station to open its page. The scene shows the eighteen real Line 1 stations, not a decorative picture.',
+      'Explore Line 1 in an interactive 3D scene. Pick an origin and destination to light up the route, rotate the scene and select any station to open its page.',
     badge: '3D view · WebGL',
     loading: 'Building the 3D scene…',
     fallbackNote:
@@ -86,7 +86,8 @@ export const homeEn: typeof homeFa = {
     selectedTitle: 'Selected station',
     openStation: 'Station page',
     resetView: 'Back to the first view',
-    hint: 'Selecting a station moves the camera a little towards it. Moving the pointer also shifts the scene slightly. If you turned on Reduce Motion in your system, the scene stays still.',
+    orbitHint: 'Drag the scene to rotate it',
+    hint: 'Selecting a station moves the camera to focus on it. If you turned on Reduce Motion in your system, the scene stays still.',
   },
   features: {
     eyebrow: 'Features',

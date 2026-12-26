@@ -17,7 +17,7 @@ interface Props {
 const { lang } = Astro.props;
 const fa = lang === 'fa';
 const t = getContent(lang).home.network3d;
-const geoCopy = fa ? 'مختصات از OpenStreetMap؛ میدانی تأیید نشده' : 'Coordinates from OpenStreetMap; not field-verified';
+const geoCopy = fa ? 'مختصات از OpenStreetMap' : 'Coordinates from OpenStreetMap';
 const data = stations.map((s) => ({
   id: s.id,
   index: s.index,
@@ -29,7 +29,7 @@ const initialOrigin = 'eyl-goli';
 const initialDestination = 'meydan-saat';
 ---
 
-<section class="section section--alt network3d-section" id="network-3d" aria-labelledby="network3d-title" data-network3d data-lang={lang}
+<section class="section section--alt network3d-section v9-3d" id="network-3d" aria-labelledby="network3d-title" data-network3d data-lang={lang}
   data-label-stops={t.stopsUnit}
   data-label-transfers={t.transfers}
   data-label-min-prefix={t.minutesPrefix}
@@ -75,6 +75,10 @@ const initialDestination = 'meydan-saat';
           <Icon name="refresh" size={15} />
           <span>{t.resetView}</span>
         </button>
+        <p class="n3d__orbit-hint" data-n3d-orbit-hint hidden>
+          <Icon name="refresh" size={13} />
+          {t.orbitHint}
+        </p>
       </div>
 
       <aside class="n3d__panel">

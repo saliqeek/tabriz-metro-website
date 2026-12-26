@@ -574,6 +574,18 @@ html[dir='ltr'] .v9-hero__phone[data-hero-tilt] {
   background: radial-gradient(ellipse at center, rgba(86, 213, 205, 0.35), transparent 68%);
   filter: blur(34px);
 }
+.v9-hero__chips {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.v9-hero__chips {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
 .v9-hero__chip {
   position: absolute;
   z-index: 4;
@@ -809,15 +821,52 @@ html[dir='rtl'] .v9-hero__end-label {
     gap: 0.35rem;
   }
 }
+@media (max-width: 719px) {
+  .v9-hero__stage {
+    flex-direction: column;
+    gap: 1.1rem;
+    min-block-size: 0;
+    padding-block: 0.4rem 0.2rem;
+  }
+  .v9-hero__phone {
+    inline-size: min(226px, 62vw);
+  }
+  .v9-hero__chips {
+    position: static;
+    inline-size: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+    pointer-events: auto;
+  }
+  .v9-hero__chip {
+    position: static;
+    inset: auto;
+    animation: none;
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+  .v9-hero__chip--live {
+    grid-column: 1 / -1;
+  }
+  .v9-hero__chip--offline {
+    grid-column: 1;
+    align-self: stretch;
+    font-size: 0.72rem;
+  }
+  .v9-hero__chip--count {
+    grid-column: 2;
+    align-items: flex-start;
+  }
+  .v9-hero__route {
+    bottom: 18px;
+    block-size: 34vh;
+    opacity: 0.65;
+  }
+}
 @media (max-width: 480px) {
   .v9-hero__title {
     font-size: clamp(2.1rem, 9.2vw, 2.8rem);
-  }
-  .v9-hero__chip--offline {
-    display: none;
-  }
-  .v9-hero__chip--live {
-    inset-inline-end: 0;
   }
   .v9-hero__chip {
     font-size: 0.7rem;

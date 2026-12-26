@@ -1,7 +1,6 @@
 ---
 import Icon from '@/components/shared/Icon.astro';
 import BrandMark from '@/components/shared/BrandMark.astro';
-import Ornament from '@/components/shared/Ornament.astro';
 import { SITE } from '@/config/site';
 import { getContent } from '@/i18n';
 import { pagePath, type Lang, type PageKey } from '@/utils/routes';
@@ -25,10 +24,11 @@ const productLinks: { key: PageKey; label: string }[] = [
   { key: 'howItWorks', label: c.nav.howItWorks },
   { key: 'about', label: c.nav.about },
 ];
-const exploreLinks: { key: PageKey; label: string }[] = [
-  { key: 'stations', label: c.nav.stations },
-  { key: 'schedule', label: c.nav.schedule },
-  { key: 'features', label: c.nav.features },
+const exploreLinks: { href: string; label: string }[] = [
+  { href: `${pagePath(lang, 'home')}#line`, label: c.nav.line },
+  { href: pagePath(lang, 'stations'), label: c.nav.stations },
+  { href: pagePath(lang, 'schedule'), label: c.nav.schedule },
+  { href: pagePath(lang, 'guide'), label: c.nav.guide },
 ];
 const helpLinks: { key: PageKey; label: string }[] = [
   { key: 'support', label: fa ? 'پشتیبانی' : 'Support' },
@@ -36,108 +36,109 @@ const helpLinks: { key: PageKey; label: string }[] = [
   { key: 'privacy', label: fa ? 'حریم خصوصی' : 'Privacy' },
 ];
 ---
-<footer class="site-footer">
+
+<footer class="site-footer v9-footer">
+  <div class="v9-footer__pattern" aria-hidden="true"></div>
   <div class="container">
-    <div class="footer-grid">
+    <div class="footer-top">
       <div class="footer-brand">
         <a href={pagePath(lang, 'home')} class="brand">
-          <BrandMark size={56} loading="lazy" />
+          <BrandMark size={52} loading="lazy" />
           <span class="brand__text">
             <span class="brand__name">{c.brand}</span>
             <span class="brand__sub">{c.brandSub}</span>
           </span>
         </a>
-        <p>{f.tagline}</p>
-        <p class="note" style="margin-top: 0.75rem">
-          {f.appVersion}: <strong class="ltr-num">{SITE.observedLatestRelease}</strong> · <span class="ltr-num">{SITE.observedLatestReleaseDate}</span>
-        </p>
-        <p class="footer-lang">
-          <a href={altHome} hreflang={fa ? 'en' : 'fa'}>{fa ? 'English version' : 'نسخه فارسی'}</a>
-        </p>
+        <p class="footer-tagline">{f.tagline}</p>
+        <div class="footer-meta">
+          <span class="footer-release">
+            {f.appVersion}: <strong class="ltr-num">{SITE.observedLatestRelease}</strong>
+            <span class="footer-release__date ltr-num">{SITE.observedLatestReleaseDate}</span>
+          </span>
+          <a class="footer-lang-link" href={altHome} hreflang={fa ? 'en' : 'fa'}>
+            <Icon name="globe" size={14} />
+            {fa ? 'English' : 'فارسی'}
+          </a>
+        </div>
       </div>
 
-      <nav class="footer-col" aria-label={f.product}>
-        <h2>{f.product}</h2>
-        <ul>
-          {productLinks.map((l) => <li><a href={pagePath(lang, l.key)}>{l.label}</a></li>)}
-        </ul>
-      </nav>
+      <div class="footer-cols">
+        <nav class="footer-col" aria-label={f.product}>
+          <h2>{f.product}</h2>
+          <ul>
+            {productLinks.map((l) => <li><a href={pagePath(lang, l.key)}>{l.label}</a></li>)}
+          </ul>
+        </nav>
 
-      <nav class="footer-col" aria-label={f.explore}>
-        <h2>{f.explore}</h2>
-        <ul>
-          <li><a href={pagePath(lang, 'guide')}>{c.nav.guide}</a></li>
-          <li><a href={pagePath(lang, 'stations')}>{c.nav.stations}</a></li>
-          <li><a href={pagePath(lang, 'schedule')}>{c.nav.schedule}</a></li>
-          <li><a href={`${pagePath(lang, 'home')}#line`}>{c.nav.line}</a></li>
-        </ul>
-      </nav>
+        <nav class="footer-col" aria-label={f.explore}>
+          <h2>{f.explore}</h2>
+          <ul>
+            {exploreLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </nav>
 
-      <nav class="footer-col" aria-label={f.help}>
-        <h2>{f.help}</h2>
-        <ul>
-          {helpLinks.map((l) => <li><a href={pagePath(lang, l.key)}>{l.label}</a></li>)}
-        </ul>
-      </nav>
+        <nav class="footer-col" aria-label={f.help}>
+          <h2>{f.help}</h2>
+          <ul>
+            {helpLinks.map((l) => <li><a href={pagePath(lang, l.key)}>{l.label}</a></li>)}
+          </ul>
+        </nav>
 
-      <nav class="footer-col" aria-label={f.legal}>
-        <h2>{f.legal}</h2>
-        <ul>
-          <li>
-            <a href={SITE.releasesLatest} target="_blank" rel="noopener noreferrer">
-              {t.githubReleases}
-            </a>
-          </li>
-          <li>
-            <a href={SITE.appRepo} target="_blank" rel="noopener noreferrer">{f.sourceCode}</a>
-          </li>
-          <li>
-            <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>
-          </li>
-        </ul>
-      </nav>
+        <nav class="footer-col" aria-label={f.legal}>
+          <h2>{f.legal}</h2>
+          <ul>
+            <li>
+              <a href={SITE.releasesLatest} target="_blank" rel="noopener noreferrer">
+                {t.githubReleases}
+                <Icon name="external" size={11} />
+              </a>
+            </li>
+            <li>
+              <a href={SITE.appRepo} target="_blank" rel="noopener noreferrer">
+                {f.sourceCode}
+                <Icon name="external" size={11} />
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${SITE.supportEmail}`} dir="ltr">{SITE.supportEmail}</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
     </div>
 
-    <div class="footer-credit" aria-labelledby="footer-credit-title">
-      <div class="footer-credit__intro">
-        <span class="eyebrow">{v9.eyebrow}</span>
-        <h2 id="footer-credit-title">{v9.title}</h2>
+    <div class="footer-credit" aria-label={v9.eyebrow}>
+      <div class="footer-credit__item">
+        <span>{v9.studioLabel}</span>
+        <strong>
+          {v9.studio}
+          {v9.studioLatin && <bdi dir="ltr">{v9.studioLatin}</bdi>}
+        </strong>
       </div>
-      <div class="footer-credit__people">
-        <p>
-          <span>{fa ? 'طراحی و توسعه' : 'Design and development'}</span>
-          <strong dir="ltr">شرکت ایران دولوپر (IRAN DEVELOPER)</strong>
-        </p>
-        <p>
-          <span>{v9.leadLabel}</span>
-          <strong>{v9.lead}</strong>
-        </p>
+      <div class="footer-credit__item">
+        <span>{v9.leadLabel}</span>
+        <strong>{v9.lead}</strong>
       </div>
       <a class="footer-credit__link" href={SITE.developerSite} target="_blank" rel="noopener noreferrer">
-        <Icon name="external" size={15} />
-        {v9.website}
+        <Icon name="globe" size={15} />
+        <bdi dir="ltr">{v9.website}</bdi>
+        <Icon name="external" size={12} />
       </a>
     </div>
 
-    <div class="footer-girih" aria-hidden="true">
-      <Ornament variant="band" drift id="footer-girih-band" />
-    </div>
-
-    <div class="footer-wordmark" aria-hidden="true">
-      <span>{fa ? 'مترو تبریز' : 'TABRIZ METRO'}</span>
-    </div>
-
     <div class="footer-bottom">
-      <p>{f.independent}</p>
-      <p>
-        {f.osm} · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>
-        · {f.fontLicense}
-        · <a href="/fonts/vazirmatn/OFL.txt">{fa ? 'متن مجوز' : 'Licence text'}</a>
-        · <a href={pagePath(lang, 'credits')}>{getContent(lang).media.footer.credits}</a>
-      </p>
-      <p>
-        © {num(year, lang)} {c.brand} · {f.rights} · {f.madeIn}
-      </p>
+      <p class="footer-disclaimer">{f.independent}</p>
+      <div class="footer-legal">
+        <p>
+          {f.osm} · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>
+          · {f.fontLicense}
+          · <a href="/fonts/vazirmatn/OFL.txt">{fa ? 'متن مجوز' : 'Licence text'}</a>
+          · <a href={pagePath(lang, 'credits')}>{getContent(lang).media.footer.credits}</a>
+        </p>
+        <p class="footer-copy">
+          © {num(year, lang)} {c.brand} · {f.rights} · {f.madeIn}
+        </p>
+      </div>
     </div>
   </div>
 </footer>

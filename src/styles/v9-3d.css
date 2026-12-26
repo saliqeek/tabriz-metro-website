@@ -1,0 +1,236 @@
+/* ==========================================================================
+   V9 3D network scene — Tabriz visual system: midnight ink, turquoise tile,
+   brick copper, antique gold, girih geometry.
+   ========================================================================== */
+
+.v9-3d {
+  position: relative;
+  background:
+    radial-gradient(900px 420px at 88% 0%, color-mix(in srgb, var(--v9-turquoise) 12%, transparent), transparent 68%),
+    var(--bg);
+  overflow: clip;
+}
+.v9-3d::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--tile-pattern, none);
+  background-size: 220px 220px;
+  opacity: 0.05;
+  mask-image: linear-gradient(180deg, transparent, #000 40%, transparent);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 40%, transparent);
+  pointer-events: none;
+}
+.v9-3d .container {
+  position: relative;
+  z-index: 1;
+}
+.v9-3d .n3d {
+  gap: clamp(1rem, 0.6rem + 1.2vw, 1.6rem);
+}
+.v9-3d .n3d__stage {
+  min-height: clamp(360px, 44vw, 600px);
+  border-radius: 28px;
+  border: 1px solid rgba(86, 213, 205, 0.24);
+  background:
+    radial-gradient(90% 70% at 50% 0%, #104351 0%, #0a2531 52%, #061119 100%);
+  box-shadow:
+    0 34px 70px -44px rgba(7, 19, 28, 0.9),
+    inset 0 1px 0 rgba(244, 239, 229, 0.06);
+  cursor: grab;
+  touch-action: pan-y;
+}
+.v9-3d [data-n3d-state='ready'] .n3d__stage {
+  cursor: grab;
+}
+.v9-3d .n3d__stage:active {
+  cursor: grabbing;
+}
+.v9-3d .n3d__stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 50% 110%, rgba(154, 81, 44, 0.26), transparent 58%),
+    linear-gradient(180deg, rgba(86, 213, 205, 0.08), transparent 30%);
+}
+.v9-3d .n3d__stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: var(--tile-pattern, none);
+  background-size: 190px 190px;
+  opacity: 0.06;
+  mask-image: radial-gradient(ellipse at 50% 55%, #000, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 55%, #000, transparent 78%);
+}
+.v9-3d .n3d__canvas {
+  z-index: 0;
+}
+.v9-3d .n3d__markers {
+  z-index: 2;
+}
+
+/* markers: real-app-event pills over a dark stage */
+.v9-3d .n3d__marker {
+  color: #e9fbf8;
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(3, 12, 18, 0.95), 0 0 10px rgba(3, 12, 18, 0.8);
+}
+.v9-3d .n3d__marker-dot {
+  width: 24px;
+  height: 24px;
+  background: rgba(7, 21, 30, 0.82);
+  border: 1.5px solid rgba(149, 240, 233, 0.75);
+  color: #e9fbf8;
+  font-size: 0.66rem;
+  font-weight: 700;
+  box-shadow: 0 0 0 3px rgba(7, 21, 30, 0.35);
+  backdrop-filter: blur(4px);
+  transition: transform 180ms var(--ease), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.v9-3d .n3d__marker.is-hub .n3d__marker-dot {
+  border-color: var(--v9-gold);
+  color: #ffe4b5;
+  box-shadow: 0 0 0 3px rgba(230, 166, 79, 0.18);
+}
+.v9-3d .n3d__marker.is-route .n3d__marker-dot {
+  background: linear-gradient(140deg, #f0b55f, #d98d3b);
+  border-color: #ffe2b1;
+  color: #181006;
+  box-shadow: 0 0 0 4px rgba(230, 166, 79, 0.22);
+}
+.v9-3d .n3d__marker.is-selected .n3d__marker-dot {
+  background: #f7f2e8;
+  border-color: #ffffff;
+  color: #07131c;
+  transform: scale(1.16);
+  box-shadow: 0 0 0 5px rgba(86, 213, 205, 0.35), 0 0 18px rgba(86, 213, 205, 0.6);
+}
+.v9-3d .n3d__marker-name {
+  padding: 0.14rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(7, 21, 30, 0.86);
+  border: 1px solid rgba(244, 239, 229, 0.14);
+  color: #f4efe5;
+  font-size: 0.68rem;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+}
+.v9-3d .n3d__marker:hover .n3d__marker-dot {
+  transform: scale(1.12);
+  border-color: #9df4ee;
+}
+.v9-3d .n3d__marker:focus-visible {
+  outline: 2px solid var(--v9-turquoise);
+  outline-offset: 3px;
+}
+.v9-3d .n3d__badge,
+.v9-3d .n3d__reset {
+  z-index: 4;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 239, 229, 0.16);
+  background: rgba(7, 21, 30, 0.72);
+  color: #e9f2f1;
+  font-size: 0.72rem;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.v9-3d .n3d__reset:hover,
+.v9-3d .n3d__reset:focus-visible {
+  border-color: rgba(86, 213, 205, 0.6);
+  background: rgba(12, 48, 60, 0.9);
+  color: #fff;
+}
+.v9-3d .n3d__orbit-hint {
+  position: absolute;
+  z-index: 4;
+  inset-block-end: 0.85rem;
+  left: 50%;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid rgba(244, 239, 229, 0.12);
+  border-radius: 999px;
+  background: rgba(7, 21, 30, 0.62);
+  color: #c4d3d4;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+}
+.v9-3d .n3d__orbit-hint[hidden] {
+  display: none;
+}
+@media (hover: none) {
+  .v9-3d .n3d__orbit-hint {
+    display: none !important;
+  }
+}
+
+/* panel */
+.v9-3d .n3d__panel {
+  border-radius: 28px;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(420px 200px at 100% 0%, color-mix(in srgb, var(--v9-turquoise) 10%, transparent), transparent 70%),
+    var(--surface);
+  box-shadow: 0 28px 60px -46px rgba(7, 19, 28, 0.55);
+}
+.v9-3d .n3d__panel-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+.v9-3d .n3d__route-list li::before {
+  border-color: var(--line);
+}
+.v9-3d .n3d__route-list li.is-hub::before {
+  border-color: var(--v9-gold);
+  background: color-mix(in srgb, var(--v9-gold) 30%, var(--surface));
+}
+
+/* mobile: stage first, taller diagonal framing, compact markers */
+@media (max-width: 760px) {
+  .v9-3d .n3d__stage {
+    min-height: 410px;
+    border-radius: 22px;
+  }
+  .v9-3d .n3d__marker-name {
+    top: auto;
+    bottom: calc(100% + 3px);
+  }
+  .v9-3d .n3d__orbit-hint {
+    display: none;
+  }
+  .v9-3d .n3d__marker-dot {
+    width: 18px;
+    height: 18px;
+    font-size: 0;
+  }
+  .v9-3d .n3d__marker.is-selected .n3d__marker-dot {
+    width: 26px;
+    height: 26px;
+    font-size: 0.66rem;
+  }
+  .v9-3d .n3d__marker.is-hub .n3d__marker-name {
+    opacity: 0;
+  }
+  .v9-3d .n3d__marker.is-selected .n3d__marker-name {
+    opacity: 1;
+  }
+  .v9-3d .n3d__marker:hover .n3d__marker-name,
+  .v9-3d .n3d__marker:focus-visible .n3d__marker-name {
+    opacity: 1;
+  }
+  .v9-3d .n3d__panel {
+    border-radius: 22px;
+  }
+}

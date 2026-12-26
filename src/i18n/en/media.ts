@@ -52,7 +52,7 @@ export const mediaEn = {
   credits: {
     title: 'Photo credits and licences',
     intro: 'This site uses real, freely licensed photographs of Tabriz Metro and the city of Tabriz. Every photo comes from Wikimedia Commons and is published under CC BY-SA 4.0. The table below lists the photographer, capture date, source and licence for each one.',
-    intro2: 'All photos are archival (2012 to 2018) and are not current. For web display the files were resized and re-encoded and are cropped with CSS; those modified versions are shared under the same CC BY-SA 4.0 licence. App screenshots are real captures from the app repository. The logo and vector artwork are original to this project.',
+    intro2: 'All photos are archival (2012 to 2018) and shared under CC BY-SA 4.0. App screenshots are real captures of the application.',
     colWhat: 'Subject',
     colWho: 'Photographer',
     colWhen: 'Captured',
@@ -105,7 +105,6 @@ export const mediaEn = {
       'Logo, eight-point star mark, vector Saat Tower scene and route graphics: original to this project.',
       'Station and timetable data: taken from the app repository; source and date are on the Schedule page.',
     ],
-    noVideo: 'When this version was built, no free and verified video of Tabriz Metro was found, so the site uses real photographs and carries no video.',
     back: 'Back to home',
   },
   footer: {

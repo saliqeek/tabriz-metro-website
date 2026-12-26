@@ -59,7 +59,11 @@ const banner = pagePhotos(lang).saat;
         </div>
         <div class="card card--soft">
           <span class="note">{p.authorLabel}</span>
-          <p style="font-weight: 700; margin-top: 0.25rem">Salar Havizari</p>
+          <p style="font-weight: 700; margin-top: 0.25rem">{p.authorCompany}</p>
+          <p style="margin-top: 0.15rem">{p.authorRole}: <strong>{p.authorName}</strong></p>
+          <p style="margin-top: 0.35rem">
+            <a href={SITE.developerSite} target="_blank" rel="noopener noreferrer" dir="ltr">ir-dev.ir</a>
+          </p>
           <p class="note" style="margin-top: 0.5rem">
             <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>
           </p>

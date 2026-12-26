@@ -1,10 +1,10 @@
 ---
-/** V9 project credit composition: Iran Developer and the project lead. */
+/** V9 project credit composition: Iran Developer (ir-dev.ir) and Salar Havizari. */
 import Icon from '@/components/shared/Icon.astro';
 import BrandMark from '@/components/shared/BrandMark.astro';
 import { SITE } from '@/config/site';
 import { getContent } from '@/i18n';
-import { pagePath, type Lang } from '@/utils/routes';
+import type { Lang } from '@/utils/routes';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -13,35 +13,42 @@ const c = getContent(lang).v9.credits;
 ---
 
 <section class="v9-credits" id="credits" aria-labelledby="credits-title">
-  <div class="container v9-credits__inner">
-    <div class="v9-credits__mark">
-      <BrandMark size={52} loading="lazy" />
-      <span class="v9-credits__girih" aria-hidden="true"></span>
-    </div>
-    <div class="v9-credits__body">
+  <div class="v9-credits__pattern" aria-hidden="true"></div>
+  <div class="container">
+    <header class="v9-credits__head">
       <span class="v9-kicker">{c.eyebrow}</span>
       <h2 id="credits-title">{c.title}</h2>
-      <p class="v9-credits__studio">
-        {fa ? 'طراحی و توسعه:' : 'Design and development:'}
-        <strong dir="ltr">شرکت ایران دولوپر (IRAN DEVELOPER)</strong>
-      </p>
-      <p class="v9-credits__lead">
-        {c.leadLabel}:
-        <strong>{c.lead}</strong>
-      </p>
-      <div class="v9-credits__links">
-        <a href={SITE.developerSite} target="_blank" rel="noopener noreferrer">
-          <Icon name="globe" size={15} />{c.website}<Icon name="external" size={12} />
-        </a>
-        <a href={pagePath(lang, 'credits')}>
-          <Icon name="info" size={15} />{fa ? 'اعتبارها و مجوزها' : 'Credits and licences'}<Icon name="chevron" size={13} />
-        </a>
-      </div>
-      <p class="v9-credits__note">{c.note}</p>
-    </div>
-    <div class="v9-credits__wordmark" aria-hidden="true" dir="ltr">
-      <span>IRAN</span>
-      <span>DEVELOPER</span>
+    </header>
+
+    <div class="v9-credits__grid">
+      <article class="v9-credits__card v9-credits__card--company">
+        <div class="v9-credits__logo">
+          <BrandMark size={64} loading="lazy" />
+        </div>
+        <div class="v9-credits__text">
+          <span class="v9-credits__label">{c.studioLabel}</span>
+          <strong class="v9-credits__name">
+            {c.studio}
+            {c.studioLatin && <span class="v9-credits__latin" dir="ltr">{c.studioLatin}</span>}
+          </strong>
+          <a class="v9-credits__link" href={SITE.developerSite} target="_blank" rel="noopener noreferrer">
+            <Icon name="globe" size={15} />
+            <span>{c.websiteLabel}: <bdi dir="ltr">{c.website}</bdi></span>
+            <Icon name="external" size={12} />
+          </a>
+        </div>
+      </article>
+
+      <article class="v9-credits__card v9-credits__card--lead">
+        <div class="v9-credits__monogram" aria-hidden="true">
+          <span>{fa ? 'س' : 'S'}</span>
+          <span>{fa ? 'ح' : 'H'}</span>
+        </div>
+        <div class="v9-credits__text">
+          <span class="v9-credits__label">{c.leadLabel}</span>
+          <strong class="v9-credits__name">{c.lead}</strong>
+        </div>
+      </article>
     </div>
   </div>
 </section>
