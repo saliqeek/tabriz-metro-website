@@ -1,0 +1,93 @@
+---
+/**
+ * V9 city chapter: real licensed archival photos of the Blue Mosque and Saat
+ * Tower, plus sourced historical facts (UNESCO, Encyclopaedia Iranica).
+ */
+import Icon from '@/components/shared/Icon.astro';
+import Photo from '@/components/shared/Photo.astro';
+import { getContent } from '@/i18n';
+import type { Lang } from '@/utils/routes';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = getContent(lang).v9.city;
+---
+
+<section class="v9-city" id="city" aria-labelledby="city-title">
+  <div class="v9-city__pattern" aria-hidden="true"></div>
+  <div class="container">
+    <header class="v9-section-head v9-section-head--dark">
+      <span class="v9-kicker">{c.eyebrow}</span>
+      <h2 id="city-title">{c.title}</h2>
+      <p>{c.subtitle}</p>
+    </header>
+
+    <div class="v9-city__intro">
+      <p>{c.intro}</p>
+      <a href="#line" class="v9-btn v9-btn--ghost v9-btn--sm">
+        <Icon name="route" size={15} />
+        {c.routeLink}
+      </a>
+    </div>
+
+    <div class="v9-city__photos">
+      <Photo
+        class="v9-city__photo v9-city__photo--mosque"
+        id="tabriz-blue-mosque-2012"
+        group="tabriz-architecture"
+        width={1063}
+        height={1600}
+        alt={c.photoAltMosque}
+        sizes="(min-width: 900px) 34vw, 80vw"
+      >
+        <span slot="caption">{c.photoMosqueCaption}</span>
+      </Photo>
+      <div class="v9-city__photo-stack">
+        <Photo
+          class="v9-city__photo v9-city__photo--saat"
+          id="tabriz-saat-tower-2014"
+          group="tabriz-architecture"
+          width={1920}
+          height={1440}
+          alt={c.photoAltSaat}
+          sizes="(min-width: 900px) 52vw, 90vw"
+        >
+          <span slot="caption">{c.photoSaatCaption}</span>
+        </Photo>
+        <div class="v9-city__arch" aria-hidden="true">
+          <svg viewBox="0 0 520 180" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M20 180V92C20 40 70 6 130 6s110 34 110 86v88" />
+              <path d="M160 180V92C160 40 210 6 270 6s110 34 110 86v88" opacity="0.72" />
+              <path d="M300 180V92C300 40 350 6 410 6s90 26 90 64v110" opacity="0.48" />
+              <path d="M0 140h520M80 180V60M220 180V60M360 180V60M470 180V70" opacity="0.3" />
+              <circle cx="130" cy="66" r="26" />
+              <circle cx="270" cy="66" r="26" />
+              <circle cx="410" cy="58" r="22" />
+            </g>
+          </svg>
+          <span>{c.archLabel}</span>
+        </div>
+        <p class="v9-city__credit">{c.photoCredit} · {c.archiveNote}</p>
+      </div>
+    </div>
+
+    <ol class="v9-city__facts">
+      {c.cards.map((card, i) => (
+        <li class="v9-city__fact">
+          <span class="v9-city__fact-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <span class="v9-city__fact-tag">{card.tag}</span>
+          <h3>{card.title}</h3>
+          <p>{card.body}</p>
+          <div class="v9-city__fact-source">
+            <span>{c.sourcesTitle}: {card.meta}</span>
+            <a href={card.href} target="_blank" rel="noopener noreferrer">
+              {card.linkLabel}
+              <Icon name="external" size={13} />
+            </a>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

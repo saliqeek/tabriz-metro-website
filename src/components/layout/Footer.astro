@@ -16,6 +16,8 @@ const f = c.footer;
 const t = c.common;
 const fa = lang === 'fa';
 const year = new Date().getFullYear();
+const altHome = lang === 'fa' ? '/en/' : '/';
+const v9 = getContent(lang).v9.credits;
 
 const productLinks: { key: PageKey; label: string }[] = [
   { key: 'features', label: c.nav.features },
@@ -48,6 +50,9 @@ const helpLinks: { key: PageKey; label: string }[] = [
         <p>{f.tagline}</p>
         <p class="note" style="margin-top: 0.75rem">
           {f.appVersion}: <strong class="ltr-num">{SITE.observedLatestRelease}</strong> · <span class="ltr-num">{SITE.observedLatestReleaseDate}</span>
+        </p>
+        <p class="footer-lang">
+          <a href={altHome} hreflang={fa ? 'en' : 'fa'}>{fa ? 'English version' : 'نسخه فارسی'}</a>
         </p>
       </div>
 
@@ -91,6 +96,27 @@ const helpLinks: { key: PageKey; label: string }[] = [
           </li>
         </ul>
       </nav>
+    </div>
+
+    <div class="footer-credit" aria-labelledby="footer-credit-title">
+      <div class="footer-credit__intro">
+        <span class="eyebrow">{v9.eyebrow}</span>
+        <h2 id="footer-credit-title">{v9.title}</h2>
+      </div>
+      <div class="footer-credit__people">
+        <p>
+          <span>{fa ? 'طراحی و توسعه' : 'Design and development'}</span>
+          <strong dir="ltr">شرکت ایران دولوپر (IRAN DEVELOPER)</strong>
+        </p>
+        <p>
+          <span>{v9.leadLabel}</span>
+          <strong>{v9.lead}</strong>
+        </p>
+      </div>
+      <a class="footer-credit__link" href={SITE.developerSite} target="_blank" rel="noopener noreferrer">
+        <Icon name="external" size={15} />
+        {v9.website}
+      </a>
     </div>
 
     <div class="footer-girih" aria-hidden="true">

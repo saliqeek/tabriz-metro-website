@@ -58,9 +58,9 @@ test('all routes load directly with correct lang and direction', async ({ page }
 
 test('homepage is Persian by default and English at /en/', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('h1')).toContainText('شهر در حرکت است');
+  await expect(page.locator('h1')).toContainText('از شهرِ اولین‌ها');
   await page.goto('/en/');
-  await expect(page.locator('h1')).toContainText('The city is moving');
+  await expect(page.locator('h1')).toContainText('From the city of firsts');
 });
 
 test('language switch keeps the current page', async ({ page }) => {

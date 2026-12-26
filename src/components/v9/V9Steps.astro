@@ -1,0 +1,35 @@
+---
+/** V9 how-to-use flow: five real steps on a single route line. */
+import Icon from '@/components/shared/Icon.astro';
+import { getContent, num } from '@/i18n';
+import { pagePath, type Lang } from '@/utils/routes';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const h = getContent(lang).home.how;
+const icons = ['pin', 'route', 'clock', 'compass', 'bell'];
+---
+
+<section class="v9-steps" id="how" aria-labelledby="steps-title">
+  <div class="container">
+    <header class="v9-section-head">
+      <span class="v9-kicker">{h.eyebrow}</span>
+      <h2 id="steps-title">{h.title}</h2>
+      <p>{h.subtitle}</p>
+    </header>
+    <ol class="v9-steps__list">
+      {h.steps.map((step, i) => (
+        <li class="v9-steps__item">
+          <span class="v9-steps__node" aria-hidden="true"><Icon name={icons[i] ?? 'check'} size={18} /></span>
+          <span class="v9-steps__no">{num(i + 1, lang)}</span>
+          <h3>{step.title}</h3>
+          <p>{step.body}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="v9-steps__foot">
+      <span class="v9-steps__line" aria-hidden="true"></span>
+      <a href={pagePath(lang, 'howItWorks')} class="v9-link">{h.fullGuide}<Icon name="chevron" size={14} /></a>
+    </div>
+  </div>
+</section>

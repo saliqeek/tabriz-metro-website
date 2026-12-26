@@ -10,6 +10,39 @@ if (header) {
   window.addEventListener('scroll', onScroll, { passive: true });
 }
 
+/** V9 active section indication for home-page nav anchors */
+if (header?.dataset.home === 'true') {
+  const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
+  const sections = navLinks
+    .map((link) => ({ link, id: link.dataset.navLink ?? '' }))
+    .map((entry) => ({ ...entry, el: document.getElementById(entry.id) }))
+    .filter((entry): entry is { link: HTMLAnchorElement; id: string; el: HTMLElement } => Boolean(entry.el));
+  if (sections.length) {
+    let navFrame = 0;
+    const syncNav = () => {
+      navFrame = 0;
+      const mid = window.innerHeight * 0.42;
+      let activeId = '';
+      for (const entry of sections) {
+        const rect = entry.el.getBoundingClientRect();
+        if (rect.top <= mid && rect.bottom > mid) activeId = entry.id;
+      }
+      sections.forEach(({ link, id }) => {
+        const on = id === activeId;
+        link.classList.toggle('is-section-active', on);
+        if (on) link.setAttribute('aria-current', 'location');
+        else if (link.getAttribute('aria-current') === 'location') link.removeAttribute('aria-current');
+      });
+    };
+    const requestNav = () => {
+      if (!navFrame) navFrame = window.requestAnimationFrame(syncNav);
+    };
+    window.addEventListener('scroll', requestNav, { passive: true });
+    window.addEventListener('resize', requestNav);
+    syncNav();
+  }
+}
+
 /** Mobile menu */
 const menuToggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
 const mobileMenu = document.querySelector<HTMLElement>('[data-mobile-menu]');

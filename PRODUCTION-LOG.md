@@ -126,3 +126,17 @@ Base commit `5ae2099`; branch `v8-section-experience`. V7 `8711483` untouched. F
 - **Checks:** build 62 pages + 27 API JSON; check 0 errors/0 warnings/21 hints; unit 28/28; full e2e 68/68 (Chrome desktop + Pixel 7 emulation); width audit 19 routes × 11 widths (320–1920) no overflow; console clean except intentional 404; 3D reset manual check passed.
 - **Lab load (1440×900, cache disabled):** 699,607 B before 3D / 888,087 B after ready; V7 was 599 KB / 783 KB. The increase is mostly Vazirmatn now actually loading (281 KB WOFF2) after the font fix.
 - **Not done / not verified:** Safari/Firefox, real device, GPU memory, Lighthouse, axe, full sourced history timeline, landmarks/access dataset, Android deep links, website Service Worker, admin/write API/live feed, push/deploy (owner approval).
+
+---
+
+# V9 — Product-launch redesign and Tabriz visual system (26 December 2026)
+
+Base commit `2954531`; branch `v9-creative-redesign`. V7/V8 history untouched. Full report: `V9-REPORT.md`; design: `V9-CREATIVE-DIRECTION.md`, `V9-DESIGN-SYSTEM.md`.
+
+- **New home:** cinematic `V9Hero` with original vault/girih SVG, real 18-station route drawn from shared data, sequential nodes, SVG train, real phone screenshot and live timetable chip; `V9Proof`; sticky 7-step `V9Tour` with real app screens; sourced `V9City` with real archival Blue Mosque/Saat Tower photos; `V9Showcase` with light/dark, fa/en and 8-screen switching plus dialog lightbox; `V9Steps`, `V9Trust`, `V9Final`, `V9Credits`. Existing LineExplorer, Network3D, TripDemo, TimetableDemo, SearchDemo, ThemeCompare, StationDial, QuickAccess and FAQ kept.
+- **Visual system:** `v9.css` warm stone/midnight/turquoise/copper/gold tokens; floating glass header with active-section state; visible IRAN DEVELOPER + Salar Havizari credits in page and footer; dark tokens; RTL/LTR logical layout.
+- **Copy:** `i18n/{fa,en}/v9.ts`; campaign line «از شهرِ اولین‌ها، تا مسیرهای فردا.»; facts checked against UNESCO listing 1346 and Encyclopaedia Iranica Blue Mosque entry; Saat Tower source marked for field check (`V9-HISTORICAL-RESEARCH.md`). No invented stats/store links/live claims.
+- **Fixes during QA:** mobile tour stage compacted and reading line offset; 24px dot targets; 1280 nav breakpoint lowered to 1220; stray header progress line hidden; light-theme copper/teal darkened for contrast; hero route dimmed/masked; tour screenshots loaded on demand; old hero photo preload removed; favicon uses optimized 192 PNG.
+- **Checks:** build 62 pages + 27 API JSON; check 0 errors/0 warnings/18 hints; unit 28/28; full e2e **78/78** (Chrome + Pixel 7 emulation), 5 new V9 tests × 2; width test 320–1920 passed; screenshots reviewed 1440 FA/EN/dark, 1280, 768, 390, 360, stations and download.
+- **Lab load (1440×900, cache disabled, local preview):** **494,208 B before 3D / 682,688 B after ready**; Three.js lazy chunk 188,480 B; fonts 281,276 B; FCP 696 ms. V8 was 699,607 / 888,087 B.
+- **Not done / not verified:** push/deploy (owner approval), Firefox/Safari/real device, Lighthouse/axe/field CWV, full WebGPU migration, Android source/deep links, admin/live feed/Service Worker, Bazaar URL/QR, full secondary-page visual review.

@@ -5,12 +5,14 @@ import { pagesFa } from './fa/pages';
 import { showcaseFa } from './fa/showcase';
 import { mediaFa } from './fa/media';
 import { guideFa } from './fa/guide';
+import { v9Fa } from './fa/v9';
 import { commonEn, metaEn } from './en/common';
 import { homeEn, featuresEn, faqEn } from './en/home';
 import { pagesEn } from './en/pages';
 import { showcaseEn } from './en/showcase';
 import { mediaEn } from './en/media';
 import { guideEn } from './en/guide';
+import { v9En } from './en/v9';
 
 export const content = {
   fa: {
@@ -23,6 +25,7 @@ export const content = {
     showcase: showcaseFa,
     media: mediaFa,
     guide: guideFa,
+    v9: v9Fa,
   },
   en: {
     common: commonEn,
@@ -34,6 +37,7 @@ export const content = {
     showcase: showcaseEn,
     media: mediaEn,
     guide: guideEn,
+    v9: v9En,
   },
 } as const;
 

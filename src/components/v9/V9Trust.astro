@@ -1,0 +1,77 @@
+---
+/** V9 trust chapter: offline behaviour, privacy, open source and the estimate note. */
+import Icon from '@/components/shared/Icon.astro';
+import { SITE } from '@/config/site';
+import { getContent } from '@/i18n';
+import { pagePath, type Lang } from '@/utils/routes';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = getContent(lang);
+const t = c.v9.trust;
+const o = c.home.offline;
+const p = c.home.privacy;
+const icons = ['lock', 'shield', 'pin', 'phone'];
+---
+
+<section class="v9-trust" id="trust" aria-labelledby="trust-title">
+  <div class="container">
+    <header class="v9-section-head">
+      <span class="v9-kicker">{t.eyebrow}</span>
+      <h2 id="trust-title">{t.title}</h2>
+      <p>{t.subtitle}</p>
+    </header>
+
+    <div class="v9-trust__grid">
+      <article class="v9-trust__panel v9-trust__panel--offline">
+        <span class="v9-trust__icon"><Icon name="offline" size={22} /></span>
+        <h3>{o.worksTitle}</h3>
+        <ul class="v9-trust__list">
+          {o.works.map((item) => <li><Icon name="check" size={15} /><span>{item}</span></li>)}
+        </ul>
+        <div class="v9-trust__split">
+          <h4>{o.onlineTitle}</h4>
+          <ul>
+            {o.online.map((item) => <li><Icon name="wifi" size={14} /><span>{item}</span></li>)}
+          </ul>
+        </div>
+        <p class="v9-trust__note">{o.footnote}</p>
+      </article>
+
+      <article class="v9-trust__panel v9-trust__panel--privacy">
+        <span class="v9-trust__icon"><Icon name="shield" size={22} /></span>
+        <h3>{p.title}</h3>
+        <ul class="v9-trust__privacy">
+          {p.items.map((item, i) => (
+            <li>
+              <span class="v9-trust__privacy-icon"><Icon name={icons[i] ?? 'info'} size={17} /></span>
+              <div><strong>{item.title}</strong><span>{item.body}</span></div>
+            </li>
+          ))}
+        </ul>
+        <a href={pagePath(lang, 'privacy')} class="v9-link">{t.privacyLink}<Icon name="chevron" size={14} /></a>
+      </article>
+    </div>
+
+    <div class="v9-trust__bottom">
+      <article class="v9-trust__source">
+        <span class="v9-kicker">{t.sourceTitle}</span>
+        <p>{t.sourceBody}</p>
+        <div class="v9-trust__links">
+          <a href={SITE.appRepo} target="_blank" rel="noopener noreferrer"><Icon name="github" size={16} />{t.repoLink}<Icon name="external" size={12} /></a>
+          <a href={SITE.releases} target="_blank" rel="noopener noreferrer"><Icon name="download" size={16} />{t.releasesLink}<Icon name="external" size={12} /></a>
+          <a href={pagePath(lang, 'privacy')}><Icon name="lock" size={16} />{t.privacyLink}</a>
+          <span class="v9-trust__license"><Icon name="check" size={15} />{t.license}</span>
+        </div>
+      </article>
+      <aside class="v9-trust__estimate">
+        <Icon name="info" size={20} />
+        <div>
+          <strong>{t.estimateTitle}</strong>
+          <p>{t.estimateBody}</p>
+          <p class="v9-trust__network">{p.network}</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

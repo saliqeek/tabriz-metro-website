@@ -1,0 +1,113 @@
+---
+/**
+ * V9 product tour: a sticky phone stage with real app screenshots that change
+ * as the seven feature stories scroll past. No invented screens.
+ */
+import Icon from '@/components/shared/Icon.astro';
+import { getContent, num } from '@/i18n';
+import type { Lang } from '@/utils/routes';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const t = getContent(lang).v9.tour;
+const steps = t.steps;
+const first = steps[0]!;
+const src = (step: (typeof steps)[number]) => `/images/screenshots/${lang}-${step.theme}-${step.shot}.webp`;
+const alt = (step: (typeof steps)[number]) =>
+  fa ? `تصویر واقعی صفحه برنامه: ${step.kicker}` : `Real app screenshot: ${step.kicker}`;
+---
+
+<section class="v9-tour" id="features" aria-labelledby="tour-title" data-v9-tour>
+  <div class="container">
+    <header class="v9-section-head v9-section-head--dark">
+      <span class="v9-kicker">{t.eyebrow}</span>
+      <h2 id="tour-title">{t.title}</h2>
+      <p>{t.subtitle}</p>
+    </header>
+
+    <div class="v9-tour__layout">
+      <ol class="v9-tour__steps">
+        {steps.map((step, i) => (
+          <li
+            class:list={['v9-tour__step', { 'is-active': i === 0 }]}
+            data-tour-step={step.id}
+            data-tour-kicker={step.kicker}
+            data-tour-index={num(i + 1, lang)}
+          >
+            <div class="v9-tour__step-meta">
+              <span class="v9-tour__index">{num(i + 1, lang)}</span>
+              <span class="v9-tour__kicker">{step.kicker}</span>
+            </div>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+            <ul class="v9-tour__chips" aria-label={t.stepLabel}>
+              {step.chips.map((chip) => <li><Icon name="check" size={14} />{chip}</li>)}
+            </ul>
+            {step.note && (
+              <p class="v9-tour__note">
+                <Icon name="info" size={15} />
+                <span>{step.note}</span>
+              </p>
+            )}
+          </li>
+        ))}
+      </ol>
+
+      <aside class="v9-tour__stage" data-tour-stage aria-label={t.progressLabel}>
+        <div class="v9-tour__stage-bar">
+          <span class="v9-tour__live"><span class="pulse-dot" aria-hidden="true"></span>{t.liveLabel}</span>
+          <span class="v9-tour__counter"><b data-tour-current>{num(1, lang)}</b> / {num(steps.length, lang)}</span>
+        </div>
+        <div class="v9-tour__device">
+          <span class="v9-tour__device-halo" aria-hidden="true"></span>
+          <figure class="phone v9-tour__phone">
+            {steps.map((step, i) => (
+              <img
+                src={i === 0 ? src(step) : undefined}
+                data-shot-src={src(step)}
+                alt={alt(step)}
+                width="780"
+                height="1688"
+                loading="lazy"
+                decoding="async"
+                class:list={[{ 'is-active': i === 0 }]}
+                data-tour-shot={step.id}
+              />
+            ))}
+          </figure>
+        </div>
+        <div class="v9-tour__stage-foot">
+          <strong data-tour-stage-kicker>{first.kicker}</strong>
+          <div class="v9-tour__dots" role="group" aria-label={t.progressLabel}>
+            {steps.map((step, i) => (
+              <button
+                type="button"
+                class:list={[{ 'is-active': i === 0 }]}
+                data-tour-dot={step.id}
+                aria-label={`${num(i + 1, lang)} · ${step.kicker}`}
+                aria-current={i === 0 ? 'step' : undefined}
+              ></button>
+            ))}
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="v9-tour__try">
+      <div>
+        <h3>{t.tryTitle}</h3>
+        <p>{t.tryNote}</p>
+      </div>
+      <div class="v9-tour__try-links">
+        <a href="#live" class="v9-btn v9-btn--ghost v9-btn--sm"><Icon name="clock" size={15} />{fa ? 'قطار بعدی' : 'Next train'}</a>
+        <a href="#line" class="v9-btn v9-btn--ghost v9-btn--sm"><Icon name="route" size={15} />{fa ? 'خط یک در سه‌بعدی' : 'Line 1 in 3D'}</a>
+        <a href="#planner" class="v9-btn v9-btn--ghost v9-btn--sm"><Icon name="compass" size={15} />{fa ? 'برنامه‌ریز سفر' : 'Trip planner'}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '@/scripts/v9-tour.ts';
+</script>

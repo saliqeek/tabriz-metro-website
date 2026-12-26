@@ -40,7 +40,8 @@ test.describe('V8 brand, quick access and station atlas', () => {
 
   test('English home uses the same sentence-case editorial voice', async ({ page }) => {
     await page.goto('/en/');
-    await expect(page.locator('h1')).toContainText('The city is moving. Move with it.');
+    await expect(page.locator('h1')).toContainText('From the city of firsts');
+    await expect(page.locator('h1')).toContainText('tomorrow’s routes');
     await expect(page.locator('#quick-access-title')).toHaveText('Start your trip from here');
   });
 });

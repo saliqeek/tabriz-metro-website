@@ -1,0 +1,186 @@
+---
+/**
+ * V9 cinematic launch hero.
+ * Original Tabriz-inspired geometry (brick vault, girih grid, turquoise tile glints),
+ * a real Line 1 route with 18 stations drawn from shared data, and a real app
+ * screenshot on a phone. The live chip is a timetable estimate, never live GPS.
+ */
+import Icon from '@/components/shared/Icon.astro';
+import Phone from '@/components/shared/Phone.astro';
+import { stations } from '@/data/line';
+import { getContent } from '@/i18n';
+import { pagePath, type Lang } from '@/utils/routes';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const v = getContent(lang).v9.hero;
+const s = getContent(lang).showcase.hero;
+
+// Route across the stage: stations sit on a smooth brick-vault arch.
+const W = 1200;
+const H = 700;
+const pts = stations.map((_, i) => {
+  const t = i / (stations.length - 1);
+  const x = 70 + t * 1060;
+  const y = 540 - Math.sin(Math.PI * t) * 150 - Math.sin(Math.PI * 2 * t) * 26;
+  return [Math.round(x), Math.round(y)] as const;
+});
+let routeD = `M ${pts[0]![0]} ${pts[0]![1]}`;
+for (let i = 0; i < pts.length - 1; i += 1) {
+  const p0 = pts[Math.max(0, i - 1)]!;
+  const p1 = pts[i]!;
+  const p2 = pts[i + 1]!;
+  const p3 = pts[Math.min(pts.length - 1, i + 2)]!;
+  const c1x = Math.round(p1[0] + (p2[0] - p0[0]) / 6);
+  const c1y = Math.round(p1[1] + (p2[1] - p0[1]) / 6);
+  const c2x = Math.round(p2[0] - (p3[0] - p1[0]) / 6);
+  const c2y = Math.round(p2[1] - (p3[1] - p1[1]) / 6);
+  routeD += ` C ${c1x} ${c1y}, ${c2x} ${c2y}, ${p2[0]} ${p2[1]}`;
+}
+const liveLabel = `${s.liveLabel} · ${s.liveDirection}`;
+const stars = Array.from({ length: 12 }, (_, i) => i);
+---
+
+<section
+  class="v9-hero"
+  aria-labelledby="hero-title"
+  data-hero
+  data-live-label={liveLabel}
+  data-live-empty={s.liveEmpty}
+  data-live-min={s.liveMin}
+  data-live-now={s.liveNow}
+  data-live-loading={s.liveLoading}
+>
+  <div class="v9-hero__atmosphere" aria-hidden="true">
+    <div class="v9-hero__glow v9-hero__glow--teal"></div>
+    <div class="v9-hero__glow v9-hero__glow--copper"></div>
+    <svg class="v9-hero__vault" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <defs>
+        <pattern id="v9-girih" width="88" height="88" patternUnits="userSpaceOnUse">
+          <g fill="none" stroke="currentColor" stroke-width="1">
+            <rect x="18" y="18" width="52" height="52" />
+            <rect x="18" y="18" width="52" height="52" transform="rotate(45 44 44)" />
+            <circle cx="44" cy="44" r="12" />
+            <path d="M0 44h18M70 44h18M44 0v18M44 70v18" />
+          </g>
+        </pattern>
+        <linearGradient id="v9-route-grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#7ff3ee" stop-opacity="0.25" />
+          <stop offset="0.55" stop-color="#7ff3ee" />
+          <stop offset="1" stop-color="#f0b766" />
+        </linearGradient>
+      </defs>
+      <rect width="1200" height="700" fill="url(#v9-girih)" opacity="0.24" />
+      <g class="v9-hero__arches" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M120 700 V360 C120 170 330 40 600 40 C870 40 1080 170 1080 360 V700" />
+        <path d="M210 700 V380 C210 225 380 120 600 120 C820 120 990 225 990 380 V700" opacity="0.7" />
+        <path d="M300 700 V400 C300 285 430 200 600 200 C770 200 900 285 900 400 V700" opacity="0.45" />
+        <path d="M600 40 V700M120 500 H1080" opacity="0.35" />
+      </g>
+      <g class="v9-hero__stars" fill="none" stroke="#7ff3ee" stroke-width="1">
+        {stars.map((i) => (
+          <g transform={`translate(${70 + i * 92} ${70 + (i % 3) * 38}) rotate(${i * 15})`} opacity={0.16 + (i % 4) * 0.06}>
+            <rect x="0" y="0" width="20" height="20" />
+            <rect x="0" y="0" width="20" height="20" transform="rotate(45 10 10)" />
+          </g>
+        ))}
+      </g>
+    </svg>
+  </div>
+
+  <div class="container v9-hero__inner">
+    <div class="v9-hero__copy">
+      <span class="v9-hero__eyebrow">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        {v.eyebrow}
+      </span>
+      <h1 id="hero-title" class="v9-hero__title">
+        <span class="v9-hero__title-a">{v.titleA}</span>{' '}
+        <span class="v9-hero__title-b">{v.titleB}</span>
+      </h1>
+      <p class="v9-hero__product">{v.product}</p>
+      <p class="v9-hero__sub">{v.subtitle}</p>
+      <div class="v9-hero__ctas">
+        <a href={pagePath(lang, 'download')} class="v9-btn v9-btn--gold">
+          <Icon name="download" size={18} />
+          {v.ctaPrimary}
+        </a>
+        <a href="#line" class="v9-btn v9-btn--ghost">
+          <Icon name="route" size={17} />
+          {v.ctaSecondary}
+        </a>
+      </div>
+      <p class="v9-hero__note">{v.note}</p>
+    </div>
+
+    <div class="v9-hero__stage" data-hero-visual>
+      <div class="v9-hero__phone" data-hero-tilt>
+        <span class="v9-hero__phone-halo" aria-hidden="true"></span>
+        <Phone shot="home" alt={v.screenAlt} lang={lang} theme="light" eager />
+      </div>
+      <div class="v9-hero__chip v9-hero__chip--live" data-hero-live>
+        <span class="v9-hero__chip-icon"><Icon name="clock" size={18} /></span>
+        <span class="v9-hero__live">
+          <span class="v9-hero__live-label"><span class="pulse-dot" aria-hidden="true"></span><span data-hero-label>{liveLabel}</span></span>
+          <strong><span data-hero-time>…</span> <span class="v9-hero__live-min" data-hero-min>{s.liveLoading}</span></strong>
+        </span>
+      </div>
+      <div class="v9-hero__chip v9-hero__chip--offline">
+        <Icon name="offline" size={17} />
+        {v.offlineChip}
+      </div>
+      <div class="v9-hero__chip v9-hero__chip--count">
+        <strong>{v.stationsLabel}</strong>
+        <span>{v.routeStart} ← {v.routeEnd}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="v9-hero__route">
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax meet" role="img" aria-label={v.routeLabel}>
+      <defs>
+        <linearGradient id="v9-route-line" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#7ff3ee" stop-opacity="0.2" />
+          <stop offset="0.45" stop-color="#7ff3ee" />
+          <stop offset="1" stop-color="#f0b766" />
+        </linearGradient>
+        <filter id="v9-route-soft" x="-10%" y="-30%" width="120%" height="160%">
+          <feGaussianBlur stdDeviation="9" />
+        </filter>
+      </defs>
+      <path d={routeD} fill="none" stroke="#2bd7cf" stroke-opacity="0.28" stroke-width="13" filter="url(#v9-route-soft)" />
+      <path class="v9-hero__rail" d={routeD} pathLength="1" fill="none" stroke="url(#v9-route-line)" stroke-width="3.5" stroke-linecap="round" />
+      <g class="v9-hero__nodes">
+        {stations.map((st, i) => (
+          <g class="v9-hero__node" style={`--i:${i}`}>
+            <circle cx={pts[i]![0]} cy={pts[i]![1]} r={st.isHub ? 10 : 5.5} class:list={[{ 'is-hub': st.isHub }]} />
+            {st.isHub && <circle cx={pts[i]![0]} cy={pts[i]![1]} r="21" class="v9-hero__hub-ring" />}
+          </g>
+        ))}
+      </g>
+      <g class="v9-hero__train">
+        <rect x="-34" y="-11" width="68" height="22" rx="11" fill="#f6f1e7" />
+        <rect x="-24" y="-6" width="14" height="12" rx="3" fill="#0c5c63" />
+        <rect x="-5" y="-6" width="14" height="12" rx="3" fill="#0c5c63" />
+        <rect x="14" y="-6" width="10" height="12" rx="3" fill="#e8a34a" />
+        <animateMotion dur="24s" repeatCount="indefinite" rotate="auto" path={routeD} begin="2.2s" />
+      </g>
+    </svg>
+  </div>
+
+  <div class="container v9-hero__foot">
+    <span class="v9-hero__scroll">
+      <span>{v.scroll}</span>
+      <Icon name="chevron" size={14} class="v9-hero__scroll-icon" />
+    </span>
+    <span class="v9-hero__estimate">
+      <Icon name="info" size={14} />
+      {v.estimateChip}
+    </span>
+  </div>
+</section>
+
+<script>
+  import '@/scripts/hero.ts';
+  import '@/scripts/v9-hero.ts';
+</script>

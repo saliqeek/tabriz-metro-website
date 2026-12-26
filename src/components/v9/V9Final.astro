@@ -1,0 +1,62 @@
+---
+/** V9 closing download experience: route, phone and verified download actions. */
+import Icon from '@/components/shared/Icon.astro';
+import Phone from '@/components/shared/Phone.astro';
+import { SITE } from '@/config/site';
+import { getContent } from '@/i18n';
+import { pagePath, type Lang } from '@/utils/routes';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const f = getContent(lang).v9.final;
+const alt = fa
+  ? 'تصویر واقعی صفحه خانه برنامه مترو تبریز در حالت تیره'
+  : 'Real screenshot of the Tabriz Metro app home screen in dark mode';
+---
+
+<section class="v9-final" id="download" aria-labelledby="final-title">
+  <div class="v9-final__bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <g fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M-40 620 C 260 620, 340 390, 720 390 S 1180 610, 1480 270" />
+        <path d="M-40 660 C 260 660, 360 440, 720 440 S 1160 640, 1480 320" opacity="0.45" />
+        <path d="M400 700 V330 C400 170 560 60 720 60 S 1040 170 1040 330 V700" opacity="0.4" />
+        <path d="M480 700 V350 C480 220 600 130 720 130 S 960 220 960 350 V700" opacity="0.25" />
+      </g>
+      <g fill="#7ff3ee">
+        {Array.from({ length: 18 }, (_, i) => {
+          const x = 60 + (i * 1320) / 17;
+          const y = 560 - Math.sin((Math.PI * i) / 17) * 120;
+          return <circle cx={x} cy={y} r={i === 8 ? 5 : 2.5} opacity={0.4 + (i % 3) * 0.2} />;
+        })}
+      </g>
+    </svg>
+  </div>
+  <div class="container v9-final__inner">
+    <div class="v9-final__copy">
+      <span class="v9-kicker">{f.eyebrow}</span>
+      <h2 id="final-title">{f.title}</h2>
+      <p>{f.body}</p>
+      <div class="v9-final__actions">
+        <a href={pagePath(lang, 'download')} class="v9-btn v9-btn--gold">
+          <Icon name="download" size={18} />
+          {f.cta}
+        </a>
+        <a href={SITE.releasesLatest} target="_blank" rel="noopener noreferrer" class="v9-btn v9-btn--ghost">
+          <Icon name="github" size={17} />
+          {f.secondary}
+          <Icon name="external" size={13} />
+        </a>
+      </div>
+      <p class="v9-final__note">{f.note}</p>
+      <p class="v9-final__release">
+        {f.releaseLabel}: <strong class="ltr-num">{SITE.observedLatestRelease}</strong> · <span class="ltr-num">{SITE.observedLatestReleaseDate}</span>
+      </p>
+    </div>
+    <div class="v9-final__device">
+      <span class="v9-final__halo" aria-hidden="true"></span>
+      <Phone shot="home" alt={alt} lang={lang} theme="dark" />
+    </div>
+  </div>
+</section>

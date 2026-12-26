@@ -1,0 +1,124 @@
+---
+/**
+ * V9 app showcase: real screenshots with language and light/dark switches,
+ * a screen rail and an accessible <dialog> lightbox.
+ */
+import Icon from '@/components/shared/Icon.astro';
+import { getContent, num } from '@/i18n';
+import type { Lang } from '@/utils/routes';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const s = getContent(lang).v9.showcase;
+const keys = ['home', 'map', 'timetable', 'trip', 'stations', 'automations', 'settings', 'about'];
+const captions = s.captions as Record<string, string>;
+const firstKey = keys[0]!;
+const firstLabel = captions[firstKey]!;
+const srcOf = (l: Lang, theme: string, key: string) => `/images/screenshots/${l}-${theme}-${key}.webp`;
+const altOf = (label: string) =>
+  fa ? `تصویر واقعی صفحه «${label}» برنامه مترو تبریز` : `Real screenshot of the Tabriz Metro app: ${label}`;
+---
+
+<section class="v9-showcase" id="preview" aria-labelledby="showcase-title" data-gallery data-v9-showcase data-lang={lang}>
+  <div class="container">
+    <header class="v9-section-head">
+      <span class="v9-kicker">{s.eyebrow}</span>
+      <h2 id="showcase-title">{s.title}</h2>
+      <p>{s.subtitle}</p>
+    </header>
+
+    <div class="v9-showcase__controls">
+      <div class="v9-seg" role="group" aria-label={s.themeLabel}>
+        <span class="v9-seg__label">{s.themeLabel}</span>
+        <button type="button" data-showcase-theme="light" aria-pressed="true"><Icon name="sun" size={15} />{s.light}</button>
+        <button type="button" data-showcase-theme="dark" aria-pressed="false"><Icon name="moon" size={15} />{s.dark}</button>
+      </div>
+      <div class="v9-seg" role="group" aria-label={s.langLabel}>
+        <span class="v9-seg__label">{s.langLabel}</span>
+        <button type="button" data-showcase-lang="fa" aria-pressed={fa ? 'true' : 'false'}>فارسی</button>
+        <button type="button" data-showcase-lang="en" aria-pressed={fa ? 'false' : 'true'}>English</button>
+      </div>
+    </div>
+
+    <div class="v9-showcase__layout">
+      <div class="v9-showcase__stage">
+        <span class="v9-showcase__glow" aria-hidden="true"></span>
+        <button
+          type="button"
+          class="v9-showcase__main"
+          data-lightbox-open
+          data-src={srcOf(lang, 'light', firstKey)}
+          data-alt={altOf(firstLabel)}
+          data-title={firstLabel}
+          aria-label={`${s.open}: ${firstLabel}`}
+        >
+          <figure class="phone">
+            <img
+              src={srcOf(lang, 'light', firstKey)}
+              alt={altOf(firstLabel)}
+              width="780"
+              height="1688"
+              loading="lazy"
+              decoding="async"
+              data-showcase-main
+            />
+          </figure>
+          <span class="v9-showcase__zoom"><Icon name="search" size={14} />{s.open}</span>
+        </button>
+        <div class="v9-showcase__caption">
+          <strong data-showcase-caption>{firstLabel}</strong>
+          <span class="v9-showcase__counter"><b data-showcase-index>{num(1, lang)}</b> / {num(keys.length, lang)}</span>
+        </div>
+      </div>
+
+      <div class="v9-showcase__rail-wrap">
+        <p class="v9-showcase__rail-label">{s.screensLabel} · {s.note}</p>
+        <div class="v9-showcase__rail" role="group" aria-label={s.screensLabel}>
+          {keys.map((key, i) => (
+            <button
+              type="button"
+              class:list={['v9-showcase__thumb', { 'is-active': i === 0 }]}
+              data-showcase-screen={key}
+              data-label={captions[key]}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+            >
+              <img
+                src={srcOf(lang, 'light', key)}
+                alt=""
+                width="780"
+                height="1688"
+                loading="lazy"
+                decoding="async"
+                data-showcase-thumb={key}
+              />
+              <span><b>{num(i + 1, lang)}</b>{captions[key]}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="lightbox" data-lightbox aria-label={s.screensLabel}>
+    <div class="lightbox__inner">
+      <div class="lightbox__bar">
+        <span class="lightbox__title" data-lightbox-title></span>
+        <button type="button" class="icon-btn" data-lightbox-close aria-label={s.close}>
+          <Icon name="close" size={20} />
+        </button>
+      </div>
+      <div class="lightbox__stage">
+        <img data-lightbox-img alt="" width="780" height="1688" />
+      </div>
+      <div class="lightbox__nav">
+        <button type="button" class="icon-btn" data-lightbox-prev aria-label={s.prev}><Icon name="arrow-start" size={20} /></button>
+        <button type="button" class="icon-btn" data-lightbox-next aria-label={s.next}><Icon name="arrow-end" size={20} /></button>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  import '@/scripts/v9-showcase.ts';
+</script>

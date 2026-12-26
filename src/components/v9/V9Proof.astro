@@ -1,0 +1,31 @@
+---
+/** V9 product proof band: verified facts, set as an editorial typographic strip. */
+import { getContent } from '@/i18n';
+import type { Lang } from '@/utils/routes';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = getContent(lang).v9.proof;
+---
+<section class="v9-proof" id="product" aria-labelledby="proof-title">
+  <div class="container">
+    <div class="v9-proof__head">
+      <div>
+        <span class="v9-kicker">{p.eyebrow}</span>
+        <h2 id="proof-title">{p.title}</h2>
+      </div>
+      <p>{p.subtitle}</p>
+    </div>
+    <dl class="v9-proof__grid">
+      {p.items.map((item, i) => (
+        <div class="v9-proof__item" style={`--i:${i}`}>
+          <dt>
+            <span class="v9-proof__value">{item.value}</span>
+            <span class="v9-proof__label">{item.label}</span>
+          </dt>
+          <dd>{item.note}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="v9-proof__band">{p.band}</p>
+  </div>
+</section>

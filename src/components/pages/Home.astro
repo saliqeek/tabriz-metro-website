@@ -1,64 +1,53 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/shared/Icon.astro';
-import Phone from '@/components/shared/Phone.astro';
-import Hero from '@/components/home/Hero.astro';
-import QuickAccess from '@/components/home/QuickAccess.astro';
-import StatsBand from '@/components/home/StatsBand.astro';
-import StatementBand from '@/components/home/StatementBand.astro';
-import StationDial from '@/components/home/StationDial.astro';
-import ThemeCompare from '@/components/home/ThemeCompare.astro';
-import SearchDemo from '@/components/home/SearchDemo.astro';
+import V9Hero from '@/components/v9/V9Hero.astro';
+import V9Proof from '@/components/v9/V9Proof.astro';
+import V9Tour from '@/components/v9/V9Tour.astro';
+import V9City from '@/components/v9/V9City.astro';
+import V9Showcase from '@/components/v9/V9Showcase.astro';
+import V9Trust from '@/components/v9/V9Trust.astro';
+import V9Steps from '@/components/v9/V9Steps.astro';
+import V9Final from '@/components/v9/V9Final.astro';
+import V9Credits from '@/components/v9/V9Credits.astro';
 import LineExplorer from '@/components/stations/LineExplorer.astro';
 import Network3D from '@/components/home/Network3D.astro';
-import TimetableDemo from '@/components/timetable/TimetableDemo.astro';
 import TripDemo from '@/components/timetable/TripDemo.astro';
-import Gallery from '@/components/gallery/Gallery.astro';
-import ChapterThread from '@/components/shared/ChapterThread.astro';
-import LineStory from '@/components/home/LineStory.astro';
-import LineArchive from '@/components/home/LineArchive.astro';
-import CityBand from '@/components/home/CityBand.astro';
-import RouteSteps from '@/components/home/RouteSteps.astro';
-import Ornament from '@/components/shared/Ornament.astro';
+import TimetableDemo from '@/components/timetable/TimetableDemo.astro';
+import SearchDemo from '@/components/home/SearchDemo.astro';
+import ThemeCompare from '@/components/home/ThemeCompare.astro';
+import StationDial from '@/components/home/StationDial.astro';
+import QuickAccess from '@/components/home/QuickAccess.astro';
 import FaqList from '@/components/faq/FaqList.astro';
 import { SITE } from '@/config/site';
 import { getContent } from '@/i18n';
 import { pagePath, type Lang } from '@/utils/routes';
 
-interface Props {
-  lang: Lang;
-}
+interface Props { lang: Lang }
 const { lang } = Astro.props;
 const fa = lang === 'fa';
-const c = getContent(lang).common;
-const cta = c.common;
-const meta = getContent(lang).home.meta;
-const h = getContent(lang).home;
-const features = getContent(lang).features;
-const faq = getContent(lang).faq;
-const guide = getContent(lang).guide;
-
-const editorialIds = ['nextTrain', 'lineMap', 'tripPlanner', 'reminders'];
-const editorial = editorialIds.map((id) => features.find((f) => f.id === id)!).filter(Boolean);
-const moreFeatures = features.filter((f) => !editorialIds.includes(f.id));
+const content = getContent(lang);
+const h = content.home;
+const v = content.v9;
+const faq = content.faq;
 
 const jsonLd = [
   {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: fa ? 'مترو تبریز' : 'Tabriz Metro',
-  alternateName: fa ? 'Tabriz Metro' : 'مترو تبریز',
-  operatingSystem: 'Android 7.0+',
-  applicationCategory: 'TravelApplication',
-  applicationSubCategory: 'Public transport',
-  inLanguage: ['fa-IR', 'en'],
-  url: pagePath(lang, 'home'),
-  downloadUrl: SITE.releasesLatest,
-  installUrl: SITE.releasesLatest,
-  license: 'https://opensource.org/license/mit',
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  author: { '@type': 'Person', name: 'Salar Havizari' },
-  isAccessibleForFree: true,
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: fa ? 'مترو تبریز' : 'Tabriz Metro',
+    alternateName: fa ? 'Tabriz Metro' : 'مترو تبریز',
+    operatingSystem: 'Android 7.0+',
+    applicationCategory: 'TravelApplication',
+    applicationSubCategory: 'Public transport',
+    inLanguage: ['fa-IR', 'en'],
+    url: pagePath(lang, 'home'),
+    downloadUrl: SITE.releasesLatest,
+    installUrl: SITE.releasesLatest,
+    license: 'https://opensource.org/license/mit',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    author: { '@type': 'Person', name: 'Salar Havizari' },
+    isAccessibleForFree: true,
   },
   {
     '@context': 'https://schema.org',
@@ -71,294 +60,77 @@ const jsonLd = [
 ];
 ---
 
-<BaseLayout lang={lang} page="home" title={meta.title} description={meta.description} canonicalPath={pagePath(lang, 'home')} jsonLd={jsonLd}>
-  <!-- Hero -->
-  <Hero lang={lang} />
+<BaseLayout lang={lang} page="home" title={content.home.meta.title} description={content.home.meta.description} canonicalPath={pagePath(lang, 'home')} jsonLd={jsonLd} v9>
+  <V9Hero lang={lang} />
+  <V9Proof lang={lang} />
+  <V9Tour lang={lang} />
 
-  <!-- V8: real service shortcuts as stations on one route -->
-  <QuickAccess lang={lang} />
+  <!-- Line 1: interactive 2D explorer, then the 3D scene -->
+  <div class="v9-line-chapter">
+    <LineExplorer lang={lang} />
+    <Network3D lang={lang} />
+  </div>
 
-  <!-- Real Line 1 photographs (archival, credited) -->
-  <LineStory lang={lang} />
-
-  <!-- V4: the line's own picture archive, station by station -->
-  <LineArchive lang={lang} />
-
-  <!-- Line 1 in numbers -->
-  <StatsBand lang={lang} />
-
-  <LineExplorer lang={lang} />
-
-  <!-- V7: interactive 3D Line 1 scene with route planning -->
-  <Network3D lang={lang} />
-
-  <!-- Chapter break: station marquees -->
-  <StatementBand lang={lang} />
-
-  <!-- Next train live demo -->
-  <section class="section section--alt" aria-labelledby="next-demo-title">
+  <!-- Trip planner -->
+  <section class="v9-planner" id="planner" aria-labelledby="planner-title">
     <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">{fa ? 'دموی وب · قطار بعدی' : 'Web demo · Next train'}</span>
-        <h2 id="next-demo-title">{fa ? 'قطار بعدی را همین حالا امتحان کنید' : 'Try the next train right now'}</h2>
-        <p>{h.features.disclaimer}</p>
-      </div>
-      <div class="reveal">
-        <TimetableDemo lang={lang} compact />
-      </div>
-    </div>
-  </section>
-
-  <!-- Tabriz city band: Saat Tower + Blue Mosque -->
-  <CityBand lang={lang} />
-
-  <!-- 18-station clock -->
-  <StationDial lang={lang} />
-
-  <!-- Features editorial -->
-  <section class="section" id="features" aria-labelledby="features-title">
-    <div class="container">
-      <ChapterThread label={fa ? 'فصل ۰۱ · قابلیت‌ها' : 'Chapter 01 · Capabilities'} class="reveal" />
-      <div class="section-head reveal">
-        <span class="eyebrow">{h.features.eyebrow}</span>
-        <h2 id="features-title">{h.features.title}</h2>
-        <p>{h.features.subtitle}</p>
-      </div>
-
-      <div class="feature-list">
-        {
-          editorial.map((f) => (
-            <article class="feature-row reveal" id={`feature-${f.id}`}>
-              <div class="feature-row__media">
-                <Phone
-                  shot={f.screenshot}
-                  alt={fa ? `تصویر واقعی صفحه برنامه: ${f.title}` : `Real app screenshot: ${f.title}`}
-                  lang={lang}
-                  theme={f.id === 'lineMap' || f.id === 'reminders' ? 'dark' : 'light'}
-                />
-              </div>
-              <div class="feature-row__body">
-                <span class="eyebrow">{features.find((x) => x.id === f.id)?.title}</span>
-                <h3>{f.benefit}</h3>
-                <p class="feature-row__benefit">{f.title}</p>
-                <p>{f.body}</p>
-                <ul class="feature-points">
-                  {f.points.map((pt) => <li>{pt}</li>)}
-                </ul>
-                {f.note && (
-                  <p class="feature-note">
-                    <Icon name="info" size={15} />
-                    <span>{f.note}</span>
-                  </p>
-                )}
-              </div>
-            </article>
-          ))
-        }
-      </div>
-
-      <div class="cluster" style="margin-top: var(--sp-7)">
-        <a href={pagePath(lang, 'features')} class="btn btn--secondary">
-          {h.features.all}
-          <Icon name="chevron" size={16} />
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Light/dark comparison -->
-  <ThemeCompare lang={lang} />
-
-  <!-- Persian search demo -->
-  <SearchDemo lang={lang} />
-
-  <!-- How it works -->
-  <section class="section section--alt how-section" aria-labelledby="how-title">
-    <div class="container">
-      <Ornament variant="kites" class="how-watermark" />
-      <div class="section-head reveal">
-        <span class="eyebrow">{h.how.eyebrow}</span>
-        <h2 id="how-title">{h.how.title}</h2>
-        <p>{h.how.subtitle}</p>
-      </div>
-      <RouteSteps lang={lang} steps={h.how.steps} />
-      <div class="cluster" style="margin-top: var(--sp-6)">
-        <a href={pagePath(lang, 'howItWorks')} class="btn btn--secondary">
-          {h.how.fullGuide}
-          <Icon name="chevron" size={16} />
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Offline -->
-  <section class="section" aria-labelledby="offline-title">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">{h.offline.eyebrow}</span>
-        <h2 id="offline-title">{h.offline.title}</h2>
-        <p>{h.offline.subtitle}</p>
-      </div>
-      <div class="contrast-grid">
-        <article class="contrast-card contrast-card--on reveal">
-          <div class="contrast-card__head">
-            <span class="offline-badge"><Icon name="offline" size={22} /></span>
-            <h3>{h.offline.worksTitle}</h3>
-          </div>
-          <ul>
-            {h.offline.works.map((item) => <li><Icon name="check" size={16} /><span>{item}</span></li>)}
-          </ul>
-        </article>
-        <article class="contrast-card contrast-card--off reveal">
-          <div class="contrast-card__head">
-            <span class="offline-badge"><Icon name="wifi" size={22} /></span>
-            <h3>{h.offline.onlineTitle}</h3>
-          </div>
-          <ul>
-            {h.offline.online.map((item) => <li><Icon name="globe" size={16} /><span>{item}</span></li>)}
-          </ul>
-        </article>
-      </div>
-      <p class="note" style="margin-top: var(--sp-4)">{h.offline.footnote}</p>
-    </div>
-  </section>
-
-  <!-- Privacy -->
-  <section class="section section--alt" aria-labelledby="privacy-title">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">{h.privacy.eyebrow}</span>
-        <h2 id="privacy-title">{h.privacy.title}</h2>
-        <p>{h.privacy.subtitle}</p>
-      </div>
-      <div class="privacy-grid">
-        {
-          h.privacy.items.map((item, i) => (
-            <article class="privacy-tile reveal">
-              <span class="icon-tile"><Icon name={['lock', 'shield', 'pin', 'phone'][i] ?? 'info'} size={22} /></span>
-              <div>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-      <div class="privacy-network reveal">
-        <h3>{h.privacy.networkTitle}</h3>
-        <p>{h.privacy.network}</p>
-        <p style="margin-top: var(--sp-4)">
-          <a href={pagePath(lang, 'privacy')} class="btn btn--secondary btn--sm">
-            {h.privacy.link}
-            <Icon name="chevron" size={15} />
-          </a>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Gallery -->
-  <section class="section" aria-labelledby="gallery-title">
-    <div class="container">
-      <ChapterThread label={fa ? 'فصل ۰۲ · نمای برنامه' : 'Chapter 02 · Inside the app'} class="reveal" />
-      <div class="section-head reveal">
-        <span class="eyebrow">{h.gallery.eyebrow}</span>
-        <h2 id="gallery-title">{h.gallery.title}</h2>
-        <p>{h.gallery.subtitle}</p>
-      </div>
-      <div class="reveal">
-        <Gallery lang={lang} />
-      </div>
-    </div>
-  </section>
-
-  <!-- Trip planner demo -->
-  <section class="section section--alt" aria-labelledby="planner-title">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">{h.planner.eyebrow}</span>
+      <header class="v9-section-head">
+        <span class="v9-kicker">{h.planner.eyebrow}</span>
         <h2 id="planner-title">{h.planner.title}</h2>
         <p>{h.planner.subtitle}</p>
-      </div>
-      <div class="reveal">
+      </header>
+      <div class="v9-planner__shell reveal">
         <TripDemo lang={lang} />
       </div>
     </div>
   </section>
 
-  <!-- V5: sourced Tabriz Metro guide teaser -->
-  <section class="section" aria-labelledby="guide-band-title">
+  <V9City lang={lang} />
+  <StationDial lang={lang} />
+  <V9Showcase lang={lang} />
+  <ThemeCompare lang={lang} />
+
+  <!-- Live product lab: next train + Persian search -->
+  <section class="v9-lab" id="live" aria-labelledby="live-title">
     <div class="container">
-      <div class="guide-band__inner reveal">
-        <div class="guide-band__intro">
-          <span class="eyebrow">{fa ? 'راهنمای مستقل · منبع‌دار' : 'Independent guide · sourced'}</span>
-          <h2 id="guide-band-title">{guide.title}</h2>
-          <p>{guide.intro}</p>
-        </div>
-        <div class="guide-band__links">
-          <a href={pagePath(lang, 'guide') + '#hours'}>
-            <strong>{guide.toc[1]!.label}</strong>
-            <span>{guide.hours.rows[0]!.value} · {guide.hours.rows[2]!.value}</span>
-          </a>
-          <a href={pagePath(lang, 'guide') + '#fares'}>
-            <strong>{guide.toc[2]!.label}</strong>
-            <span>{guide.fares.rows[0]!.value} · {guide.fares.rows[1]!.value}</span>
-          </a>
-          <a href={pagePath(lang, 'guide') + '#lines'}>
-            <strong>{guide.toc[3]!.label}</strong>
-            <span>{fa ? 'خط ۲، ۳ و ۴ هنوز در دست ساخت‌اند' : 'Lines 2, 3 and 4 are still under construction'}</span>
-          </a>
-          <a class="btn btn--secondary btn--sm" href={pagePath(lang, 'guide')}>
-            {fa ? 'خواندن راهنمای کامل' : 'Read the full guide'}
-            <Icon name="chevron" size={15} />
-          </a>
-        </div>
+      <header class="v9-section-head">
+        <span class="v9-kicker">{v.live.eyebrow}</span>
+        <h2 id="live-title">{v.live.title}</h2>
+        <p>{v.live.subtitle}</p>
+      </header>
+      <div class="v9-lab__grid">
+        <article class="v9-lab__next" id="next-train">
+          <h3><Icon name="clock" size={18} />{v.live.nextTitle}</h3>
+          <TimetableDemo lang={lang} compact />
+        </article>
       </div>
     </div>
   </section>
+  <SearchDemo lang={lang} />
+
+  <V9Steps lang={lang} />
+  <V9Trust lang={lang} />
+  <QuickAccess lang={lang} />
 
   <!-- FAQ preview -->
-  <section class="section section--alt" aria-labelledby="faq-title">
+  <section class="v9-faq" id="faq" aria-labelledby="faq-title">
     <div class="container container--narrow">
-      <div class="section-head section-head--center reveal">
-        <span class="eyebrow">{h.faqPreview.eyebrow}</span>
+      <header class="v9-section-head v9-section-head--center">
+        <span class="v9-kicker">{h.faqPreview.eyebrow}</span>
         <h2 id="faq-title">{h.faqPreview.title}</h2>
-      </div>
+      </header>
       <div class="reveal">
         <FaqList items={faq.slice(0, 5)} lang={lang} openFirst />
       </div>
-      <div class="cluster" style="margin-top: var(--sp-5); justify-content: center">
-        <a href={pagePath(lang, 'faq')} class="btn btn--secondary">
+      <div class="v9-faq__all">
+        <a href={pagePath(lang, 'faq')} class="v9-btn v9-btn--ghost v9-btn--sm">
           {h.faqPreview.all}
-          <Icon name="chevron" size={16} />
+          <Icon name="chevron" size={14} />
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Download CTA -->
-  <section class="section" aria-labelledby="cta-title">
-    <div class="container">
-      <div class="cta-band reveal">
-        <div>
-          <h2 id="cta-title">{h.cta.title}</h2>
-          <p>{h.cta.body}</p>
-          <p class="cta-band__small">{SITE.bazaarListingUrl ? '' : h.cta.bazaarNote}</p>
-        </div>
-        <div>
-          <div class="cta-band__actions">
-            <a href={pagePath(lang, 'download')} class="btn btn--on-hero">
-              <Icon name="download" size={18} />
-              {h.cta.primary}
-            </a>
-            <a href={SITE.releasesLatest} target="_blank" rel="noopener noreferrer" class="btn btn--outline-hero">
-              <Icon name="github" size={18} />
-              {h.cta.secondary}
-              <span class="sr-only">({cta.externalLink})</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <V9Final lang={lang} />
+  <V9Credits lang={lang} />
 </BaseLayout>
