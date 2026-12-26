@@ -126,6 +126,7 @@ function init(root: HTMLElement) {
       nextClock.textContent = '—';
     });
 
+  stationSelect.form?.addEventListener('submit', (event) => event.preventDefault());
   stationSelect.addEventListener('change', render);
   directionSelect.addEventListener('change', render);
   typeSelect.addEventListener('change', render);

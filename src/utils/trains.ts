@@ -60,7 +60,18 @@ export function buildLineModel(data: Timetable, type: ScheduleType): LineModel {
   };
 }
 
+/**
+ * Local wall clock in fractional minutes past midnight. The timetable only
+ * resolves to whole minutes, but the 3D scene needs a smooth clock so a train
+ * glides along the line instead of jumping once per refresh.
+ */
+export function preciseNowMinutes(d: Date = new Date()): number {
+  return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60 + d.getMilliseconds() / 60000;
+}
+
 export interface RunningTrain {
+  /** Stable identity of this trip: the 3D scene keeps one set of cars per id. */
+  id: string;
   direction: DirectionId;
   dir: TravelDir;
   tripIndex: number;
@@ -88,10 +99,12 @@ function dwellFor(segmentMinutes: number): number {
 /**
  * Every train of one direction that is on the line at `nowMinutes`.
  * A trip is on the line from its first departure to its last arrival.
+ * `nowMinutes` may be fractional; all the maths below is continuous in it.
  */
 export function runningTrains(model: LineModel, direction: DirectionId, nowMinutes: number): RunningTrain[] {
   const m = model.directions[direction];
   const last = m.seq.length - 1;
+  const span = Math.max(1, model.stationCount - 1);
   const out: RunningTrain[] = [];
   m.trips.forEach((times, tripIndex) => {
     const start = times[0]!;
@@ -110,13 +123,14 @@ export function runningTrains(model: LineModel, direction: DirectionId, nowMinut
     const toIndex = m.seq[Math.min(last, k + 1)]!;
     const p = fromIndex + t * (toIndex - fromIndex);
     out.push({
+      id: `${direction}:${tripIndex}`,
       direction,
       dir: m.dir,
       tripIndex,
       fromIndex,
       toIndex,
       t,
-      u: Math.max(0, Math.min(1, p / (model.stationCount - 1))),
+      u: Math.max(0, Math.min(1, p / span)),
       atStation,
       minsToNext: Math.max(0, Math.round(b - nowMinutes)),
       etaTo: (at: number) => {

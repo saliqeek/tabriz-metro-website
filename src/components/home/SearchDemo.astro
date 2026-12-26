@@ -56,7 +56,7 @@ const payload = stations.map((st) => ({
         data-open-label={s.open}
         data-stations={JSON.stringify(payload)}
       >
-        <form class="search-demo__form" role="search" onsubmit="return false">
+        <form class="search-demo__form" role="search">
           <label for={`station-search-demo-${lang}`}>{s.label}</label>
           <div class="search-demo__field">
             <Icon name="search" size={18} />

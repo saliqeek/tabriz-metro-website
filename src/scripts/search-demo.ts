@@ -91,6 +91,9 @@ function initSearch(root: HTMLElement) {
   }
 
   field.addEventListener('input', render);
+  /* The form has no submit button, but Enter in the field would still submit
+     it. CSP forbids inline handlers, so the guard lives here. */
+  field.form?.addEventListener('submit', (event) => event.preventDefault());
 
   root.querySelectorAll<HTMLButtonElement>('[data-search-example]').forEach((btn) => {
     btn.addEventListener('click', () => {

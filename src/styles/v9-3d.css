@@ -27,9 +27,14 @@
 }
 .v9-3d .n3d {
   gap: clamp(1rem, 0.6rem + 1.2vw, 1.6rem);
+  /* The side panel is much taller than the scene. Stretching the stage to it
+     made the canvas about 1.6x taller than wide, so the railway sat as a thin
+     strip with a large empty frame around it. */
+  align-items: start;
 }
 .v9-3d .n3d__stage {
-  min-height: clamp(360px, 44vw, 600px);
+  aspect-ratio: 16 / 11;
+  min-height: clamp(340px, 38vw, 560px);
   border-radius: 28px;
   border: 1px solid rgba(86, 213, 205, 0.24);
   background:
@@ -53,7 +58,7 @@
   z-index: 2;
   pointer-events: none;
   background:
-    radial-gradient(120% 90% at 50% 110%, rgba(154, 81, 44, 0.26), transparent 58%),
+    radial-gradient(120% 90% at 50% 110%, rgba(154, 81, 44, 0.13), transparent 58%),
     linear-gradient(180deg, rgba(86, 213, 205, 0.08), transparent 30%);
 }
 .v9-3d .n3d__stage::after {

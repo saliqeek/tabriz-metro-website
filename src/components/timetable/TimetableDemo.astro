@@ -44,7 +44,7 @@ const initial = initialStation ?? stations[0]!.id;
 
   <div class="demo-body">
     <div class="demo-grid">
-      <form class="stack" style="gap: 0.9rem" onsubmit="return false">
+      <form class="stack" style="gap: 0.9rem">
         <div class="field">
           <label for={`tt-station-${compact ? 'home' : 'page'}`}>{p.stationLabel}</label>
           <select id={`tt-station-${compact ? 'home' : 'page'}`} data-tt-station>

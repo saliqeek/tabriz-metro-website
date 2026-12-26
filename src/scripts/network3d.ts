@@ -10,8 +10,8 @@
  */
 import { timetable } from '@/data/line';
 import { line1Line, planRoute, type RoutePlan } from '@/utils/network';
-import { minutesOfDay, type DirectionId, type ScheduleType } from '@/utils/timetable';
-import { buildLineModel, runningTrains, type LineModel } from '@/utils/trains';
+import { type DirectionId, type ScheduleType } from '@/utils/timetable';
+import { buildLineModel, preciseNowMinutes, runningTrains, type LineModel } from '@/utils/trains';
 import { createNetworkScene, type SceneApi, type TrainPlacement } from '@/scripts/network3d-scene';
 
 interface StationInfo {
@@ -191,8 +191,8 @@ function init(root: HTMLElement) {
   }
 
   /** Everything the timetable says is on the line now, plus the panel rows. */
-  function readTrains(): { placements: TrainPlacement[]; rows: Record<DirectionId, TrainRow[]>; total: number } {
-    const now = minutesOfDay(new Date());
+  function readTrains(nowMinutes: number): { placements: TrainPlacement[]; rows: Record<DirectionId, TrainRow[]> } {
+    const now = nowMinutes;
     const at = stationData[selectedIndex]?.index ?? 0;
     const placements: TrainPlacement[] = [];
     const rows: Record<DirectionId, TrainRow[]> = {
@@ -201,7 +201,7 @@ function init(root: HTMLElement) {
     };
     for (const direction of DIRS) {
       const running = runningTrains(model, direction, now);
-      for (const tr of running) placements.push({ u: tr.u, dir: tr.dir });
+      for (const tr of running) placements.push({ id: tr.id, u: tr.u, dir: tr.dir, atStation: tr.atStation });
       const mine: TrainRow[] = running
         .map((tr) => ({
           direction,
@@ -219,7 +219,7 @@ function init(root: HTMLElement) {
         });
       rows[direction] = mine;
     }
-    return { placements, rows, total: placements.length };
+    return { placements, rows };
   }
 
   function renderTrainRow(row: TrainRow): HTMLElement {
@@ -293,9 +293,15 @@ function init(root: HTMLElement) {
     return wrap;
   }
 
+  /** Where the published timetable puts every train at this exact minute. */
+  function trainAt(nowMinutes: number): TrainPlacement[] {
+    return readTrains(nowMinutes).placements;
+  }
+
   function refreshTrains() {
-    const { placements, rows, total } = readTrains();
-    sceneApi?.setTrains(placements);
+    const { placements, rows } = readTrains(preciseNowMinutes());
+    const total = placements.length;
+    sceneApi?.renderOnce();
     if (trainsCount) {
       trainsCount.textContent = total === 0
         ? (root.dataset.labelWaiting ?? '')
@@ -338,6 +344,9 @@ function init(root: HTMLElement) {
   updateSelectedDom();
   computePlan();
   refreshTrains();
+  /* The panel text only changes by whole minutes, so it refreshes every 30 s.
+     The 3D scene asks the timetable for the places itself on every frame, so
+     there is no sampler and no held history here. */
   window.setInterval(refreshTrains, 30_000);
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) refreshTrains();
@@ -379,6 +388,7 @@ function init(root: HTMLElement) {
         initialRoute: currentPlan?.path ?? [],
         initialSelected: selectedIndex,
         onSelect: selectStation,
+        trainAt,
       });
     } catch {
       showFallback();

@@ -19,6 +19,12 @@ export default defineConfig({
   vite: {
     build: {
       cssMinify: 'lightningcss',
+      // public/_headers sends `script-src 'self'` with no 'unsafe-inline'. Astro copies small
+      // script chunks straight into the HTML, and the browser then blocks them, so those
+      // sections lose all their behaviour (product tour, station clock, showcase, compare
+      // slider). Ship every script as a same-origin file. Returning undefined keeps the
+      // default rule for images and other assets.
+      assetsInlineLimit: (assetPath) => (/\.m?js$/.test(assetPath) ? false : undefined),
     },
   },
 });
