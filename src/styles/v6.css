@@ -1,0 +1,276 @@
+/* ============================================================
+   V6: Tabriz ornament system, route-step timeline, motion polish.
+   Loaded last. Zero new runtime dependencies.
+   ============================================================ */
+
+/* ---------- Ornament primitives ---------- */
+.ornament {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.ornament--kites {
+  block-size: auto;
+}
+.ornament-band {
+  overflow: hidden;
+  block-size: 100%;
+  line-height: 0;
+}
+.ornament-band .ornament--band {
+  inline-size: 112%;
+  margin-inline: -6%;
+}
+
+/* Footer frieze: eight-pointed stars and crosses close the page quietly */
+.footer-girih {
+  block-size: 40px;
+  margin-block: clamp(2rem, 4vw, 3rem) clamp(1rem, 2vw, 1.75rem);
+  color: var(--line);
+  opacity: 0.4;
+}
+
+/* Guide: the frieze works as a chapter rule before the sources list */
+.guide-ornament {
+  block-size: 34px;
+  margin-block: clamp(2.25rem, 4vw, 3.25rem) clamp(1.75rem, 3vw, 2.5rem);
+  color: var(--line);
+  opacity: 0.45;
+}
+
+/* ---------- How it works: the route, not a card grid ---------- */
+.how-section {
+  position: relative;
+  overflow: clip;
+}
+.how-section .container {
+  position: relative;
+  z-index: 1;
+}
+.how-watermark {
+  display: none;
+}
+@media (min-width: 1000px) {
+  .how-watermark {
+    display: block;
+    position: absolute;
+    z-index: 0;
+    inset-block-start: -1.5rem;
+    inset-inline-end: -0.5rem;
+    inline-size: clamp(170px, 17vw, 240px);
+    color: var(--line);
+    opacity: 0.16;
+    pointer-events: none;
+  }
+}
+.route-steps {
+  list-style: none;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  --step-gap: 1.9rem;
+}
+.route-step {
+  position: relative;
+  padding-inline-start: var(--step-gap);
+  padding-block-end: 1.9rem;
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+.route-step:last-child {
+  padding-block-end: 0;
+}
+.route-step__rail {
+  position: absolute;
+  inset-block-start: 4px;
+  inset-block-end: -2px;
+  inset-inline-start: 0;
+  inline-size: 2px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--primary) 36%, transparent);
+}
+.route-step:last-child .route-step__rail {
+  inset-block-end: auto;
+  block-size: 24px;
+}
+.route-step__node {
+  position: absolute;
+  inset-block-start: -2px;
+  inset-inline-start: -8px;
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 10%, transparent);
+}
+.route-step__node::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+/* the middle step is the interchange: warm accent, like the hub on the hero route */
+.route-step:nth-child(3) .route-step__node {
+  border-color: var(--warning);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--warning) 16%, transparent);
+}
+.route-step:nth-child(3) .route-step__node::after {
+  background: var(--warning);
+}
+.route-step__num {
+  display: inline-block;
+  font-family: var(--font-en);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--line);
+}
+.route-step h3 {
+  margin: 0.35rem 0 0.45rem;
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+.route-step p {
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: 0.92rem;
+  line-height: 1.85;
+  max-inline-size: 38ch;
+}
+
+@media (min-width: 900px) {
+  .route-steps {
+    grid-template-columns: repeat(var(--count, 5), minmax(0, 1fr));
+    --step-gap: clamp(1.1rem, 2.2vw, 2.25rem);
+  }
+  .route-step {
+    padding-inline-start: 0;
+    padding-block-end: 0;
+    padding-block-start: 2.35rem;
+    padding-inline-end: var(--step-gap);
+  }
+  .route-step:last-child {
+    padding-inline-end: 0;
+  }
+  .route-step__rail {
+    inset-block-start: 0;
+    inset-block-end: auto;
+    inset-inline: 0;
+    inline-size: auto;
+    block-size: 2px;
+  }
+  .route-step:last-child .route-step__rail {
+    inset-inline: 0;
+    block-size: 2px;
+    inline-size: 0;
+  }
+  .route-step__node {
+    inset-block-start: -8px;
+    inset-inline-start: -9px;
+  }
+  .route-step p {
+    max-inline-size: 30ch;
+  }
+}
+
+/* ---------- Micro-interactions ---------- */
+/* Desktop nav: a short rule draws under the link */
+.main-nav a {
+  position: relative;
+}
+.main-nav a::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0.7rem;
+  inset-block-end: 4px;
+  block-size: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.7;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--dur-2) var(--ease);
+}
+.main-nav a:hover::after,
+.main-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+.main-nav a[aria-current='page']::after {
+  content: none;
+}
+
+/* Buttons with a trailing icon: the icon steps in the reading direction */
+.btn > svg:last-child {
+  transition: transform var(--dur-2) var(--ease);
+}
+.btn:hover > svg:last-child,
+.btn:focus-visible > svg:last-child {
+  transform: translateX(3px);
+}
+html[dir='rtl'] .btn:hover > svg:last-child,
+html[dir='rtl'] .btn:focus-visible > svg:last-child {
+  transform: translateX(-3px);
+}
+
+/* Archive rails: a soft edge fade hints that more plates sit beyond the fold */
+.archive__rail {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+}
+
+/* ---------- Hero scene: whirling-kite rosette depth layer ---------- */
+.scene__rosette-wrap {
+  transform: translate(calc(var(--px, 0) * 9px), calc(var(--py, 0) * 7px));
+  transition: transform 600ms var(--ease);
+}
+.scene__rosette {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rosette-turn 160s linear infinite;
+}
+@keyframes rosette-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Scroll-driven drift (progressive; static band is the final state) ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ornament-band--drift .ornament--band {
+      animation: girih-drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+@keyframes girih-drift {
+  from {
+    transform: translateX(-2.2%);
+  }
+  to {
+    transform: translateX(2.2%);
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .scene__rosette {
+    animation: none;
+  }
+  .scene__rosette-wrap {
+    transform: none;
+    transition: none;
+  }
+  .route-step {
+    transition-delay: 0s;
+  }
+  .btn > svg:last-child {
+    transition: none;
+  }
+  .ornament-band .ornament--band {
+    animation: none;
+    transform: none;
+  }
+}

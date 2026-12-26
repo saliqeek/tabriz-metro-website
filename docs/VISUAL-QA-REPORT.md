@@ -52,3 +52,46 @@ Pages tested at every width: `/`, `/en/`, `/features/`, `/stations/`, `/schedule
 - No Lighthouse/WebPageTest run; performance numbers are local transfer sizes, not field data or a lab score.
 - Dark theme was not screenshot-reviewed for the new photo sections (they use fixed petrol scrims independent of theme); the e2e theme-toggle test passed.
 - Real network latency and Cloudflare caching behaviour were not measured.
+
+---
+
+# V6 Visual QA — ornament system, route steps, WOFF2 (26 December 2026)
+
+Method: production build served by `astro preview` on `127.0.0.1:4321`; Playwright 1.66 with installed Chrome; screenshots captured as JPEG and inspected by eye (up to four per batch). The temporary script and the screenshots were kept in the system temp folder and deleted after the review. `prefers-reduced-motion: reduce` was checked with a dedicated context.
+
+## Viewports checked
+
+360×800, 390×844, 768×1024, 1024×768, 1440×900, 1920×1080 on `/`, `/en/`, `/guide/`, `/en/guide/`, `/stations/khayyam/`, `/faq/`: **36 page/width combinations, 0 horizontal overflow** (`scrollWidth <= clientWidth`).
+
+## Screens inspected
+
+| Screen (temp files, removed) | Viewport / theme | Result |
+|---|---|---|
+| `fa-home-hero-1440`, `fa-home-hero-1920-v2` | 1440 / 1920, light | Photo-first hero unchanged; rosette depth layer visible behind the frost veil, top-left of the visual; route, train, live chip and phone intact |
+| `fa-home-how-1440-v2`, `en-home-how-1440-v2`, `fa-home-how-1920-v2` | 1440 / 1920, light | 5 steps read right-to-left in Persian, left-to-right in English; rail continuous; step 3 node amber; rosette watermark sits in the empty side of the heading, clear of all text |
+| `fa-home-how-dark-1440-v2` | 1440, dark | Nodes, rail, numerals and amber hub legible; watermark clear of text |
+| `fa-home-how-768-v2`, `fa-home-how-390b` | 768 / 390 | Vertical route with nodes on the reading-start side; numerals ۰۱–۰۴ visible; no clipping |
+| `fa-home-archive-1440-v2` | 1440, light | Archive rail edge mask fades the leading plate softly; credits and nav buttons unchanged |
+| `fa-footer-1440-v2`, `fa-footer-dark-1440-v2` | 1440, light + dark | Star-and-cross frieze reads clearly above the wordmark in both themes; amber on petrol in dark |
+| `fa-guide-top-1440`, `fa-guide-sources-1440` | 1440, light | Guide header unchanged; frieze rule separates FAQ from sources with even margins |
+| `fa-station-khayyam-1440` | 1440, light | Station photo header and existing layout unchanged |
+| `fa-footer-390`, `fa-home-archive-1440`, `fa-home-hero-390` | 390 / 1440 | Mobile footer and hero fine; no overlap |
+
+## Defects found and fixed
+
+1. **Watermark behind step text (first pass).** The rosette watermark was placed at the bottom inline-end of the how-it-works section and sat under step 05 copy in both languages (more visible in dark theme). **Fix:** moved it to the empty side of the section heading (`inset-block-start: -1.5rem`, `inset-inline-end: -0.5rem`, 170–240 px, opacity 0.16). Re-shot Persian, English and dark at 1440 px: no text overlap. Verified.
+2. **Reveal timing in first screenshot.** The first 1440 capture showed step text mid-fade because the shot was taken during the 80 ms-per-step reveal; not a defect. Re-shot after 1.1 s with all steps at opacity 1.
+
+## Behaviour checks
+
+- Reduced motion (Playwright `reducedMotion: 'reduce'`): 5 route steps all at computed opacity 1; hero train opacity 1; rosette `animation-name: none`. Existing e2e test "reduced motion keeps content visible" passes.
+- Ornament SVGs are `aria-hidden="true"` and `focusable="false"`; decorative step numerals are `aria-hidden` (ordered list semantics remain).
+- `npm run check`: 0 errors, 0 warnings, 20 hints. `npm run build`: 62 pages. Vitest: 23/23. Playwright: 42/42 (desktop Chrome + Pixel 7 emulation).
+- Page JS transfer: 10 KB; no new dependencies in `package.json`.
+
+## Not verified / limits
+
+- Pointer parallax of the rosette layer and the pointer tilt of the phone were checked in code and by reduced-motion state, not by an automated pointer-motion recording; static screenshots cannot show them.
+- Scroll-driven frieze drift (`animation-timeline: view()`) was not visually frame-sampled; its fallback (static band) is what the screenshots show. Browser support varies (Baseline Oct 2026 per research).
+- Tests ran on Chrome only, including Pixel 7 emulation; no Firefox, Safari or real mobile GPU run.
+- No axe/Lighthouse audit was run; no field CWV.

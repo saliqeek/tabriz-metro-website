@@ -26,3 +26,10 @@ Concept: «شهر در حرکت، یک مسیر پیوسته» — a city in mot
 - Do not replace the token palette with purple/magenta gradients.
 
 Read `references/real-media.md`, `references/photo-presentation.md`, and the root docs `ART_DIRECTION.md`, `DESIGN-DECISIONS.md`, `RESOURCE-REGISTER.md`, `ASSET-LICENSES.md`, `docs/MEDIA-GUIDELINES.md` before a redesign pass.
+
+## V6 — ornament system (see `tabriz-ornament-system` skill)
+
+- Original Tabriz geometry is now part of the visual identity: the whirling-kite rosette (hero depth layer, how-it-works watermark) and the eight-pointed star + cross frieze (footer, guide rule). Geometry and rules live in `.agents/skills/tabriz-ornament-system/`.
+- "How it works" is a route of five station nodes, not a card grid. Keep it that way; do not add card backgrounds there.
+- Depth stays CSS 3D + layered SVG (phone tilt, rosette shift). No WebGL layer was added in V6; the Three.js rule in `metro-threejs-scene` still applies.
+- Vazirmatn is served as WOFF2 first (TTF fallback kept). Keep preloads to Regular + Bold.

@@ -48,3 +48,22 @@ Other pages carry only one page-head photo. Second-language screenshots (`en-*`)
 2. Content-hash `/media` paths or rely on Cloudflare cache rules for `immutable`.
 3. Convert the Blue Mosque portrait from 640/960 only to 480/800 if the mobile band grows.
 4. Preload only the hero image (already done, AVIF srcset, `imagesizes="100vw"` in `BaseLayout.astro` for `page === 'home'`).
+
+## V6 measured results (26 Dec 2026)
+
+Lab conditions: local preview `127.0.0.1:4321`, Chrome (installed channel), 1440×900, cold browser context, no network throttling. These are transfer sizes, not field data.
+
+| Metric | V5 recorded | V6 measured | Note |
+|---|---|---|---|
+| Home fonts | ≈384 KB (Vazirmatn Regular/Bold/ExtraBold TTF 123 KB each) | **174 KB** (3 × Vazirmatn WOFF2 ≈50 KB + Manrope 24 KB) | 5 Vazirmatn faces: TTF 600 KB → WOFF2 246 KB on disk; TTFs stay as fallback in `@font-face` but are not requested |
+| Home first-load transfer (fold only) | — | **592 KB**, 25 requests | HTML 29, CSS 23, JS 10, fonts 174, images 346 |
+| Home FCP / LCP (lab) | 336 ms | 328 ms | Same order; local server |
+| CLS (lab) | 0 | 0 | — |
+| Home after scrolling through the page | — | 825 KB, 34 requests | Additional lazy photos load as sections enter the viewport |
+| Guide page | 176 ms FCP | 232 ms FCP, 65 KB, 8 requests | Warm font cache; single sample each, different runs |
+| Runtime JS dependencies added | — | **0** | `package.json` unchanged |
+| Ornament + step cost | — | CSS in `v6.css` (inside the 23 KB CSS transfer); inline SVG, no extra requests | — |
+
+Note: the V5 "≈729 KB total" figure came from a different scroll depth than the V6 fold and deep-scroll runs, so totals are not directly comparable; fonts and JS are like-for-like (font files measured in the same lab).
+
+Font pipeline: temporary `scripts/_fonts_woff2.py` (removed) used `fonttools` 4.69.1 + `brotli` to write WOFF2 beside the OFL TTFs; `BaseLayout.astro` now preloads the WOFF2 Regular and Bold faces.

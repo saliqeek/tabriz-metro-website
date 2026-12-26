@@ -61,3 +61,38 @@ Working folder: local project copy of the Tabriz Metro website (Astro static sit
 
 ## Tools used
 Node 26, npm, Astro 7.5.3 (static), TypeScript, `astro check`, Vitest 5, Playwright 1.66 with installed Chrome, sharp (image derivatives and screenshot resizing), Wikimedia Commons API (curl + Node), web research for operator facts and qualitative keyword review. No new runtime dependencies were added.
+
+---
+
+# V6 — Autonomous creative engineering pass (26 December 2026)
+
+Trigger: V6 master prompt (creative technology director: discover, evaluate, design, implement, test, refine). Base commit: `7cdebe9`.
+
+## What was done
+
+1. **Runtime and skills audit.** Read the 4 project skills (art direction, motion, Persian/RTL, Three.js scene); `.agents/skills` already had 6 skills; `researcher-web` is the only spawnable subagent; no MCP registration path exists. Full detail in `AGENT-ECOSYSTEM.md`.
+2. **Ecosystem discovery.** Two parallel `researcher-web` subagents screened 33 repositories/collections (starting points + discovered candidates) and Tabriz architectural sources; evaluation matrix and decisions in `REPOSITORY-DISCOVERY.md`. Result: **no new npm dependency**; every chosen technique rebuilt with native CSS/SVG/TS.
+3. **Creative direction.** Three directions evaluated; "Archive as the hero, girih as the ink" selected (`CREATIVE-DIRECTION.md` §9). WebGL (three.js/OGL) evaluated and rejected for V6 under the project's 3D rule; depth delivered with the CSS-3D phone tilt plus a new SVG rosette layer.
+4. **Original graphics.**
+   - `src/components/shared/Ornament.astro`: `kites` (8-blade two-level whirling-kite rosette, original geometry study of the documented Blue Mosque portal pattern) and `band` (eight-pointed star + cross frieze).
+   - Hero: rosette depth layer inside the scene SVG, slow 160 s rotation, pointer shift ±9/7 px (fine pointer only).
+   - `src/components/home/RouteSteps.astro`: "how it works" rebuilt from 5 step cards into a 5-node route line (RTL/LTR logical, vertical on small screens, amber interchange node on step 3).
+   - Guide: frieze rule before the sources list. Footer: frieze above the wordmark. How-it-works: rosette watermark on the heading's empty side.
+5. **Motion and micro-interactions** (all in `src/styles/v6.css`): desktop nav underline draw, button trailing-icon step (RTL-aware), archive rail edge mask, scroll-driven frieze drift behind `@supports (animation-timeline: view())` + no-preference, full reduced-motion guards. Spec appended to `MOTION-SPEC.md`.
+6. **Performance.** Converted 5 Vazirmatn faces TTF→WOFF2 with `fonttools` 4.69.1 (600 KB → 246 KB on disk); `@font-face` prefers WOFF2 with TTF fallback; preloads now WOFF2 (Regular, Bold). Home fonts 384 KB → 174 KB. `package.json` unchanged.
+7. **Skills.** Added `.agents/skills/tabriz-ornament-system/` (`SKILL.md` + `references/geometry.md`); appended V6 pointer to `tabriz-metro-art-direction/SKILL.md`.
+8. **QA.** 36 width/page overflow checks (0 issues), screenshots at 6 widths / 3 themes inspected, 1 defect (watermark under step text) found and fixed and re-verified. See `docs/VISUAL-QA-REPORT.md` V6 section.
+9. **Automated checks.** `npm run build` 62 pages; `npm run check` 0 errors / 0 warnings / 20 hints; `npm run test` 23/23; `npx playwright test` 42/42.
+
+## Files changed / added
+
+- Changed: `src/components/home/Hero.astro`, `src/components/layout/Footer.astro`, `src/components/pages/GuidePage.astro`, `src/components/pages/Home.astro`, `src/layouts/BaseLayout.astro`, `src/scripts/hero.ts`, `src/styles/global.css`, `.agents/skills/tabriz-metro-art-direction/SKILL.md`.
+- Added: `src/components/home/RouteSteps.astro`, `src/components/shared/Ornament.astro`, `src/styles/v6.css`, `public/fonts/vazirmatn/Vazirmatn-{Regular,Medium,SemiBold,Bold,ExtraBold}.woff2`, `.agents/skills/tabriz-ornament-system/{SKILL.md,references/geometry.md}`, `REPOSITORY-DISCOVERY.md`, `AGENT-ECOSYSTEM.md`, V6 sections in `CREATIVE-DIRECTION.md`, `MOTION-SPEC.md`, `PERFORMANCE-BUDGET.md`, `docs/VISUAL-QA-REPORT.md`, this log.
+- Removed: temp scripts `scripts/_fonts_woff2.py`, `scripts/_v6_qa.mjs`, `scripts/_v6_shots2.mjs`; temp screenshots in the system temp folder.
+
+## Not done / limits
+
+- No deploy, no push (owner action).
+- No real-device / Safari / Firefox run; pointer parallax and scroll-driven drift not frame-sampled.
+- three.js / OGL / Motion not installed; kept as evaluated options if a measured need appears.
+- Owner items from V5 remain: production `SITE_URL`, 1405 fare confirmation, official hours conflict, Astro hints, Search Console.

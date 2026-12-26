@@ -1,0 +1,88 @@
+---
+/**
+ * Original Tabriz architectural ornaments (V6, drawn in code, currentColor).
+ *
+ * - `kites`: an eight-blade pinwheel of 45°-apex kites in two levels, derived
+ *   from the "Whirling Kites" square geometry documented for the Blue Mosque
+ *   portal (Cromwell, 2016). This is an original geometric study, not a traced
+ *   copy of any tile panel or of a metro logo.
+ * - `band`: a repeating eight-pointed star (two squares at 45°) and cross,
+ *   the classic Tabriz tile module. Used as a quiet separator / footer frieze.
+ *
+ * Decorative only: aria-hidden, no external requests. The `drift` prop adds a
+ * scroll-driven horizontal drift where supported; it is skipped under
+ * prefers-reduced-motion and falls back to the static band.
+ */
+interface Props {
+  variant?: 'kites' | 'band';
+  class?: string;
+  /** Id seed for the SVG pattern (defaults to a random id per instance). */
+  id?: string;
+  /** Enable scroll-driven drift on the band variant. */
+  drift?: boolean;
+}
+const { variant = 'kites', class: className, id, drift = false } = Astro.props;
+const uid = id ?? `orn-${Math.random().toString(36).slice(2, 8)}`;
+const blades = Array.from({ length: 8 }, (_, i) => i);
+const dot = (i: number, r: number) => {
+  const a = ((i * 45 - 90) * Math.PI) / 180;
+  return { x: (100 + Math.cos(a) * r).toFixed(2), y: (100 + Math.sin(a) * r).toFixed(2) };
+};
+---
+
+{
+  variant === 'kites' ? (
+    <svg
+      class:list={['ornament', 'ornament--kites', className]}
+      viewBox="0 0 200 200"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <g stroke="currentColor" stroke-width="1.1" stroke-linejoin="round">
+        <circle cx="100" cy="100" r="93" stroke-opacity="0.5" />
+        <circle cx="100" cy="100" r="62" stroke-opacity="0.32" stroke-dasharray="1.5 5" />
+        {blades.map((i) => (
+          <path
+            d="M100 100 L76 52 L100 22 L124 52 Z"
+            transform={`rotate(${i * 45} 100 100)`}
+            fill={i % 2 === 0 ? 'currentColor' : 'none'}
+            fill-opacity={i % 2 === 0 ? '0.08' : undefined}
+            stroke-opacity={i % 2 === 0 ? '0.85' : '0.45'}
+          />
+        ))}
+        <g transform="rotate(22.5 100 100)" stroke-opacity="0.55">
+          {blades.map((i) => (
+            <path d="M100 100 L85 68 L100 46 L115 68 Z" transform={`rotate(${i * 45} 100 100)`} fill="none" />
+          ))}
+        </g>
+        {blades.map((i) => {
+          const p = dot(i, 93);
+          return <circle cx={p.x} cy={p.y} r="2.4" fill="currentColor" stroke="none" />;
+        })}
+      </g>
+    </svg>
+  ) : (
+    <div class:list={['ornament-band', { 'ornament-band--drift': drift }, className]}>
+      <svg
+        class="ornament ornament--band"
+        viewBox="0 0 960 32"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          <pattern id={uid} width="80" height="32" patternUnits="userSpaceOnUse">
+            <g fill="none" stroke="currentColor" stroke-width="0.9">
+              <rect x="14" y="6" width="20" height="20" />
+              <rect x="14" y="6" width="20" height="20" transform="rotate(45 24 16)" />
+              <circle cx="24" cy="16" r="2.2" fill="currentColor" stroke="none" />
+              <path transform="translate(52 4)" d="M0 8h8V0h8v8h8v8h-8v8H8v-8H0z" />
+            </g>
+          </pattern>
+        </defs>
+        <rect width="960" height="32" fill={`url(#${uid})`} />
+      </svg>
+    </div>
+  )
+}

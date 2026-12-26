@@ -9,6 +9,7 @@ import PageHead from '@/components/shared/PageHead.astro';
 import Breadcrumbs from '@/components/shared/Breadcrumbs.astro';
 import FaqList from '@/components/faq/FaqList.astro';
 import Icon from '@/components/shared/Icon.astro';
+import Ornament from '@/components/shared/Ornament.astro';
 import { getContent } from '@/i18n';
 import { pagePath, type Lang } from '@/utils/routes';
 
@@ -189,6 +190,10 @@ void ct;
           <h2 id="g-faq">{g.faqTitle}</h2>
           <FaqList items={g.faq} lang={lang} openFirst />
         </section>
+
+        <div class="guide-ornament" aria-hidden="true">
+          <Ornament variant="band" drift id="guide-girih-band" />
+        </div>
 
         <section id="sources" class="guide__section" aria-labelledby="g-sources">
           <h2 id="g-sources">{g.sources.title}</h2>

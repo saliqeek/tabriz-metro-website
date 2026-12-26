@@ -1,5 +1,6 @@
 ---
 import Icon from '@/components/shared/Icon.astro';
+import Ornament from '@/components/shared/Ornament.astro';
 import { SITE } from '@/config/site';
 import { getContent } from '@/i18n';
 import { pagePath, type Lang, type PageKey } from '@/utils/routes';
@@ -89,6 +90,10 @@ const helpLinks: { key: PageKey; label: string }[] = [
           </li>
         </ul>
       </nav>
+    </div>
+
+    <div class="footer-girih" aria-hidden="true">
+      <Ornament variant="band" drift id="footer-girih-band" />
     </div>
 
     <div class="footer-wordmark" aria-hidden="true">

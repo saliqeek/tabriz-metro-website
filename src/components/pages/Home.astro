@@ -16,6 +16,8 @@ import ChapterThread from '@/components/shared/ChapterThread.astro';
 import LineStory from '@/components/home/LineStory.astro';
 import LineArchive from '@/components/home/LineArchive.astro';
 import CityBand from '@/components/home/CityBand.astro';
+import RouteSteps from '@/components/home/RouteSteps.astro';
+import Ornament from '@/components/shared/Ornament.astro';
 import FaqList from '@/components/faq/FaqList.astro';
 import { SITE } from '@/config/site';
 import { getContent } from '@/i18n';
@@ -163,24 +165,15 @@ const jsonLd = [
   <SearchDemo lang={lang} />
 
   <!-- How it works -->
-  <section class="section section--alt" aria-labelledby="how-title">
+  <section class="section section--alt how-section" aria-labelledby="how-title">
     <div class="container">
+      <Ornament variant="kites" class="how-watermark" />
       <div class="section-head reveal">
         <span class="eyebrow">{h.how.eyebrow}</span>
         <h2 id="how-title">{h.how.title}</h2>
         <p>{h.how.subtitle}</p>
       </div>
-      <ol class="steps-grid">
-        {
-          h.how.steps.map((step, i) => (
-            <li class="step-card reveal">
-              <span class="step-card__num" aria-hidden="true">{fa ? ['۰۱', '۰۲', '۰۳', '۰۴', '۰۵'][i] : `0${i + 1}`}</span>
-              <h3>{step.title}</h3>
-              <p>{step.body}</p>
-            </li>
-          ))
-        }
-      </ol>
+      <RouteSteps lang={lang} steps={h.how.steps} />
       <div class="cluster" style="margin-top: var(--sp-6)">
         <a href={pagePath(lang, 'howItWorks')} class="btn btn--secondary">
           {h.how.fullGuide}

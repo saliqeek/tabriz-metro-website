@@ -1,0 +1,32 @@
+---
+/**
+ * "How it works" as a route, not a card grid (V6). Each step is a station on
+ * one continuous line: numbered node, hairline rail, title and short body.
+ * Horizontal rail on wide screens, vertical on small screens. Logical
+ * properties keep the flow correct in RTL Persian and LTR English.
+ */
+import { num } from '@/i18n';
+import type { Lang } from '@/utils/routes';
+
+interface Props {
+  lang: Lang;
+  steps: { title: string; body: string }[];
+}
+const { lang, steps } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<ol class="route-steps" style={`--count:${steps.length}`}>
+  {
+    steps.map((step, i) => (
+      <li class="route-step reveal" style={`--i:${i}`}>
+        <span class="route-step__rail" aria-hidden="true">
+          <span class="route-step__node" />
+        </span>
+        <span class="route-step__num" aria-hidden="true">{num(pad(i + 1), lang)}</span>
+        <h3>{step.title}</h3>
+        <p>{step.body}</p>
+      </li>
+    ))
+  }
+</ol>

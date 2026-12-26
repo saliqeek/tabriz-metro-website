@@ -29,6 +29,7 @@ const marqueeItems = fa
 const liveLabel = `${s.hero.liveLabel} · ${s.hero.liveDirection}`;
 const heroBase = '/media/photos/tabriz-metro/tabriz-metro-khayam-2018';
 const heroSrcset = (ext: string) => [640, 960, 1440, 1920].map((w) => `${heroBase}-${w}.${ext} ${w}w`).join(', ');
+const rosetteBlades = Array.from({ length: 8 }, (_, i) => i);
 ---
 
 <section
@@ -128,6 +129,32 @@ const heroSrcset = (ext: string) => [640, 960, 1440, 1920].map((w) => `${heroBas
           <!-- frosted veil: the route thread needs a quiet ground over the photo -->
           <rect x="0" y="0" width="760" height="720" fill="#06161f" opacity="0.5" />
           <rect x="0" y="0" width="760" height="720" fill="url(#hero-star)" opacity="0.05" />
+
+          <!-- depth layer: whirling-kite rosette, an original study of the Blue Mosque portal geometry -->
+          <g class="scene__rosette-wrap">
+            <g transform="translate(64 40) scale(0.92)">
+              <g class="scene__rosette" fill="none" stroke="#7ff3ee" stroke-width="1.1" stroke-linejoin="round">
+                <circle cx="100" cy="100" r="93" stroke-opacity="0.32" />
+                {
+                  rosetteBlades.map((i) => (
+                    <path
+                      d="M100 100 L76 52 L100 22 L124 52 Z"
+                      transform={`rotate(${i * 45} 100 100)`}
+                      fill={i % 2 === 0 ? 'rgba(127,243,238,0.07)' : 'none'}
+                      stroke-opacity={i % 2 === 0 ? 0.58 : 0.3}
+                    />
+                  ))
+                }
+                <g transform="rotate(22.5 100 100)" stroke-opacity="0.3">
+                  {
+                    rosetteBlades.map((i) => (
+                      <path d="M100 100 L85 68 L100 46 L115 68 Z" transform={`rotate(${i * 45} 100 100)`} fill="none" />
+                    ))
+                  }
+                </g>
+              </g>
+            </g>
+          </g>
 
           <!-- Line 1 route ribbon: the continuous-route signature over the real photo -->
           <g class="scene__route" fill="none" stroke-linecap="round">

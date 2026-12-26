@@ -59,3 +59,27 @@ The V4 archive gave the site a visual point of view. V5 gives it a **documentary
 - A metro website that **indexes its own line photographically**, station by station, with dates and authors.
 - A site that says "we do not know" where it does not know: estimates are labelled, coordinates are marked unverified, the guide notes which official notices disagree.
 - A bilingual, RTL-native, static site with no trackers, no cookie banner, no external hotlinks and no AI-generated imagery.
+
+## 9. V6 — three directions, one selected
+
+The V6 brief asked for a more distinctive, interactive and three-dimensional experience. The art direction was re-opened, three directions were compared against the same criteria, and the existing documentary identity was kept as the base.
+
+| Criterion | A. "Archive as the hero, girih as the ink" (selected) | B. "Saat dial instrument" | C. "Dark cinematic 3D route film" |
+|---|---|---|---|
+| Originality | High: real archive + authored Tabriz geometry | Medium-high | Medium: a WebGL metro hero is common |
+| Clarity | High: photo and facts stay first | Low-medium: dials compete with content | Low: spectacle delays the message |
+| Relevance to Tabriz | High: line photos, Blue Mosque kite geometry, star-and-cross tile module | High on the clock tower only | Low: a generic tunnel scene claims Tabriz |
+| Visual sophistication | High, restrained | Medium: decorative overload | Medium-high but heavy |
+| Mobile usability | High: no WebGL, small CSS | Medium: many moving dials | Low: GPU/battery cost on low-end phones |
+| Animation potential | Medium: route, rosette, frieze, route steps | High | Very high |
+| Technical feasibility | High: native CSS/SVG, no dependency | Medium | Medium: three.js/OGL + fallbacks |
+| Long-term consistency | High: extends V4/V5 | Low: fights the archive | Low: synthetic imagery breaks the evidence stance |
+
+**Selected: A.** "The line in its own pictures" stays the spine; original Tabriz geometry becomes the ink around it.
+
+- **Hero:** unchanged photo-first stage, route-thread, live chip and tilted phone. Added a depth layer: a slowly turning whirling-kite rosette (derived from the documented Blue Mosque portal geometry) behind the frost veil; it shifts 9/7 px with the pointer on fine-pointer devices, giving depth without touching the photograph.
+- **How it works:** the five step cards are now **stations on one route line** (`RouteSteps.astro`) with a warm interchange node on step 3.
+- **Ornament frieze:** an eight-pointed star and cross band (the classic Tabriz tile module) closes the footer and divides the guide before the sources. Decorative only, `currentColor`.
+- **Motion and depth, not WebGL:** three.js (MIT, ≈125 KB gz), OGL (Unlicense, ≈29 KB gz) and CSS/SVG depth were evaluated. The project rule — no WebGL unless a real need is proven — stands: the page ships 10 KB of JS. A WebGL island becomes justifiable only when a scene adds information the photos cannot show, is loaded with `import()` on interaction, has a static poster, and fits a revised budget.
+- **Unchanged:** the token palette, Vazirmatn/Manrope families, photo credits, content and routes. Font files are now served as WOFF2 first.
+- **Honesty:** the rosette and frieze are original geometry studies; they are not replicas of a specific tile panel, not official Tabriz Metro artwork, and no station is claimed to contain them.

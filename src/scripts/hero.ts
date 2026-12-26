@@ -70,6 +70,9 @@ function initHero(root: HTMLElement) {
       frame = 0;
       tilt.style.setProperty('--tilt-y', `${(px * 7).toFixed(2)}deg`);
       tilt.style.setProperty('--tilt-x', `${(-py * 5).toFixed(2)}deg`);
+      /* the rosette layer in the scene shifts a few pixels: depth without touching the photo */
+      visual.style.setProperty('--px', px.toFixed(3));
+      visual.style.setProperty('--py', py.toFixed(3));
     };
     visual.addEventListener('pointermove', (event) => {
       const rect = visual.getBoundingClientRect();
