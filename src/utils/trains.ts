@@ -97,8 +97,20 @@ function dwellFor(segmentMinutes: number): number {
 }
 
 /**
+ * Minutes a trip is held at each terminus: before its published departure and
+ * after its published arrival. The timetable does not publish terminal
+ * turnaround, so this is a small fixed hold, not an invented service time.
+ * Without it the scene adds the consist at the exact second of departure and
+ * removes it at the exact second of arrival, which reads as a pop at both ends
+ * of the line. 0.6 min matches the shortest intermediate dwell the timetable
+ * produces, so a terminus hold looks like any other stop.
+ */
+const TERMINAL_HOLD_MIN = 0.6;
+
+/**
  * Every train of one direction that is on the line at `nowMinutes`.
- * A trip is on the line from its first departure to its last arrival.
+ * A trip is on the line from just before its first departure to just after its
+ * last arrival; at both ends it stands at the terminal station.
  * `nowMinutes` may be fractional; all the maths below is continuous in it.
  */
 export function runningTrains(model: LineModel, direction: DirectionId, nowMinutes: number): RunningTrain[] {
@@ -109,7 +121,7 @@ export function runningTrains(model: LineModel, direction: DirectionId, nowMinut
   m.trips.forEach((times, tripIndex) => {
     const start = times[0]!;
     const end = times[last]!;
-    if (nowMinutes < start || nowMinutes > end) return;
+    if (nowMinutes < start - TERMINAL_HOLD_MIN || nowMinutes > end + TERMINAL_HOLD_MIN) return;
     let k = 0;
     while (k < last && times[k + 1]! <= nowMinutes) k++;
     const a = times[k]!;

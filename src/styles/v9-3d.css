@@ -34,7 +34,10 @@
 }
 .v9-3d .n3d__stage {
   aspect-ratio: 16 / 11;
-  min-height: clamp(340px, 38vw, 560px);
+  /* Only a collapse guard. A larger floor beats the aspect ratio on a phone
+     (358px wide wants 246px tall) and turns the canvas portrait again, which
+     is the thin-strip framing this rule exists to prevent. */
+  min-height: 240px;
   border-radius: 28px;
   border: 1px solid rgba(86, 213, 205, 0.24);
   background:
@@ -202,10 +205,15 @@
   background: color-mix(in srgb, var(--v9-gold) 30%, var(--surface));
 }
 
-/* mobile: stage first, taller diagonal framing, compact markers */
-@media (max-width: 760px) {
+/* mobile: stage first, taller diagonal framing, compact markers.
+   720px, not 760px: the scene picks its mobile camera path with
+   (max-width: 720px), so the two must agree or a 721-760px window gets the
+   mobile stage rules with the desktop camera. */
+@media (max-width: 720px) {
   .v9-3d .n3d__stage {
-    min-height: 410px;
+    /* Keep the same ratio as desktop: the camera fit is derived from the
+       aspect, so a portrait canvas here would leave the line as a strip. */
+    min-height: 200px;
     border-radius: 22px;
   }
   .v9-3d .n3d__marker-name {

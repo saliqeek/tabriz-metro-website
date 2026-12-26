@@ -172,6 +172,8 @@ export function createNetworkScene(options: SceneOptions): SceneApi {
     1: trackCurve(1),
     [-1]: trackCurve(-1),
   };
+  /** Arc length of each track, so a point can be stepped past the line ends. */
+  const curveLen: Record<1 | -1, number> = { 1: curves[1].getLength(), [-1]: curves[-1].getLength() };
 
   /* ----- girih ground: original eight-point star + cross pattern ----- */
   function makeGirihTexture(): ThreeNS.CanvasTexture {
@@ -728,11 +730,23 @@ export function createNetworkScene(options: SceneOptions): SceneApi {
 
   function placeCars(v: TrainView, u: number) {
     const c = curves[v.dir];
+    const len = curveLen[v.dir];
     v.cars.forEach((car, idx) => {
-      /* The first car leads in the travel direction; the rest trail behind it. */
-      const uu = Math.max(0, Math.min(1, u - v.dir * idx * CAR_GAP_U));
-      c.getPoint(uu, tmpP);
-      c.getTangent(uu, tmpT).normalize();
+      /* The first car leads in the travel direction; the rest trail behind it.
+         Past the two ends of the line the track is stepped on in a straight
+         line instead of being clamped, so a train standing at a terminus keeps
+         its car spacing (the rear cars sit in the portal) rather than piling
+         every car onto the same point and fanning out over the next minute. */
+      const uu = u - v.dir * idx * CAR_GAP_U;
+      if (uu >= 0 && uu <= 1) {
+        c.getPoint(uu, tmpP);
+        c.getTangent(uu, tmpT).normalize();
+      } else {
+        const at = uu < 0 ? 0 : 1;
+        c.getPoint(at, tmpP);
+        c.getTangent(at, tmpT).normalize();
+        tmpP.addScaledVector(tmpT, (uu - at) * len);
+      }
       car.group.position.copy(tmpP);
       car.group.lookAt(tmpP.x + tmpT.x * v.dir, tmpP.y + tmpT.y * 0.02, tmpP.z + tmpT.z * v.dir);
     });
