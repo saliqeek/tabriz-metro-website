@@ -1289,6 +1289,22 @@ html[lang='fa-IR'] .dial__pole {
   block-size: 100%;
   object-fit: cover;
   display: block;
+  filter: invert(0.92) hue-rotate(180deg) brightness(0.92) contrast(1.08) saturate(1.25);
+}
+.compare__sim-badge {
+  position: absolute;
+  inset-block-start: 0.6rem;
+  inset-inline-end: 0.6rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(7, 19, 31, 0.78);
+  border: 1px solid rgba(86, 213, 205, 0.35);
+  color: #9df4ee;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
 }
 .compare__divider {
   position: absolute;

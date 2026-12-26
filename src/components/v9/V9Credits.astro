@@ -1,5 +1,5 @@
 ---
-/** V9 project credit composition: Iran Developer (ir-dev.ir) and Salar Havizari. */
+/** V9 project credits: studio, lead, tech stack, license and repository links. */
 import Icon from '@/components/shared/Icon.astro';
 import BrandMark from '@/components/shared/BrandMark.astro';
 import { SITE } from '@/config/site';
@@ -10,6 +10,9 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const fa = lang === 'fa';
 const c = getContent(lang).v9.credits;
+const stack = fa
+  ? ['Astro', 'TypeScript', 'Three.js', 'Kotlin', 'Jetpack Compose']
+  : ['Astro', 'TypeScript', 'Three.js', 'Kotlin', 'Jetpack Compose'];
 ---
 
 <section class="v9-credits" id="credits" aria-labelledby="credits-title">
@@ -18,6 +21,7 @@ const c = getContent(lang).v9.credits;
     <header class="v9-credits__head">
       <span class="v9-kicker">{c.eyebrow}</span>
       <h2 id="credits-title">{c.title}</h2>
+      <p class="v9-credits__lead">{c.lead}</p>
     </header>
 
     <div class="v9-credits__grid">
@@ -31,9 +35,10 @@ const c = getContent(lang).v9.credits;
             {c.studio}
             {c.studioLatin && <span class="v9-credits__latin" dir="ltr">{c.studioLatin}</span>}
           </strong>
+          <p class="v9-credits__desc">{c.studioDesc}</p>
           <a class="v9-credits__link" href={SITE.developerSite} target="_blank" rel="noopener noreferrer">
             <Icon name="globe" size={15} />
-            <span>{c.websiteLabel}: <bdi dir="ltr">{c.website}</bdi></span>
+            <span><bdi dir="ltr">{c.website}</bdi></span>
             <Icon name="external" size={12} />
           </a>
         </div>
@@ -45,10 +50,46 @@ const c = getContent(lang).v9.credits;
           <span>{fa ? 'ح' : 'H'}</span>
         </div>
         <div class="v9-credits__text">
-          <span class="v9-credits__label">{c.leadLabel}</span>
-          <strong class="v9-credits__name">{c.lead}</strong>
+          <span class="v9-credits__label">{c.leadRoleLabel}</span>
+          <strong class="v9-credits__name">{c.leadName}</strong>
+          <p class="v9-credits__desc">{c.leadDesc}</p>
         </div>
       </article>
     </div>
+
+    <div class="v9-credits__meta">
+      <div class="v9-credits__meta-group">
+        <span class="v9-credits__meta-label">{c.stackLabel}</span>
+        <ul class="v9-credits__stack">
+          {stack.map((s) => <li dir="ltr">{s}</li>)}
+        </ul>
+      </div>
+      <div class="v9-credits__meta-group">
+        <span class="v9-credits__meta-label">{c.licenseLabel}</span>
+        <span class="v9-credits__badge" dir="ltr">{SITE.license}</span>
+      </div>
+      <div class="v9-credits__meta-group">
+        <span class="v9-credits__meta-label">{c.versionLabel}</span>
+        <span class="v9-credits__badge" dir="ltr">{SITE.observedLatestRelease}</span>
+      </div>
+    </div>
+
+    <nav class="v9-credits__links" aria-label={c.linksLabel}>
+      <a href={SITE.appRepo} target="_blank" rel="noopener noreferrer">
+        <Icon name="github" size={15} />
+        {c.repoLink}
+        <Icon name="external" size={12} />
+      </a>
+      <a href={SITE.releasesLatest} target="_blank" rel="noopener noreferrer">
+        <Icon name="download" size={15} />
+        {c.releasesLink}
+        <Icon name="external" size={12} />
+      </a>
+      <a href={`${SITE.appRepo}/blob/main/PRIVACY.md`} target="_blank" rel="noopener noreferrer">
+        <Icon name="shield" size={15} />
+        {c.privacyLink}
+        <Icon name="external" size={12} />
+      </a>
+    </nav>
   </div>
 </section>

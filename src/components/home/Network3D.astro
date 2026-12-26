@@ -1,10 +1,15 @@
 ---
 /**
- * V7 interactive 3D network experience (Three.js, WebGL 2).
+ * V9 interactive 3D Line 1 experience (Three.js, WebGL 2).
  * The scene is loaded lazily by src/scripts/network3d.ts after WebGL 2 is
  * detected. Without WebGL (or without JavaScript) the section shows a static
- * ordered list of the 18 stations. The route planner in the side panel uses
- * the same graph utility and works with or without the 3D scene.
+ * ordered list of the 18 stations. The route planner and the "trains on the
+ * line" readout use the shared timetable and work with or without the 3D scene.
+ *
+ * Train positions are simulated from the published Line 1 schedule — the same
+ * method the Android app uses. Nothing here is a live GPS feed.
+ * The landmark band behind the canvas is a decorative silhouette, not a
+ * measured reconstruction of the city.
  */
 import Icon from '@/components/shared/Icon.astro';
 import { stations } from '@/data/line';
@@ -36,7 +41,16 @@ const initialDestination = 'meydan-saat';
   data-label-min-suffix={t.minutesSuffix}
   data-label-same={t.sameError}
   data-label-selected={t.selectedTitle}
-  data-label-fallback={t.fallbackNote}>
+  data-label-fallback={t.fallbackNote}
+  data-label-count={t.trainsCount}
+  data-label-to-you={t.trainsToYou}
+  data-label-between={t.trainsBetween}
+  data-label-path={t.trainsPath}
+  data-label-leaves={t.trainsLeaves}
+  data-label-none={t.trainsNone}
+  data-label-first={t.trainsFirst}
+  data-label-behind={t.trainsBehind}
+  data-label-waiting={t.trainsWaiting}>
   <div class="container">
     <div class="section-head reveal">
       <span class="eyebrow">{t.eyebrow}</span>
@@ -46,6 +60,67 @@ const initialDestination = 'meydan-saat';
 
     <div class="n3d reveal">
       <div class="n3d__stage" data-n3d-stage>
+        <div class="n3d__sky" aria-hidden="true">
+          <div class="n3d__sky-band n3d__sky-band--far">
+            <svg viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" focusable="false">
+              <path class="n3d__sky-ridge" d="M0 300V214q118-64 238-14t244-24q122-56 244-4t240-18q120-52 238 6t236-14v134Z" />
+              {/* Arg of Tabriz: the citadel mound */}
+              <path class="n3d__sky-fill" d="M118 300v-42q34-30 68-2t34 44Z" />
+              {/* Poets' Mausoleum: round drum, dome, ring of columns */}
+              <g class="n3d__sky-fill">
+                <path d="M690 300v-58h96v58Z" />
+                <path d="M694 242q44-46 88 0Z" />
+                <circle cx="738" cy="212" r="9" />
+              </g>
+              {/* Blue Mosque: portal, big dome, two minarets */}
+              <g class="n3d__sky-fill">
+                <path d="M470 300v-70q40-26 80 0v70Z" />
+                <path d="M486 232q34-52 68-2t0 2Z" />
+                <path d="M452 300V196h13v104ZM555 300V196h13v104Z" />
+                <path d="M458.5 196q6.5-16 13 0ZM561.5 196q6.5-16 13 0Z" />
+              </g>
+              {/* Historic Bazaar: a chain of brick domes */}
+              <g class="n3d__sky-fill">
+                <path d="M900 300v-34h540v34Z" />
+                <path d="M912 266q30-40 60 0ZM984 266q34-46 68 0ZM1064 266q28-38 56 0ZM1136 266q36-48 72 0ZM1220 266q30-40 60 0ZM1292 266q34-44 68 0ZM1372 266q26-34 52 0Z" />
+                <path d="M1046 266v-30q14-20 28 0v30Z" />
+              </g>
+              <path class="n3d__sky-line" d="M0 266h1440" />
+            </svg>
+          </div>
+          <div class="n3d__sky-band n3d__sky-band--near">
+            <svg viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" focusable="false">
+              {/* Saat Tower: shaft, clock face, top pavilion */}
+              <g class="n3d__sky-fill">
+                <path d="M150 300V138h64v162Z" />
+                <path d="M142 138h80v-22h-80Z" />
+                <path d="M158 116q26-34 52 0Z" />
+                <circle class="n3d__sky-clock" cx="182" cy="176" r="19" />
+                <path class="n3d__sky-hand" d="M182 176v-13M182 176h9" />
+              </g>
+              {/* Bazaar arcade: pointed brick vaults */}
+              <g class="n3d__sky-arcade">
+                <path d="M262 300v-58q30-44 60 0v58ZM334 300v-58q30-44 60 0v58ZM406 300v-58q30-44 60 0v58ZM478 300v-58q30-44 60 0v58ZM550 300v-58q30-44 60 0v58Z" />
+              </g>
+              {/* Elgoli pavilion: columned facade and dome */}
+              <g class="n3d__sky-fill">
+                <path d="M980 300v-64h210v64Z" />
+                <path d="M1012 236q73-46 146 0Z" />
+                <circle cx="1085" cy="204" r="8" />
+              </g>
+              <g class="n3d__sky-cols">
+                <path d="M996 300v-58h10v58ZM1024 300v-58h10v58ZM1052 300v-58h10v58ZM1080 300v-58h10v58ZM1108 300v-58h10v58ZM1136 300v-58h10v58ZM1164 300v-58h10v58Z" />
+              </g>
+              {/* The metro viaduct itself, tying the landmarks to Line 1 */}
+              <g class="n3d__sky-metro">
+                <path d="M660 268h780" />
+                <path d="M700 268v32h14v-32ZM820 268v32h14v-32ZM940 268v32h14v-32ZM1060 268v32h14v-32ZM1180 268v32h14v-32ZM1300 268v32h14v-32Z" />
+              </g>
+            </svg>
+          </div>
+          <span class="n3d__sky-glow" />
+        </div>
+
         <canvas class="n3d__canvas" data-n3d-canvas aria-hidden="true" tabindex="-1"></canvas>
         <div class="n3d__markers" data-n3d-markers role="group" aria-label={t.routeTitle}></div>
 
@@ -78,6 +153,10 @@ const initialDestination = 'meydan-saat';
         <p class="n3d__orbit-hint" data-n3d-orbit-hint hidden>
           <Icon name="refresh" size={13} />
           {t.orbitHint}
+        </p>
+        <p class="n3d__sky-note">
+          <Icon name="info" size={12} />
+          {t.skyNote}
         </p>
       </div>
 
@@ -128,6 +207,18 @@ const initialDestination = 'meydan-saat';
           <div data-n3d-route></div>
         </div>
 
+        <div class="n3d__trains" data-n3d-trains>
+          <div class="n3d__trains-head">
+            <h4 class="n3d__result-title">
+              <Icon name="train" size={17} />
+              {t.trainsTitle}
+            </h4>
+            <span class="n3d__trains-count" data-n3d-trains-count>—</span>
+          </div>
+          <div class="n3d__trains-rows" data-n3d-trains-rows></div>
+          <p class="note n3d__trains-note">{t.trainsNote}</p>
+        </div>
+
         <div class="n3d__selected" data-n3d-selected aria-live="polite">
           <span class="eyebrow">{t.selectedTitle}</span>
           <strong data-n3d-selected-name>—</strong>
@@ -139,6 +230,20 @@ const initialDestination = 'meydan-saat';
         <p class="note n3d__hint">{t.hint}</p>
       </aside>
     </div>
+
+    <ul class="n3d__facts">
+      {
+        t.facts.map((f) => (
+          <li class="n3d__fact reveal">
+            <span class="n3d__fact-icon">
+              <Icon name={f.icon} size={17} />
+            </span>
+            <h3>{f.title}</h3>
+            <p>{f.body}</p>
+          </li>
+        ))
+      }
+    </ul>
 
     <script type="application/json" data-n3d-data set:html={JSON.stringify(data)} />
   </div>

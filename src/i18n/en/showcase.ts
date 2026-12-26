@@ -53,7 +53,7 @@ export const showcaseEn: typeof showcaseFa = {
   compare: {
     eyebrow: 'Two moods',
     title: 'Light or dark, the choice is yours',
-    subtitle: 'Drag the handle to compare the light and dark themes side by side. Both images are the real app home screen.',
+    subtitle: 'Drag the handle to compare the light and dark themes side by side. The base image is the real app home screen; the dark view is a color filter applied to the same screenshot.',
     sliderLabel: 'Compare light and dark app theme',
     light: 'Light',
     dark: 'Dark',

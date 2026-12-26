@@ -10,14 +10,10 @@ interface Props {
 const { lang } = Astro.props;
 const fa = lang === 'fa';
 const c = getContent(lang).showcase.compare;
-const lightSrc = `/images/screenshots/${lang}-light-home.webp`;
-const darkSrc = `/images/screenshots/${lang}-dark-home.webp`;
-const lightAlt = fa
+const baseSrc = `/images/screenshots/${lang}-light-home.webp`;
+const baseAlt = fa
   ? 'تصویر واقعی صفحه خانه برنامه مترو تبریز در حالت روشن'
   : 'Real screenshot of the Tabriz Metro app home screen in light mode';
-const darkAlt = fa
-  ? 'تصویر واقعی صفحه خانه برنامه مترو تبریز در حالت تیره'
-  : 'Real screenshot of the Tabriz Metro app home screen in dark mode';
 ---
 
 <section class="section section--alt compare-section" aria-labelledby="compare-title">
@@ -44,15 +40,16 @@ const darkAlt = fa
           <div class="compare__screen">
             <img
               class="compare__img"
-              src={lightSrc}
-              alt={lightAlt}
+              src={baseSrc}
+              alt={baseAlt}
               width="780"
               height="1688"
               loading="lazy"
               decoding="async"
             />
             <div class="compare__dark" data-compare-dark>
-              <img src={darkSrc} alt={darkAlt} width="780" height="1688" loading="lazy" decoding="async" />
+              <img src={baseSrc} alt="" width="780" height="1688" loading="lazy" decoding="async" aria-hidden="true" />
+              <span class="compare__sim-badge">{fa ? 'شبیه‌سازی' : 'Simulated'}</span>
             </div>
             <span class="compare__divider" aria-hidden="true">
               <span class="compare__knob"><Icon name="sliders" size={16} /></span>
@@ -71,7 +68,9 @@ const darkAlt = fa
         </div>
       </div>
       <p class="note compare__caption">
-        {fa ? 'هر دو تصویر، صفحه واقعی برنامه‌اند؛ دستگیره را بکشید.' : 'Both images are real app screens; drag the handle.'}
+        {fa
+          ? 'تصویر پایه، صفحه واقعی خانه برنامه است. حالت تیره با فیلتر رنگی از همان تصویر ساخته شده؛ دستگیره را بکشید.'
+          : 'The base image is the real app home screen. The dark view is a color filter on the same screenshot; drag the handle.'}
       </p>
     </div>
   </div>

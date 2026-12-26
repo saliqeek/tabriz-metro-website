@@ -29,8 +29,17 @@ export interface SceneOptions {
   onSelect: (index: number) => void;
 }
 
+export interface TrainPlacement {
+  /** Fraction 0..1 along the line, from the timetable. */
+  u: number;
+  /** 1 = towards Noor, -1 = towards Eyl Goli. */
+  dir: 1 | -1;
+}
+
 export interface SceneApi {
   setRoute: (ids: string[]) => void;
+  /** Places the trains that the timetable says are on the line right now. */
+  setTrains: (list: TrainPlacement[]) => void;
   select: (index: number) => void;
   resetView: () => void;
   renderOnce: () => void;
@@ -273,21 +282,51 @@ export function createNetworkScene(options: SceneOptions): SceneApi {
     scene.add(routeMesh);
   }
 
-  /* ----- procedural train: three porcelain cars, teal glass, gold stripe ----- */
+  /* ----- trains: 3-car consists whose place comes from the timetable -----
+     The controller works out which trains the published schedule puts on the
+     line at this moment, and feeds their position here. The scene only draws.
+     Turquoise glass and stripe = towards Noor; amber = towards Eyl Goli. */
+  const CAR_GAP_U = 1.13 / ((N - 1) * SPACING);
+  const MAX_TRAINS = mobile ? 4 : 8;
   const trainBodyMat = new THREE.MeshStandardMaterial({ color: 0xf3eee4, roughness: 0.32, metalness: 0.35 });
   const trainRoofMat = new THREE.MeshStandardMaterial({ color: 0x0b2b35, roughness: 0.4, metalness: 0.35, emissive: 0x062028, emissiveIntensity: 0.4 });
-  const trainGlassMat = new THREE.MeshStandardMaterial({ color: 0x0b2633, emissive: 0x1d8f92, emissiveIntensity: 0.85, roughness: 0.2, metalness: 0.5 });
-  const trainGoldMat = new THREE.MeshStandardMaterial({ color: 0xe6a64f, emissive: 0x8a5410, emissiveIntensity: 0.65, roughness: 0.35, metalness: 0.45 });
   const trainDarkMat = new THREE.MeshStandardMaterial({ color: 0x08141c, roughness: 0.8 });
-  function buildCar(isFront: boolean): ThreeNS.Group {
+  const trainLampMat = new THREE.MeshBasicMaterial({ color: 0xffd28a });
+  type Accent = { glass: number; glassEm: number; stripe: number; stripeEm: number };
+  function accentFor(dir: 1 | -1): Accent {
+    return dir === 1
+      ? { glass: 0x0b2633, glassEm: 0x1d8f92, stripe: 0x56d5cd, stripeEm: 0x0e6f72 }
+      : { glass: 0x2a1c0c, glassEm: 0xb3640a, stripe: 0xe6a64f, stripeEm: 0x8a5410 };
+  }
+  interface TrainView {
+    cars: ThreeNS.Group[];
+    glassMats: ThreeNS.MeshStandardMaterial[];
+    stripeMats: ThreeNS.MeshStandardMaterial[];
+    uShown: number;
+    uTarget: number;
+    dir: 1 | -1;
+    live: boolean;
+  }
+  const trainViews: (TrainView | undefined)[] = [];
+  function buildCar(
+    isFront: boolean,
+    accent: Accent,
+    glassMats: ThreeNS.MeshStandardMaterial[],
+    stripeMats: ThreeNS.MeshStandardMaterial[],
+    withHeadLight: boolean,
+  ): ThreeNS.Group {
     const car = new THREE.Group();
     const body = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.4, 1.05), trainBodyMat);
     body.position.y = 0.42;
     const roof = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.08, 0.86), trainRoofMat);
     roof.position.y = 0.7;
-    const glass = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.13, 0.78), trainGlassMat);
+    const glassMat = new THREE.MeshStandardMaterial({ color: accent.glass, emissive: accent.glassEm, emissiveIntensity: 0.85, roughness: 0.2, metalness: 0.5 });
+    glassMats.push(glassMat);
+    const glass = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.13, 0.78), glassMat);
     glass.position.y = 0.5;
-    const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.455, 0.045, 1.06), trainGoldMat);
+    const stripeMat = new THREE.MeshStandardMaterial({ color: accent.stripe, emissive: accent.stripeEm, emissiveIntensity: 0.7, roughness: 0.35, metalness: 0.45 });
+    stripeMats.push(stripeMat);
+    const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.455, 0.045, 1.06), stripeMat);
     stripe.position.y = 0.25;
     car.add(body, roof, glass, stripe);
     for (const side of [-1, 1]) {
@@ -298,21 +337,69 @@ export function createNetworkScene(options: SceneOptions): SceneApi {
       }
     }
     if (isFront) {
-      const lampMat = new THREE.MeshBasicMaterial({ color: 0xffd28a });
       for (const x of [-0.13, 0.13]) {
-        const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 8), lampMat);
+        const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 8), trainLampMat);
         lamp.position.set(x, 0.35, 0.54);
         car.add(lamp);
       }
-      const headLight = new THREE.PointLight(0xffd28a, 4, 5, 2);
-      headLight.position.set(0, 0.42, 0.62);
-      car.add(headLight);
+      if (withHeadLight) {
+        const headLight = new THREE.PointLight(0xffd28a, 4, 5, 2);
+        headLight.position.set(0, 0.42, 0.62);
+        car.add(headLight);
+      }
     }
     return car;
   }
-  const trainCars: ThreeNS.Group[] = [buildCar(true), buildCar(false), buildCar(false)];
-  for (const car of trainCars) scene.add(car);
-  const trainGap = 1.13 / curve.getLength();
+  function spawnTrain(dir: 1 | -1, withHeadLight: boolean): TrainView {
+    const accent = accentFor(dir);
+    const glassMats: ThreeNS.MeshStandardMaterial[] = [];
+    const stripeMats: ThreeNS.MeshStandardMaterial[] = [];
+    const cars = [
+      buildCar(true, accent, glassMats, stripeMats, withHeadLight),
+      buildCar(false, accent, glassMats, stripeMats, false),
+      buildCar(false, accent, glassMats, stripeMats, false),
+    ];
+    for (const car of cars) {
+      car.visible = false;
+      scene.add(car);
+    }
+    return { cars, glassMats, stripeMats, uShown: 0, uTarget: 0, dir, live: false };
+  }
+  function paintTrain(v: TrainView, dir: 1 | -1) {
+    if (v.dir === dir) return;
+    v.dir = dir;
+    const a = accentFor(dir);
+    for (const m of v.glassMats) {
+      m.color.setHex(a.glass);
+      m.emissive.setHex(a.glassEm);
+    }
+    for (const m of v.stripeMats) {
+      m.color.setHex(a.stripe);
+      m.emissive.setHex(a.stripeEm);
+    }
+  }
+  function placeCars(cars: ThreeNS.Group[], u: number, dir: 1 | -1) {
+    cars.forEach((car, idx) => {
+      const uu = Math.max(0, Math.min(1, u - dir * idx * CAR_GAP_U));
+      curve.getPoint(uu, tmpP);
+      curve.getTangent(uu, tmpT);
+      car.position.copy(tmpP);
+      car.lookAt(tmpP.x + tmpT.x * dir, tmpP.y + tmpT.y * 0.2, tmpP.z + tmpT.z * dir);
+    });
+  }
+  function stepTrains(dt: number) {
+    for (const v of trainViews) {
+      if (!v) continue;
+      if (!v.live) {
+        for (const car of v.cars) car.visible = false;
+        continue;
+      }
+      if (reduce) v.uShown = v.uTarget;
+      else v.uShown += (v.uTarget - v.uShown) * Math.min(1, dt * 1.4);
+      placeCars(v.cars, v.uShown, v.dir);
+      for (const car of v.cars) car.visible = true;
+    }
+  }
 
   /* ----- floating dust: turquoise and gold motes above the plinth ----- */
   const particleCount = mobile ? 44 : 88;
@@ -471,16 +558,6 @@ export function createNetworkScene(options: SceneOptions): SceneApi {
     });
   }
 
-  function placeTrain(u: number) {
-    trainCars.forEach((car, idx) => {
-      const uu = ((u - idx * trainGap) % 1 + 1) % 1;
-      curve.getPointAt(uu, tmpP);
-      curve.getTangentAt(uu, tmpT);
-      car.position.copy(tmpP);
-      car.lookAt(tmpP.x + tmpT.x, tmpP.y + tmpT.y * 0.2, tmpP.z + tmpT.z);
-    });
-  }
-
   function render() {
     const idleYaw = reduce ? 0 : Math.sin(clock * 0.16) * 0.035;
     const az = mobileYaw + yaw + idleYaw;
@@ -494,6 +571,8 @@ export function createNetworkScene(options: SceneOptions): SceneApi {
       lookAtPoint.z + radius * cosEl * Math.cos(az),
     );
     camera.lookAt(lookAtPoint);
+    /* The skyline layer behind the canvas parallaxes with the camera. */
+    stage.style.setProperty('--n3d-yaw', (yaw + idleYaw).toFixed(4));
     updateMarkers();
     renderer.render(scene, camera);
   }
@@ -513,7 +592,7 @@ export function createNetworkScene(options: SceneOptions): SceneApi {
     pitch += (pitchTarget - pitch) * 0.12;
     focusX += (focusTargetX - focusX) * 0.075;
     focusZoom += (focusZoomTarget - focusZoom) * 0.075;
-    placeTrain((clock * 0.03) % 1);
+    stepTrains(dt);
     particles.rotation.y = clock * 0.018;
     routeMat.emissiveIntensity = 1.15 + Math.sin(clock * 2.4) * 0.28;
     render();
@@ -633,6 +712,24 @@ export function createNetworkScene(options: SceneOptions): SceneApi {
       applyHighlight();
       if (reduce) render();
     },
+    setTrains(list) {
+      for (const v of trainViews) if (v) v.live = false;
+      list.slice(0, MAX_TRAINS).forEach((t, i) => {
+        let v = trainViews[i];
+        const fresh = !v;
+        if (!v) {
+          v = spawnTrain(t.dir, i === 0);
+          trainViews[i] = v;
+        }
+        const wasLive = v.live;
+        paintTrain(v, t.dir);
+        v.live = true;
+        v.uTarget = Math.max(0, Math.min(1, t.u));
+        if (fresh || !wasLive) v.uShown = v.uTarget;
+      });
+      stepTrains(0);
+      if (reduce) render();
+    },
     select(index: number) {
       selectedIndex = Math.max(0, Math.min(N - 1, index));
       const p = positions[selectedIndex]!;
@@ -683,7 +780,6 @@ export function createNetworkScene(options: SceneOptions): SceneApi {
 
   updateRouteTube(Array.from(routeSet));
   applyHighlight();
-  placeTrain(reduce ? 0.56 : 0);
   layout();
   return api;
 }

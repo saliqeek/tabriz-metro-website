@@ -65,14 +65,14 @@ export const homeEn: typeof homeFa = {
     },
   },
   network3d: {
-    eyebrow: 'Line 1, in space',
-    title: 'Eighteen stations, one route, now in three dimensions',
+    eyebrow: 'Line 1, in space · train positions from the timetable',
+    title: 'Eighteen stations, one route, and trains that come from the timetable',
     subtitle:
-      'Explore Line 1 in an interactive 3D scene. Pick an origin and destination to light up the route, rotate the scene and select any station to open its page.',
+      'This scene does the same job as the "trains on the line" screen in the Android app: it works out where each train is from the per-station departure times in the published Line 1 schedule, not from GPS. Pick an origin and destination to light up the route, rotate the scene, and tap any station to read its own departure times.',
     badge: '3D view · WebGL',
     loading: 'Building the 3D scene…',
     fallbackNote:
-      'The 3D view did not run in this browser. The list of eighteen stations and the route planner still work.',
+      'The 3D view did not run in this browser. The list of eighteen stations, the route planner and the train times still work.',
     planTitle: 'See your route on the line',
     origin: 'Origin',
     destination: 'Destination',
@@ -87,7 +87,43 @@ export const homeEn: typeof homeFa = {
     openStation: 'Station page',
     resetView: 'Back to the first view',
     orbitHint: 'Drag the scene to rotate it',
-    hint: 'Selecting a station moves the camera to focus on it. If you turned on Reduce Motion in your system, the scene stays still.',
+    hint: 'Selecting a station moves the camera to it and refreshes that station\u2019s train times. If you turned on Reduce Motion in your system, the scene stays still and the trains are shown in place.',
+    trainsTitle: 'Trains on the line, right now',
+    trainsNote:
+      'Train positions come from the published Line 1 timetable, the same method the Android app uses. This is not a live GPS feed.',
+    trainsCount: '{n} trains on the line',
+    trainsToYou: 'to your station',
+    trainsBetween: 'between {a} and {b}',
+    trainsPath: '{p}% of the route',
+    trainsLeaves: 'this train left its origin at {t}',
+    trainsWaiting: 'waiting for a train',
+    trainsNone: 'No train is on the line in this direction right now',
+    trainsFirst: 'First train in this direction: {t}',
+    trainsBehind: 'The trains in this direction have passed your station',
+    skyNote:
+      'The band behind the scene is a decorative silhouette of Tabriz landmarks: the Arg, the Blue Mosque, the Poets\u2019 Mausoleum, the Historic Bazaar, the Saat Tower and Elgoli. Its scale and geography are not measured.',
+    facts: [
+      {
+        icon: 'map',
+        title: '18 stations in real order',
+        body: 'From Eyl Goli to Noor, with Persian and English names and coordinates taken from OpenStreetMap. Salar Melli is marked as the hub.',
+      },
+      {
+        icon: 'train',
+        title: 'Train positions from the timetable',
+        body: 'The schedule lists when each train reaches each station, so the scene can say which two stations a train is between and how many minutes until it reaches yours.',
+      },
+      {
+        icon: 'compass',
+        title: 'Route planner on the same graph',
+        body: 'Origin to destination on Line 1 with the stop count and an approximate travel time, and no transfer, because only Line 1 is open today.',
+      },
+      {
+        icon: 'download',
+        title: 'All of it offline, inside the site',
+        body: 'The timetable is bundled in the website and in the app. Train times, the map and the planner work without a connection.',
+      },
+    ],
   },
   features: {
     eyebrow: 'Features',

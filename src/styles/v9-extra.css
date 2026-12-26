@@ -42,6 +42,92 @@ html[dir='rtl'] .v9-credits__pattern {
   line-height: 1.35;
   color: var(--fg);
 }
+.v9-credits__lead {
+  margin: 0.6rem 0 0;
+  color: var(--fg-muted);
+  font-size: 0.92rem;
+  line-height: 1.75;
+  max-inline-size: 64ch;
+}
+.v9-credits__desc {
+  margin: 0.3rem 0 0;
+  color: var(--fg-muted);
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+.v9-credits__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem 2rem;
+  margin-block-start: clamp(1.2rem, 1rem + 1vw, 1.8rem);
+  padding-block: 1rem;
+  border-block: 1px solid var(--border);
+}
+.v9-credits__meta-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.v9-credits__meta-label {
+  color: var(--fg-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.v9-credits__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.v9-credits__stack li {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.74rem;
+  font-weight: 600;
+  font-family: var(--font-en, monospace);
+}
+.v9-credits__badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(86, 213, 205, 0.35);
+  background: rgba(86, 213, 205, 0.1);
+  color: var(--v9-turquoise-deep);
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-family: var(--font-en, monospace);
+}
+.v9-credits__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-block-start: 1rem;
+}
+.v9-credits__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color var(--dur-2) var(--ease), color var(--dur-2) var(--ease);
+}
+.v9-credits__links a:hover,
+.v9-credits__links a:focus-visible {
+  border-color: var(--v9-turquoise);
+  color: var(--v9-turquoise-deep);
+}
 .v9-credits__grid {
   display: grid;
   grid-template-columns: 1fr;
