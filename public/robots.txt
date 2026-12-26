@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tabriz-metro-website.pages.dev/sitemap.xml
+Sitemap: https://metrotabriz.loc.cc/sitemap.xml
