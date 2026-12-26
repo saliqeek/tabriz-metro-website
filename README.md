@@ -389,7 +389,7 @@ tests/
   ci.yml          check + test + build + Playwright e2e
   deploy.yml      check + test + build + wrangler deploy
 docs/             6 media docs (see Documentation index)
-*.md              65 Markdown files at the repo root (see Documentation index)
+*.md              65 Markdown files: 42 at the repo root, 6 in docs/, 8 SKILL.md in .agents/skills/
 wrangler.jsonc    Cloudflare Workers static-assets config + custom domain
 astro.config.mjs  Astro config (site URL, static output, CSP-safe assetsInlineLimit)
 tsconfig.json     Strict TypeScript
