@@ -70,14 +70,17 @@ test.describe('V7 API v1 (static JSON)', () => {
 });
 
 test.describe('V7 interactive 3D network section', () => {
+  // Software WebGL on CI runners is slow; allow the first shader compile to finish.
+  test.describe.configure({ timeout: 180_000 });
+  const READY_TIMEOUT = 90_000;
+
   test('loads a WebGL scene, plans routes and selects stations', async ({ page }) => {
-    test.setTimeout(90_000);
     const errors: string[] = [];
     page.on('pageerror', (err) => errors.push(err.message));
     await page.goto('/');
     const root = page.locator('[data-network3d]');
     await root.scrollIntoViewIfNeeded();
-    await expect(root).toHaveAttribute('data-ready', 'true', { timeout: 45_000 });
+    await expect(root).toHaveAttribute('data-ready', 'true', { timeout: READY_TIMEOUT });
     await expect(root.locator('canvas')).toBeVisible();
     await expect(root.locator('.n3d__fallback')).toBeHidden();
     const size = await root.locator('canvas').evaluate((el: HTMLCanvasElement) => ({ w: el.width, h: el.height }));
@@ -118,7 +121,7 @@ test.describe('V7 interactive 3D network section', () => {
     await page.goto('/');
     const root = page.locator('[data-network3d]');
     await root.scrollIntoViewIfNeeded();
-    await expect(root).toHaveAttribute('data-n3d-state', 'fallback');
+    await expect(root).toHaveAttribute('data-n3d-state', 'fallback', { timeout: 15_000 });
     await expect(root.locator('.n3d__fallback')).toBeVisible();
     await expect(root.locator('.n3d__fallback-list li')).toHaveCount(18);
     await expect(root.locator('.n3d__fallback-note')).not.toBeEmpty();
@@ -133,8 +136,8 @@ test.describe('V7 interactive 3D network section', () => {
     await page.goto('/');
     const root = page.locator('[data-network3d]');
     await root.scrollIntoViewIfNeeded();
-    await expect(root).toHaveAttribute('data-ready', 'true', { timeout: 45_000 });
-    await root.locator('.n3d__marker').nth(8).click();
+    await expect(root).toHaveAttribute('data-ready', 'true', { timeout: READY_TIMEOUT });
+    await root.locator('.n3d__marker').nth(8).click({ timeout: 15_000 });
     await expect(root.locator('[data-n3d-selected-name]')).toContainText('سالار ملی');
     await context.close();
   });
@@ -144,7 +147,7 @@ test.describe('V7 interactive 3D network section', () => {
     await page.goto('/');
     const root = page.locator('[data-network3d]');
     await root.scrollIntoViewIfNeeded();
-    await expect(root).toHaveAttribute('data-ready', 'true', { timeout: 45_000 });
+    await expect(root).toHaveAttribute('data-ready', 'true', { timeout: READY_TIMEOUT });
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(1);
   });
