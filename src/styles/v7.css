@@ -1,0 +1,399 @@
+/* V7 — interactive 3D network section (Network3D.astro). */
+
+.n3d {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-5);
+}
+
+@media (min-width: 1000px) {
+  .n3d {
+    grid-template-columns: minmax(0, 1.8fr) minmax(300px, 1fr);
+    align-items: stretch;
+  }
+}
+
+.n3d__stage {
+  position: relative;
+  min-height: clamp(340px, 46vw, 560px);
+  border-radius: var(--r-card);
+  background:
+    radial-gradient(120% 95% at 50% 0%, #0d3540 0%, #07131f 58%, #04101a 100%);
+  border: 1px solid rgba(127, 243, 238, 0.2);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.n3d__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity var(--dur-3) var(--ease);
+  touch-action: pan-y;
+}
+
+[data-n3d-state='ready'] .n3d__canvas {
+  opacity: 1;
+}
+
+.n3d__markers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.n3d__markers[hidden] {
+  display: none;
+}
+
+.n3d__marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 2px;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  color: #d9fffc;
+  font: inherit;
+  font-size: 0.68rem;
+  line-height: 1.1;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+  transition: color var(--dur-2) var(--ease);
+}
+
+.n3d__marker-dot {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: rgba(7, 19, 31, 0.78);
+  border: 1px solid rgba(143, 246, 241, 0.6);
+  color: #d9fffc;
+  font-size: 0.62rem;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background var(--dur-2) var(--ease),
+    border-color var(--dur-2) var(--ease),
+    box-shadow var(--dur-2) var(--ease);
+}
+
+.n3d__marker.is-hub .n3d__marker-dot {
+  border-color: #ffb648;
+  color: #ffd591;
+}
+
+.n3d__marker.is-route .n3d__marker-dot {
+  background: #ffb648;
+  border-color: #ffe0a8;
+  color: #07131f;
+}
+
+.n3d__marker.is-selected .n3d__marker-dot {
+  background: #f4f7fa;
+  border-color: #ffffff;
+  color: #07131f;
+  box-shadow: 0 0 0 3px rgba(127, 243, 238, 0.35);
+}
+
+/* Names stay quiet to avoid crowding; the selected and hub stations keep theirs,
+   and any marker shows its name on hover or keyboard focus. */
+.n3d__marker-name {
+  opacity: 0;
+  transition: opacity var(--dur-2) var(--ease);
+}
+
+.n3d__marker:hover .n3d__marker-name,
+.n3d__marker:focus-visible .n3d__marker-name,
+.n3d__marker.is-selected .n3d__marker-name,
+.n3d__marker.is-hub .n3d__marker-name {
+  opacity: 1;
+  color: #ffffff;
+}
+
+.n3d__marker:focus-visible {
+  outline: 2px solid #7ff3ee;
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  /* Small stage: markers shrink to dots; only the selected station shows its name. */
+  .n3d__marker {
+    font-size: 0.6rem;
+    padding: 1px;
+  }
+  .n3d__marker-dot {
+    width: 15px;
+    height: 15px;
+    font-size: 0;
+  }
+  .n3d__marker.is-selected .n3d__marker-dot {
+    width: 21px;
+    height: 21px;
+    font-size: 0.62rem;
+  }
+  .n3d__marker.is-hub .n3d__marker-name {
+    opacity: 0;
+  }
+  .n3d__marker.is-selected .n3d__marker-name {
+    opacity: 1;
+  }
+  .n3d__marker:hover .n3d__marker-name,
+  .n3d__marker:focus-visible .n3d__marker-name {
+    opacity: 1;
+  }
+}
+
+[data-n3d-state='fallback'] .n3d__stage {
+  min-height: 0;
+}
+
+.n3d__fallback {
+  position: relative;
+  z-index: 1;
+  padding: clamp(1rem, 0.6rem + 1.4vw, 2rem);
+  color: #d9fffc;
+}
+
+.n3d__fallback[hidden] {
+  display: none;
+}
+
+.n3d__fallback-note {
+  margin: 0;
+  color: #9fe3e0;
+  font-size: var(--fs-sm);
+}
+
+.n3d__fallback-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.35rem 0.6rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.n3d__fallback-list a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid rgba(127, 243, 238, 0.18);
+  border-radius: 10px;
+  background: rgba(7, 19, 31, 0.4);
+  color: #e6fffd;
+  font-size: var(--fs-sm);
+  text-decoration: none;
+  transition:
+    border-color var(--dur-2) var(--ease),
+    background var(--dur-2) var(--ease);
+}
+
+.n3d__fallback-list a:hover,
+.n3d__fallback-list a:focus-visible {
+  border-color: rgba(127, 243, 238, 0.6);
+  background: rgba(13, 53, 64, 0.65);
+}
+
+.n3d__fallback-list em {
+  margin-inline-start: auto;
+  color: #ffb648;
+  font-size: var(--fs-xs);
+  font-style: normal;
+}
+
+.n3d__fallback-index {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 1px solid rgba(143, 246, 241, 0.4);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.n3d__fallback-foot {
+  margin: 0;
+  color: #7fbfc2;
+  font-size: var(--fs-xs);
+}
+
+.n3d__badge {
+  position: absolute;
+  top: 0.85rem;
+  inset-inline-start: 0.85rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid rgba(127, 243, 238, 0.28);
+  border-radius: var(--r-chip);
+  background: rgba(6, 22, 31, 0.72);
+  color: #c8fbf8;
+  font-size: var(--fs-xs);
+  backdrop-filter: blur(6px);
+}
+
+.n3d__badge[hidden] {
+  display: none;
+}
+
+.n3d__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: clamp(1rem, 0.6rem + 1vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.n3d__panel-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+}
+
+.n3d__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (max-width: 520px) {
+  .n3d__fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.n3d__form .cluster {
+  margin-top: 0.75rem;
+}
+
+.n3d__result-title {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--fg-muted);
+  font-weight: 600;
+}
+
+.n3d__result-head {
+  margin: 0.35rem 0 0;
+  font-size: var(--fs-sm);
+  color: var(--fg-muted);
+  line-height: 1.6;
+}
+
+.n3d__result-head strong {
+  color: var(--fg);
+}
+
+.n3d__route-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.n3d__route-list li {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block: 0.28rem;
+  padding-inline-start: 1rem;
+  font-size: var(--fs-sm);
+  border-inline-start: 2px solid var(--line);
+  margin-inline-start: 0.3rem;
+}
+
+.n3d__route-list li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -6px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--line);
+}
+
+.n3d__route-list li.is-hub::before {
+  border-color: var(--warning);
+  background: var(--warning-soft);
+}
+
+.n3d__route-list a {
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.n3d__route-list a:hover,
+.n3d__route-list a:focus-visible {
+  text-decoration: underline;
+}
+
+.n3d__route-list span {
+  color: var(--fg-muted);
+  font-size: var(--fs-xs);
+}
+
+.n3d__selected {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.n3d__selected strong {
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.n3d__selected .btn {
+  margin-top: 0.25rem;
+}
+
+.n3d__hint {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .n3d__canvas,
+  .n3d__marker,
+  .n3d__marker-dot,
+  .n3d__fallback-list a {
+    transition: none;
+  }
+}

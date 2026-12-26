@@ -96,3 +96,19 @@ Trigger: V6 master prompt (creative technology director: discover, evaluate, des
 - No real-device / Safari / Firefox run; pointer parallax and scroll-driven drift not frame-sampled.
 - three.js / OGL / Motion not installed; kept as evaluated options if a measured need appears.
 - Owner items from V5 remain: production `SITE_URL`, 1405 fare confirmation, official hours conflict, Astro hints, Search Console.
+
+---
+
+# V7 — Interactive 3D scene, route planner and versioned data API (26 December 2026)
+
+Base commit `d764abd`. Full report: `V7-REPORT.md`; data contract: `DATA-ARCHITECTURE.md`.
+
+- **Added dependency:** `three@0.188.0` (MIT) and `@types/three` (dev). First runtime dependency besides Astro.
+- **3D:** `Network3D.astro` + `scripts/network3d.ts` + `styles/v7.css` — WebGL 2 scene of all 18 Line 1 stations, procedural train, original girih ground texture, hub light, marker buttons, raycast selection, pointer shift, off-screen pause, reduced-motion still frame, disposal, DPR cap, lazy Three.js chunk, static fallback list.
+- **Route planner:** `utils/network.ts` Dijkstra over the line graph, wired to the 3D section (path highlight + station list + stops/transfers/estimated ride minutes).
+- **API v1:** `utils/api.ts` + `src/pages/api/v1/*.json.ts` (27 static JSON files incl. OpenAPI 3.1); `_headers` cache rule.
+- **Copy:** new section text in `i18n/fa/home.ts` and `i18n/en/home.ts`.
+- **Skill:** `.agents/skills/metro-interactive-3d/SKILL.md`.
+- **Tests:** `tests/unit/network.test.ts` (5), `tests/e2e/v7.spec.ts` (5 × 2 projects).
+- **Checks:** build 62 pages + 27 API files; check 0 errors / 0 warnings / 21 hints; unit 28/28; e2e 52/52; screenshots reviewed (1440 FA light/dark, EN, 390, fallback, reduced motion); lab load: 599 KB before scroll → 783 KB after 3D starts (+184 KB Three.js chunk).
+- **Not done:** Android integration (no repo/remote), admin/auth, Service Worker, full site editorial rewrite, Firefox/Safari, Lighthouse/axe, push/deploy.

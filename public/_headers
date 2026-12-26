@@ -19,3 +19,8 @@
 
 /data/*
   Cache-Control: public, max-age=3600
+
+/api/v1/*
+  Cache-Control: public, max-age=3600
+  X-API-Version: v1
+  X-Content-Type-Options: nosniff

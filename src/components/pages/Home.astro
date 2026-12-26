@@ -9,6 +9,7 @@ import StationDial from '@/components/home/StationDial.astro';
 import ThemeCompare from '@/components/home/ThemeCompare.astro';
 import SearchDemo from '@/components/home/SearchDemo.astro';
 import LineExplorer from '@/components/stations/LineExplorer.astro';
+import Network3D from '@/components/home/Network3D.astro';
 import TimetableDemo from '@/components/timetable/TimetableDemo.astro';
 import TripDemo from '@/components/timetable/TripDemo.astro';
 import Gallery from '@/components/gallery/Gallery.astro';
@@ -83,6 +84,9 @@ const jsonLd = [
   <StatsBand lang={lang} />
 
   <LineExplorer lang={lang} />
+
+  <!-- V7: interactive 3D Line 1 scene with route planning -->
+  <Network3D lang={lang} />
 
   <!-- Chapter break: station marquees -->
   <StatementBand lang={lang} />

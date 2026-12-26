@@ -1,0 +1,141 @@
+---
+/**
+ * V7 interactive 3D network experience (Three.js, WebGL 2).
+ * The scene is loaded lazily by src/scripts/network3d.ts after WebGL 2 is
+ * detected. Without WebGL (or without JavaScript) the section shows a static
+ * ordered list of the 18 stations. The route planner in the side panel uses
+ * the same graph utility and works with or without the 3D scene.
+ */
+import Icon from '@/components/shared/Icon.astro';
+import { stations } from '@/data/line';
+import { getContent, num } from '@/i18n';
+import { stationPath, type Lang } from '@/utils/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const t = getContent(lang).home.network3d;
+const geoCopy = fa ? 'مختصات از OpenStreetMap؛ میدانی تأیید نشده' : 'Coordinates from OpenStreetMap; not field-verified';
+const data = stations.map((s) => ({
+  id: s.id,
+  index: s.index,
+  nameFa: s.nameFa,
+  nameEn: s.nameEn,
+  isHub: Boolean(s.isHub),
+}));
+const initialOrigin = 'eyl-goli';
+const initialDestination = 'meydan-saat';
+---
+
+<section class="section section--alt network3d-section" id="network-3d" aria-labelledby="network3d-title" data-network3d data-lang={lang}
+  data-label-stops={t.stopsUnit}
+  data-label-transfers={t.transfers}
+  data-label-min-prefix={t.minutesPrefix}
+  data-label-min-suffix={t.minutesSuffix}
+  data-label-same={t.sameError}
+  data-label-selected={t.selectedTitle}
+  data-label-fallback={t.fallbackNote}>
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{t.eyebrow}</span>
+      <h2 id="network3d-title">{t.title}</h2>
+      <p>{t.subtitle}</p>
+    </div>
+
+    <div class="n3d reveal">
+      <div class="n3d__stage" data-n3d-stage>
+        <canvas class="n3d__canvas" data-n3d-canvas aria-hidden="true" tabindex="-1"></canvas>
+        <div class="n3d__markers" data-n3d-markers role="group" aria-label={t.routeTitle}></div>
+
+        <div class="n3d__fallback" data-n3d-fallback>
+          <p class="n3d__fallback-note">{t.loading}</p>
+          <ol class="n3d__fallback-list">
+            {
+              stations.map((s) => (
+                <li>
+                  <a href={stationPath(lang, s.id)}>
+                    <span class="n3d__fallback-index">{num(s.index + 1, lang)}</span>
+                    <span>{fa ? s.nameFa : s.nameEn}</span>
+                    {s.isHub && <em>{fa ? 'قطب' : 'Hub'}</em>}
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+          <p class="n3d__fallback-foot">{geoCopy}</p>
+        </div>
+
+        <p class="n3d__badge" data-n3d-badge hidden>
+          <span class="pulse-dot" aria-hidden="true"></span>
+          {t.badge}
+        </p>
+      </div>
+
+      <aside class="n3d__panel">
+        <form class="n3d__form" data-n3d-form novalidate>
+          <h3 class="n3d__panel-title">
+            <Icon name="route" size={18} />
+            {t.planTitle}
+          </h3>
+          <div class="n3d__fields">
+            <div class="field">
+              <label for="n3d-origin">{t.origin}</label>
+              <select id="n3d-origin" data-n3d-origin>
+                {
+                  stations.map((s) => (
+                    <option value={s.id} selected={s.id === initialOrigin}>
+                      {num(s.index + 1, lang)} · {fa ? s.nameFa : s.nameEn}
+                    </option>
+                  ))
+                }
+              </select>
+            </div>
+            <div class="field">
+              <label for="n3d-destination">{t.destination}</label>
+              <select id="n3d-destination" data-n3d-destination>
+                {
+                  stations.map((s) => (
+                    <option value={s.id} selected={s.id === initialDestination}>
+                      {num(s.index + 1, lang)} · {fa ? s.nameFa : s.nameEn}
+                    </option>
+                  ))
+                }
+              </select>
+            </div>
+          </div>
+          <div class="cluster">
+            <button type="submit" class="btn btn--primary btn--sm">
+              <Icon name="compass" size={16} />
+              {t.plan}
+            </button>
+          </div>
+        </form>
+
+        <p class="demo-error" data-n3d-error role="alert"></p>
+
+        <div class="n3d__result" data-n3d-result aria-live="polite">
+          <h4 class="n3d__result-title">{t.routeTitle}</h4>
+          <div data-n3d-route></div>
+        </div>
+
+        <div class="n3d__selected" data-n3d-selected aria-live="polite">
+          <span class="eyebrow">{t.selectedTitle}</span>
+          <strong data-n3d-selected-name>—</strong>
+          <a class="btn btn--secondary btn--sm btn--block" href={stationPath(lang, stations[0]!.id)} data-n3d-selected-link>
+            {t.openStation}
+            <Icon name="chevron" size={15} />
+          </a>
+        </div>
+        <p class="note n3d__hint">{t.hint}</p>
+      </aside>
+    </div>
+
+    <script type="application/json" data-n3d-data set:html={JSON.stringify(data)} />
+  </div>
+</section>
+
+<script>
+  import '@/scripts/network3d.ts';
+</script>
