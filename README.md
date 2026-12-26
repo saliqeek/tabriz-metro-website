@@ -1,131 +1,532 @@
 # Tabriz Metro — Product Website
 
-Static, bilingual (Persian default, RTL · English, LTR) product website for the independent **Tabriz Metro** Android app for Tabriz Metro Line 1.
+[![Deploy to Cloudflare](https://github.com/saliqeek/tabriz-metro-website/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/saliqeek/tabriz-metro-website/actions/workflows/deploy.yml)
+[![CI](https://github.com/saliqeek/tabriz-metro-website/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/saliqeek/tabriz-metro-website/actions/workflows/ci.yml)
 
-- Persian: `/`
-- English: `/en/`
-- Stack: Astro (static output), strict TypeScript, plain CSS with tokens, small vanilla-TS islands. No UI framework, no backend, no database, no analytics, no paid service.
-- Built from the app repository `saliqeek/tabriz-metro` at commit `853915338642df875191cad9f1da04a42ce74147` (app version `1.1.4+7`).
+**Live site:** <https://metrotabriz.loc.cc>
+**Source app:** <https://github.com/saliqeek/tabriz-metro> (commit `8539153`, version `1.1.4+7`)
+**Developer:** [Iran Developer](https://ir-dev.ir/) — Salar Havizri
+
+Static, bilingual product website for the independent **Tabriz Metro** Android app (Line 1). Persian is the default (RTL); English lives under `/en/` (LTR). No backend, no database, no user accounts, no ads, no behavioural tracking.
+
+## Contents
+
+- [Quick start](#quick-start)
+- [Hosting and deploy](#hosting-and-deploy)
+- [Pages](#pages-62-built)
+- [Line 1 data](#line-1-data-from-the-published-timetable)
+- [V9: the creative redesign](#v9-the-creative-redesign)
+- [The 3D Line 1 scene](#the-3d-line-1-scene)
+- [Train position engine](#train-position-engine-trainsts)
+- [Architecture](#architecture)
+- [Security headers](#security-headers)
+- [Testing](#testing)
+- [Project structure](#project-structure)
+- [Documentation index](#documentation-index)
+- [Agent skills](#agent-skills-8)
+- [Accuracy rules](#accuracy-rules)
+- [Licence and attribution](#licence-and-attribution)
+- [GitHub profile 3D stats](#github-profile-3d-stats)
+- [Repo settings to set manually](#repo-settings-to-set-manually-on-github)
 
 ## Quick start
 
 ```bash
 npm ci
-npm run dev        # http://localhost:4321
-npm run check      # type check
-npm run test       # unit tests
-npm run build      # static site in dist/
+npm run dev        # http://127.0.0.1:4321
+npm run check      # strict type check (astro check, 147 files)
+npm run test       # unit tests (vitest, 28 tests)
+npm run build      # static site -> dist/ (62 pages, 27 MB)
 npm run preview    # serve dist/
-npm run test:e2e   # browser tests (uses local Chrome)
+npm run test:e2e   # browser tests (Playwright, local Chromium)
+npm run sync:data  # re-copy data from the Android repo
 ```
 
-Node 22+ is recommended (tested on Node 26).
+Node 22+ is required. CI pins Node 22; local development tested on Node 26.
 
-## Pages
+## Hosting and deploy
 
-| Page | Persian | English |
+| Item | Value |
+|---|---|
+| Host | Cloudflare Workers static assets (free plan) |
+| Custom domain | `metrotabriz.loc.cc` — `wrangler.jsonc` -> `routes` -> `custom_domain: true` |
+| Build-time URL | `SITE_URL` env var, default `https://metrotabriz.loc.cc` in `astro.config.mjs` |
+| Deploy trigger | push to `main` -> `deploy.yml` -> check + test + build -> `wrangler deploy` |
+| CI | `ci.yml`: check + test + build + Playwright e2e on every push and PR |
+| Concurrency | `deploy-production` group, `cancel-in-progress: true` |
+| Cache | `/_astro/*` `/fonts/*`: `max-age=31536000, immutable`; `/images/*` `/media/*`: `max-age=604800`; `/data/*` `/api/v1/*`: `max-age=3600` |
+
+Fully pre-rendered (`output: 'static'`). No Worker code runs; every request is served from `./dist`. The custom domain is attached by Wrangler; the zone `metrotabriz.loc.cc` is active in Cloudflare.
+
+## Pages (62 built)
+
+| Page | Persian | English | Notes |
+|---|---|---|---|
+| Home | `/` | `/en/` | V9 creative redesign |
+| Features | `/features/` | `/en/features/` | |
+| Stations (index) | `/stations/` | `/en/stations/` | Line explorer + station list |
+| Station detail x18 | `/stations/<id>/` | `/en/stations/<id>/` | 18 real Line 1 stations |
+| Schedule | `/schedule/` | `/en/schedule/` | Timetable demo + trip planner |
+| How it works | `/how-it-works/` | `/en/how-it-works/` | |
+| Guide | `/guide/` | `/en/guide/` | Passenger guide: hours, fares, lines, sources |
+| Privacy | `/privacy/` | `/en/privacy/` | App + website privacy |
+| FAQ | `/faq/` | `/en/faq/` | |
+| About | `/about/` | `/en/about/` | |
+| Support | `/support/` | `/en/support/` | |
+| Download | `/download/` | `/en/download/` | GitHub releases; Bazaar CTA hidden until verified |
+| Credits | `/credits/` | `/en/credits/` | Photo licences and attribution |
+| 404 | `/404.html` | `/en/404/` | Persian 404 page |
+| Sitemap | `/sitemap.xml` | | Generated at build time |
+| Robots | `/robots.txt` | | Static file in `public/` |
+| API index + 9 endpoints | `/api/v1/...` | | See [JSON API](#json-api-10-endpoints) |
+
+## Line 1 data (from the published timetable)
+
+18 stations, Eyl Goli <-> Noor, 35 minutes end-to-end. Operator: سازمان حمل و نقل ریلی شهرداری تبریز ([tabrizmetro.ir](https://www.tabrizmetro.ir)). This website and the app are independent and not endorsed by the operator or the municipality.
+
+| # | ID | Persian | English | Hub |
+|---|---|---|---|---|
+| 1 | `eyl-goli` | ائل گؤلی | Eyl Goli | |
+| 2 | `sahand` | سهند | Sahand | |
+| 3 | `emam-reza` | امام رضا (ع) | Emam Reza | |
+| 4 | `khayyam` | خیام | Khayyam | |
+| 5 | `29-bahman` | ۲۹ بهمن | 29 Bahman | |
+| 6 | `ostad-shahriar` | استاد شهریار | Ostad Shahriar | |
+| 7 | `daneshgah` | دانشگاه | Daneshgah (University) | |
+| 8 | `abrasan` | آبرسان | Abrasan | |
+| 9 | `salar-melli` | سالار ملی (قطب) | Salar Melli (Qotb) | yes |
+| 10 | `shahid-beheshti` | شهید بهشتی (ره) | Shahid Beheshti | |
+| 11 | `meydan-saat` | میدان ساعت | Meydan-e Sa'at | |
+| 12 | `meydan-kohan` | میدان کهن | Meydan-e Kohan | |
+| 13 | `qonqa` | قونقا | Qonqa | |
+| 14 | `gazran` | گازران | Gazran | |
+| 15 | `laleh` | لاله | Laleh | |
+| 16 | `emam-hossein` | امام حسین (ع) | Emam Hossein | |
+| 17 | `shahid-bakri` | شهید باکری | Shahid Bakri | |
+| 18 | `noor` | نور | Noor | |
+
+**Weekday** (Sat-Thu): headway 15 min, 60 trips toward Noor (05:55-20:40), 61 toward Eyl Goli (06:15-21:15), updated 1404/06/31.
+
+**Holiday** (Fri + public): headway 16 min, 49 trips toward Noor (07:30-20:18), 50 toward Eyl Goli (07:40-20:44), updated 1404/03/17.
+
+## V9: the creative redesign
+
+V9 rebuilt the home page as a staged product-launch experience with a Tabriz visual system: deep petrol, satin dark glass, porcelain ivory, turquoise key light, antique-gold route accent.
+
+| Component | File | Role |
 |---|---|---|
-| Home | `/` | `/en/` |
-| Features | `/features/` | `/en/features/` |
-| Stations | `/stations/` | `/en/stations/` |
-| Station detail (18) | `/stations/<id>/` | `/en/stations/<id>/` |
-| Schedule + timetable demo + trip planner | `/schedule/` | `/en/schedule/` |
-| How to use | `/how-it-works/` | `/en/how-it-works/` |
-| Privacy | `/privacy/` | `/en/privacy/` |
-| FAQ | `/faq/` | `/en/faq/` |
-| About | `/about/` | `/en/about/` |
-| Support | `/support/` | `/en/support/` |
-| Download | `/download/` | `/en/download/` |
-| Tabriz Metro passenger guide (hours, fares, lines, sources) | `/guide/` | `/en/guide/` |
-| Photo credits and licences | `/credits/` | `/en/credits/` |
-| 404 | `/404.html` | `/en/404/` |
+| V9 Hero | `src/components/v9/V9Hero.astro` | Full-bleed photo + route overlay + tilted phone + live next-train chip |
+| V9 Tour | `src/components/v9/V9Tour.astro` | Phone screenshot carousel (scroll-driven) |
+| V9 Showcase | `src/components/v9/V9Showcase.astro` | Feature cards with light/dark toggle |
+| V9 Steps | `src/components/v9/V9Steps.astro` | How-to-use walkthrough |
+| V9 City | `src/components/v9/V9City.astro` | Tabriz landmark band |
+| V9 Proof | `src/components/v9/V9Proof.astro` | Stats and credibility |
+| V9 Trust | `src/components/v9/V9Trust.astro` | Privacy and independence |
+| V9 Credits | `src/components/v9/V9Credits.astro` | Rich credits: description, stack, licence, version, links |
+| V9 Final | `src/components/v9/V9Final.astro` | Closing CTA |
 
-## Project structure
+Client scripts: `v9-hero.ts`, `v9-tour.ts`, `v9-showcase.ts`. Styles: `v9.css`, `v9-3d.css`, `v9-extra.css`.
 
-```text
-src/
-  components/   layout, shared, home (hero, stats, statement, station clock, theme compare, search demo), features, stations, timetable, gallery, faq, pages
-  config/       site.ts — single source for links and owner-verification items
-  data/         timetable, station geo JSON snapshot + source-manifest.json; line.ts loader
-  i18n/         fa/ and en/ copy (central, typed against Persian shape; includes showcase copy)
-  layouts/      BaseLayout.astro (head, SEO, header, footer, theme init)
-  pages/        thin route files + sitemap.xml endpoint
-  scripts/      client TypeScript islands (ui, hero, station-dial, theme-compare, search-demo, line explorer, demos, stations, gallery)
-  styles/       tokens.css (from the app's design tokens), global.css, showcase.css, art.css (V2 art direction), media.css (V3 photographs)
-  utils/        timetable.ts and persian.ts (ported from the app domain layer), routes.ts, pagePhotos.ts (inner-page photo banners)
-public/
-  data/         timetable.json, stations.json (fetched by browser demos)
-  fonts/        Vazirmatn (from app repo) + Manrope (Latin)
-  images/       screenshots, brand logo, og-cover.png
-  media/photos/ resized AVIF/WebP/JPEG derivatives of 7 licensed Tabriz photographs (originals not in Git)
-  scripts/      theme-init.js
-  _headers      CSP and security headers
-scripts/        sync-data.mjs, make-og.mjs, optimize-media.mjs
-tests/unit/     Vitest
-tests/e2e/      Playwright
-```
+## The 3D Line 1 scene
 
-## Updating data from the Android repo
+Interactive Three.js (WebGL 2) reconstruction of Line 1, loaded lazily when the section nears the viewport.
 
-The Android app is the source of truth. The website keeps a reviewed snapshot:
+| File | Role |
+|---|---|
+| `src/components/home/Network3D.astro` | HTML shell: stage, landmark SVG bands, train card, facts bar, route planner form |
+| `src/scripts/network3d.ts` | Controller: Dijkstra route planner, train readout panel, lazy WebGL boot, fallback |
+| `src/scripts/network3d-scene.ts` | Three.js scene: geometry, materials, camera, lighting, train placement, interaction |
+| `src/utils/trains.ts` | Pure train-position engine from the timetable |
+| `src/styles/v9-3d.css` | CSS: stage, landmark layer, train card, facts bar, mobile breakpoints |
+
+**What the scene models:**
+
+- Two separate tracks (one per direction): steel rails, sleepers, ballast ribbon
+- Side platforms: tactile yellow strip, canopy, columns
+- Station name gantries (crossbeam + glowing panel) over both tracks
+- Tunnel portals at both termini
+- Brick-vault arcade behind the line (Tabriz bazaar / Blue Mosque motif)
+- Girih ground pattern (eight-point star + cross, canvas texture)
+- Detailed 3-car consists: rounded body (clearcoat physical material), glazed window band, sliding doors on both sides, bogies with turning wheels, roof AC units, sloped cab with headlights and destination board, red tail lamps, bellows and couplers between cars
+- Decorative landmark silhouette layer (SVG, two parallax bands): Arg of Tabriz, Blue Mosque, Poets' Mausoleum, Historic Bazaar, Saat Tower, Eyl Goli pavilion, metro viaduct. Stylised, not a measured reconstruction.
+- Floating dust particles (turquoise and gold motes)
+- Route overlay: glowing gold tube along the selected path
+
+**Camera and framing:**
+
+- Desktop: diagonal azimuth (-0.5 rad), elevation 0.5. Distance derived by `fitRadius()` from the canvas aspect ratio, so the whole plinth + gantries + vaults fit the frame.
+- Mobile (<=720 px): steeper diagonal (-0.62 rad), elevation 0.54, same `fitRadius()`.
+- Stage: `aspect-ratio: 16/11` with `min-height` as a collapse guard only, so the canvas is always landscape and the line is not a thin strip.
+- Drag to orbit (yaw +/-0.7, pitch -0.2..0.24), hover/click stations, camera focus on selection.
+- Fog distances follow the framing distance.
+- Idle sway: `sin(clock * 0.16) * 0.035` on the azimuth.
+- Reduced motion (`prefers-reduced-motion: reduce`): one still frame, no RAF loop, no idle sway.
+- No WebGL 2: static station list + route planner + train readout still work (fallback, `data-n3d-state='fallback'`).
+- Off-screen or hidden tab: the RAF chain stays alive but skips the work; it restarts on intersection or visibility change.
+
+**Interaction:**
+
+- Raycaster picks station meshes (panel, ring, cap) on hover and click.
+- Click selects a station: camera focuses, panel updates, train readout refreshes for that station.
+- Marker buttons (DOM) are positioned by projecting 3D station positions to screen space. They are kept out of the pointer hit area.
+- Route planner form: origin + destination selects -> Dijkstra -> gold route tube + station list.
+
+## Train position engine (`trains.ts`)
+
+Pure functions, no DOM, no network. The same maths runs in the browser and in unit tests.
+
+| Function | Role |
+|---|---|
+| `buildLineModel(data, type)` | Per-direction trip tables for one schedule type |
+| `runningTrains(model, direction, nowMinutes)` | Every train on the line at `nowMinutes` (fractional) |
+| `nearestTrainTo(model, direction, nowMinutes, at)` | Train reaching station `at` soonest |
+| `pathPercent(train)` | Whole percent of line covered |
+| `preciseNowMinutes(d?)` | Local wall clock in fractional minutes past midnight |
+
+**Position computation:**
+
+1. A trip is on the line from `start - 0.6` to `end + 0.6` minutes (terminal hold, so the consist does not pop in/out at the exact second of departure or arrival).
+2. Find segment `k`: the last `k` where `times[k] <= now`.
+3. Segment = `times[k+1] - times[k]` (min 0.5).
+4. Dwell at `k` (if `k > 0`) = `min(1, segment * 0.3)` minutes. At the origin (`k = 0`): 0.
+5. If `elapsed < dwell`: standing (`atStation = true`, `t = 0`).
+6. Otherwise: `t = (elapsed - dwell) / (segment - dwell)`, clamped 0..1.
+7. `u = (fromIndex + t * (toIndex - fromIndex)) / (stationCount - 1)`.
+
+**In the 3D scene:**
+
+- Every frame, `syncTrains()` calls `options.trainAt(preciseNowMinutes())` and places each train directly at its `u`. No sampling, no interpolation, no held history.
+- Each trip has a stable `id` (`direction:tripIndex`), so its cars, doors and wheel turns persist across frames.
+- Doors slide open only while `atStation` is true. Wheels turn with the distance covered (wrapped mod 2*pi). Tail lamps burn brighter (red) while standing.
+- Two headlights (one per direction) are parked on the foremost cab.
+- Past the two ends of the line, `placeCars` steps cars along the tangent instead of clamping to the endpoint, so a train at a terminus keeps its car spacing with the rear cars in the tunnel mouth.
+
+**Not a live GPS feed.** Simulated from the published schedule. Labelled as such in the UI.
+
+## Architecture
+
+### Data layer
+
+| File | Source | Role |
+|---|---|---|
+| `src/data/tabriz-metro-line1-schedules.json` | Android repo | Timetable: 18 stations, 2 directions, 2 schedule types, per-trip clock times |
+| `src/data/stations-geo.json` | Android repo | OSM coordinates for 18 stations + attribution |
+| `src/data/iran-holidays.json` | Android repo | 6 Iranian public holidays |
+| `src/data/metro-service-closures.json` | Android repo | Service closure notes |
+| `src/data/media-assets.json` | Authored | Photo manifest (creator, date, licence, sha256, alt, use, changes) |
+| `src/data/source-manifest.json` | `scripts/sync-data.mjs` | Source commit, app version, synced date, file mapping |
+| `src/data/line.ts` | Loader | Exports `timetable`, `stations`, `geoStations`, `stationGeo`, `sourceManifest`, `rawSchedule` |
+| `public/data/timetable.json` | Copy of the schedule JSON | Fetched by browser demos at runtime |
+| `public/data/stations.json` | Derived | Fetched by browser demos |
+
+Re-sync from the Android repo:
 
 ```bash
 git clone https://github.com/saliqeek/tabriz-metro.git .android-repo
 ANDROID_REPO=.android-repo npm run sync:data
 ```
 
-This copies the timetable, station coordinates, holidays, closures, screenshots, logo and Vazirmatn files, and writes `src/data/source-manifest.json` with the source commit and app version. Review the diff before committing. Station names, order and timetable values are never rewritten by the site.
+Review the diff before committing. Station names, order and timetable values are never rewritten by the site.
 
-## Documentation
+### Client scripts (16 files)
 
-- [CREATIVE-DIRECTION.md](CREATIVE-DIRECTION.md) — V4/V5 concept: "The Line, in Its Own Pictures", art direction and motion principles
-- [REFERENCE-RESEARCH.md](REFERENCE-RESEARCH.md) — V4/V5 references, imagery sources and the sourced passenger facts behind the guide
-- [SEO-CONTENT-STRATEGY.md](SEO-CONTENT-STRATEGY.md) — V5 audience, qualitative keyword map, page architecture, technical SEO and structured data
-- [PRODUCTION-LOG.md](PRODUCTION-LOG.md) — what was done in V4/V5, tools, checks and remaining gaps
-- [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) — tokens, type, components, motion, RTL/LTR rules
-- [ART_DIRECTION.md](ART_DIRECTION.md) — V2 art direction: "one continuous route", Tabriz motifs, hero scene, imagery and motion rules
-- [VISUAL_AUDIT.md](VISUAL_AUDIT.md) — findings from the V1 inspection that drove the redesign
-- [RESOURCE-REGISTER.md](RESOURCE-REGISTER.md) — V3 register of every media asset checked on Wikimedia Commons
-- [DESIGN-DECISIONS.md](DESIGN-DECISIONS.md) — V3 decisions: photo-first hero, archival dating, composition, CSS-only grading
-- [MOTION-SPEC.md](MOTION-SPEC.md) — V3 motion levels, timings and reduced-motion behaviour
-- [ASSET-LICENSES.md](ASSET-LICENSES.md) — CC BY-SA 4.0 obligations and how each is met
-- [PERFORMANCE-BUDGET.md](PERFORMANCE-BUDGET.md) — measured media payload and budgets
-- [ASSET_SOURCES.md](ASSET_SOURCES.md) — provenance and license of every screenshot, font and authored artwork
-- `.agents/skills/*/SKILL.md` — six project-local agent skills: art direction, metro scene/3D rules, motion choreography, Persian/RTL, asset license audit, visual QA
-- [RESEARCH-AND-ART-DIRECTION.md](RESEARCH-AND-ART-DIRECTION.md) — reference research and original direction
-- [CONTENT-SOURCE.md](CONTENT-SOURCE.md) — every claim and its source; open owner items
-- [ASSET-CREDITS.md](ASSET-CREDITS.md) — fonts, logo, screenshots, map attribution
-- `docs/` — V3 media docs: [VISUAL-CONTENT-STRATEGY.md](docs/VISUAL-CONTENT-STRATEGY.md), [SHOT-LIST.md](docs/SHOT-LIST.md), [ASSET-CREDITS.md](docs/ASSET-CREDITS.md) (per-photo attribution), [MEDIA-GUIDELINES.md](docs/MEDIA-GUIDELINES.md), [CONTENT-GAPS.md](docs/CONTENT-GAPS.md), [VISUAL-QA-REPORT.md](docs/VISUAL-QA-REPORT.md)
-- `src/data/media-assets.json` — machine-readable photo manifest (creator, date, licence, sha256, alt text, use, changes)
-- [TESTING.md](TESTING.md) — commands and coverage
-- [DEPLOYMENT.md](DEPLOYMENT.md) — GitHub and free Cloudflare static hosting
+| Script | Role |
+|---|---|
+| `ui.ts` | Header scroll, mobile nav, reveal-on-scroll, theme toggle |
+| `hero.ts` | Hero parallax, next-train chip from timetable |
+| `v9-hero.ts` | V9 hero phone tilt, route overlay animation |
+| `v9-tour.ts` | Phone screenshot carousel |
+| `v9-showcase.ts` | Feature card light/dark toggle |
+| `network3d.ts` | 3D section controller: route planner, train readout, lazy WebGL boot |
+| `network3d-scene.ts` | Three.js scene (dynamic import by `network3d.ts`, not a standalone island) |
+| `station-dial.ts` | 18-station interactive dial |
+| `theme-compare.ts` | Light/dark comparison slider |
+| `search-demo.ts` | Persian-tolerant station search (same normalisation as the app) |
+| `line-explorer.ts` | Route explorer with next-departure chips |
+| `timetable-demo.ts` | Local timetable explorer (next departure from published schedule) |
+| `trip-demo.ts` | Trip planner (origin -> destination, from timetable) |
+| `stations-explorer.ts` | Station list filter |
+| `gallery.ts` | Photo gallery |
+| `archive-rail.ts` | Line archive photo rail |
 
-## Home page showcase
+### Utilities (7)
 
-The home page is built as a staged experience with real Tabriz photographs and real app screenshots:
+| File | Role |
+|---|---|
+| `src/utils/timetable.ts` | Timetable engine ported from the Android app domain layer: `toMinutes`, `minutesOfDay`, `departureMinutes`, `nextDepartureMinute`, `upcomingDepartures`, `serviceEnded`, `fromMinutes`, `validateTimetable`. Types: `DirectionId`, `ScheduleType`, `Timetable`, `Station`. |
+| `src/utils/trains.ts` | Train-position engine (see above). |
+| `src/utils/persian.ts` | Persian normalisation and digit conversion ported from the app: `normalizeForSearch`, `searchMatches`, `toPersianDigits`, `toLatinDigits`, `localizeDigits`. |
+| `src/utils/network.ts` | Route planner: Dijkstra over the shared line graph. `line1Line`, `planRoute`, `buildEdges`. |
+| `src/utils/routes.ts` | Path helpers: `stationPath`, `Lang` type. |
+| `src/utils/pagePhotos.ts` | Inner-page photo banner selection. |
+| `src/utils/api.ts` | JSON API endpoint helpers. |
 
-- Photo-first hero: a full-bleed, licensed 2018 photograph of a Line 1 train at Khayam station, a restrained route overlay, the real app screenshot on a 3D-tilted phone and a next-train chip computed from the published timetable. The credit line marks the photo as archival.
-- “Line 1, up close”: a dated photo essay of the viaduct, a station platform and a carriage interior (AmirAK, CC BY-SA 4.0).
-- “Tabriz, the city on this line”: a dark band pairing Saat Tower and the Blue Mosque, both archival and credited.
-- Inner pages (Features, Stations, Schedule, About) open on a credited photo banner; `/credits/` lists every photo, licence and change.
-- The hero illustrated SVG scene (V2) is now only a route overlay; the standalone station/lattice scene is gone.
-- Six data-backed statistics with count-up, a brand statement band with station marquees.
-- The 18-station clock: an interactive dial where each tick is a real station and the hub links to its page.
-- Light/dark comparison slider driven by a native range input.
-- Persian-tolerant station search demo (same normalisation as the app).
-- Existing route explorer, timetable demo, trip planner, gallery, FAQ and CTA bands sit between them.
+### Styles (12)
 
-All motion is decorative and disabled under `prefers-reduced-motion`; no live tracking or location data is shown.
+| File | Role |
+|---|---|
+| `tokens.css` | Design tokens (from the app's tokens): colours, spacing, radii, shadows, type scale |
+| `global.css` | Reset, base typography, layout primitives, utility classes |
+| `showcase.css` | Feature showcase, light/dark compare, search demo |
+| `art.css` | V2 art direction: hero scene, route overlay, station marquees |
+| `media.css` | V3 photographs: photo bands, gallery, inner-page banners |
+| `guide.css` | Passenger guide page |
+| `v6.css` | V6 iteration styles |
+| `v7.css` | V7: 3D network section base, markers, fallback |
+| `v8.css` | V8 iteration styles |
+| `v9.css` | V9: creative redesign, hero, tour, showcase, credits, trust |
+| `v9-3d.css` | V9 3D: stage, landmark SVG bands, train card, facts bar, mobile breakpoints |
+| `v9-extra.css` | V9: credits detail, additional component styles |
 
-## Accuracy rules used on the site
+### Internationalisation
 
-- Times are timetable estimates, not live tracking. The train marker on the route explorer is labelled as illustrative.
+- `src/i18n/fa/` - 7 files: `common.ts`, `home.ts`, `pages.ts`, `showcase.ts`, `guide.ts`, `media.ts`, `v9.ts`
+- `src/i18n/en/` - same 7 file names, typed against the Persian shape (compile error if a key is missing)
+- `src/i18n/index.ts` - `getContent(lang)`, `num(value, lang)` (Persian or Latin digits)
+
+All user-facing text is in the i18n layer. No hardcoded strings in components.
+
+### JSON API (10 endpoints)
+
+Pre-rendered at build time as static JSON files under `/api/v1/`. No server-side code runs.
+
+| Endpoint | File | Content |
+|---|---|---|
+| `/api/v1/` | `index.json.ts` | API index: version, line count, station count, links |
+| `/api/v1/lines` | `lines.json.ts` | Line list (currently Line 1 only) |
+| `/api/v1/lines/1` | `lines/[id].json.ts` | Line 1 detail: stations, directions, schedule summary |
+| `/api/v1/stations` | `stations.json.ts` | All 18 stations: id, index, names, geo, hub flag |
+| `/api/v1/stations/<id>` | `stations/[id].json.ts` | One station: names, geo, next departures |
+| `/api/v1/timetables` | `timetables.json.ts` | Both schedule types: headway, first/last, trip count, source file |
+| `/api/v1/network` | `network.json.ts` | Full graph: nodes, edges, lines |
+| `/api/v1/service-alerts` | `service-alerts.json.ts` | Current closures and notes |
+| `/api/v1/config` | `config.json.ts` | Site config: name, repo, releases, support email, licence |
+| `/api/v1/openapi` | `openapi.json.ts` | OpenAPI 3.1 spec for the above |
+
+Cache: `public, max-age=3600` + `X-API-Version: v1` header (in `public/_headers`).
+
+## Security headers
+
+`public/_headers` (Cloudflare applies to every response):
+
+```
+Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: geolocation=(), camera=(), microphone=()
+X-Frame-Options: DENY
+```
+
+- `script-src 'self'` + `static.cloudflareinsights.com`: no `'unsafe-inline'` for scripts. Only the optional Cloudflare Web Analytics beacon (automatic injection) is allowed as an external script.
+- `connect-src 'self'` only: under automatic injection the beacon reports to this site's own `/cdn-cgi/rum` path, not to an external server.
+- `style-src 'unsafe-inline'`: kept because Astro inlines critical CSS.
+- `assetsInlineLimit` in `astro.config.mjs`: a function returning `false` for `.js`/`.mjs`, so Astro never inlines script chunks into HTML (which the CSP would block). Images and other assets keep the default (< 4 KB) rule.
+- Two former `onsubmit="return false"` inline handlers (SearchDemo, TimetableDemo) were replaced by `preventDefault` guards in their client scripts.
+
+## Testing
+
+| Layer | Tool | Count | Command |
+|---|---|---|---|
+| Unit | Vitest 5.1 | 28 tests, 3 files | `npm run test` |
+| E2E | Playwright 1.66 | 4 specs, 640 lines | `npm run test:e2e` |
+| Type | astro check (TS 5.9) | 147 files, 0 errors | `npm run check` |
+| Build | astro build | 62 pages | `npm run build` |
+
+Unit tests cover: Persian normalisation (4), route planner (5), timetable engine (19). E2E specs cover: site-wide (320 lines), V7 3D scene (154), V8 (101), V9 (65). CI runs all four on every push and PR. E2E uses software WebGL (`--use-gl=swiftshader`) and longer 3D timeouts for headless Chromium.
+
+## Project structure
+
+```text
+src/
+  components/
+    faq/          FaqList.astro
+    gallery/      Gallery.astro
+    home/         Hero, Network3D, StationDial, ThemeCompare, SearchDemo,
+                  LineArchive, LineStory, CityBand, QuickAccess, RouteSteps,
+                  StatementBand, StatsBand  (12)
+    layout/       Header, Footer  (2)
+    pages/        AboutPage, CreditsPage, DownloadPage, FaqPage, FeaturesPage,
+                  GuidePage, Home, HowItWorksPage, NotFoundPage, PrivacyPage,
+                  SchedulePage, StationPage, StationsPage, SupportPage  (14)
+    shared/       BrandMark, Breadcrumbs, ChapterThread, Icon, Logo, Ornament,
+                  PageHead, Phone, Photo  (9)
+    stations/     LineExplorer, StationRail  (2)
+    timetable/    ServiceAlertRow, TimetableDemo, TripDemo  (3)
+    v9/           V9Hero, V9Tour, V9Showcase, V9Steps, V9City, V9Proof,
+                  V9Trust, V9Credits, V9Final  (9)
+  config/         site.ts - single source for links and owner-verification items
+  data/           7 files (see Data layer)
+  i18n/
+    fa/           common, home, pages, showcase, guide, media, v9  (7)
+    en/           same 7 files, typed against Persian shape
+    index.ts      getContent, num
+  layouts/        BaseLayout.astro (head, SEO, header, footer, theme init)
+  pages/
+    *.astro       13 Persian route files + sitemap.xml.ts
+    en/           12 English route files + stations/
+    stations/     index.astro, [slug].astro
+    api/v1/       10 JSON endpoint files
+  scripts/        16 files (15 islands + network3d-scene.ts)
+  styles/         12 CSS files
+  utils/          7 TypeScript modules
+public/
+  data/           timetable.json, stations.json (fetched by browser demos)
+  fonts/          Vazirmatn (from app repo, SIL OFL 1.1) + Manrope (@fontsource-variable)
+  images/         brand logo (avif/webp/png), og-cover.png, 33 app screenshots (webp)
+  media/photos/   183 AVIF/WebP/JPEG derivatives of 7 licensed Tabriz photographs
+  scripts/        theme-init.js
+  _headers        CSP and security headers
+  robots.txt
+scripts/
+  sync-data.mjs   Copy data from the Android repo, write source-manifest.json
+  make-og.mjs     Generate og-cover.png
+  optimize-media.mjs  Produce AVIF/WebP/JPEG derivatives from originals
+tests/
+  unit/           3 Vitest files (28 tests)
+  e2e/            4 Playwright specs (640 lines)
+.agents/skills/   8 project-local agent skills (see below)
+.github/workflows/
+  ci.yml          check + test + build + Playwright e2e
+  deploy.yml      check + test + build + wrangler deploy
+docs/             6 media docs (see Documentation index)
+*.md              65 Markdown files at the repo root (see Documentation index)
+wrangler.jsonc    Cloudflare Workers static-assets config + custom domain
+astro.config.mjs  Astro config (site URL, static output, CSP-safe assetsInlineLimit)
+tsconfig.json     Strict TypeScript
+vitest.config.ts  Vitest config
+playwright.config.ts  Playwright config (baseURL 127.0.0.1:4321, software WebGL)
+package.json      Dependencies and scripts
+LICENSE           MIT
+.env.example      SITE_URL template (no secrets)
+.gitignore
+```
+
+Totals: 490 tracked files, 30,285 lines in `src/`, 62 built HTML pages, 27 MB `dist/`.
+
+## Documentation index
+
+| File | Topic |
+|---|---|
+| [DEPLOYMENT.md](DEPLOYMENT.md) | Hosting, Cloudflare, wrangler, custom domain |
+| [TESTING.md](TESTING.md) | Commands, coverage, CI |
+| [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md) | Tokens, type, components, motion, RTL/LTR rules |
+| [V9-DESIGN-SYSTEM.md](V9-DESIGN-SYSTEM.md) | V9 token additions |
+| [V9-3D-ARCHITECTURE.md](V9-3D-ARCHITECTURE.md) | 3D scene: geometry, camera, train engine, fallback |
+| [V9-CREATIVE-DIRECTION.md](V9-CREATIVE-DIRECTION.md) | V9 art direction and concept |
+| [V9-MOTION-SYSTEM.md](V9-MOTION-SYSTEM.md) | V9 motion levels and reduced-motion |
+| [V9-SECTION-SPECS.md](V9-SECTION-SPECS.md) | V9 per-section specifications |
+| [V9-REPORT.md](V9-REPORT.md) | V9 build report |
+| [V9-RELEASE-CHECKLIST.md](V9-RELEASE-CHECKLIST.md) | Pre-release checks |
+| [V9-ACCESSIBILITY-REPORT.md](V9-ACCESSIBILITY-REPORT.md) | A11y audit |
+| [V9-PERFORMANCE-REPORT.md](V9-PERFORMANCE-REPORT.md) | Payload and budget |
+| [V9-RESPONSIVE-QA.md](V9-RESPONSIVE-QA.md) | Responsive QA notes |
+| [V9-ASSET-LICENSES.md](V9-ASSET-LICENSES.md) | V9 asset licences |
+| [V9-HISTORICAL-RESEARCH.md](V9-HISTORICAL-RESEARCH.md) | Tabriz landmark research for the silhouette layer |
+| [CREATIVE-DIRECTION.md](CREATIVE-DIRECTION.md) | V4/V5 concept: "The Line, in Its Own Pictures" |
+| [ART_DIRECTION.md](ART_DIRECTION.md) | V2 art direction: photo-first hero, motifs, motion |
+| [DESIGN-DECISIONS.md](DESIGN-DECISIONS.md) | V3 decisions: hero, archival dating, CSS grading |
+| [MOTION-SPEC.md](MOTION-SPEC.md) | V3 motion levels, timings, reduced-motion |
+| [VISUAL_AUDIT.md](VISUAL_AUDIT.md) | V1 inspection findings that drove the redesign |
+| [REFERENCE-RESEARCH.md](REFERENCE-RESEARCH.md) | V4/V5 references and imagery sources |
+| [RESEARCH-AND-ART-DIRECTION.md](RESEARCH-AND-ART-DIRECTION.md) | Reference research and original direction |
+| [SEO-CONTENT-STRATEGY.md](SEO-CONTENT-STRATEGY.md) | Audience, keyword map, page architecture, structured data |
+| [CONTENT-SOURCE.md](CONTENT-SOURCE.md) | Every claim and its source; open owner items |
+| [PRODUCTION-LOG.md](PRODUCTION-LOG.md) | What was done in V4/V5, tools, checks |
+| [PERFORMANCE-BUDGET.md](PERFORMANCE-BUDGET.md) | Measured media payload and budgets |
+| [ASSET-CREDITS.md](ASSET-CREDITS.md) | Fonts, logo, screenshots, map attribution |
+| [ASSET-LICENSES.md](ASSET-LICENSES.md) | CC BY-SA 4.0 obligations |
+| [ASSET_SOURCES.md](ASSET_SOURCES.md) | Provenance and licence of every asset |
+| [RESOURCE-REGISTER.md](RESOURCE-REGISTER.md) | V3 register of every media asset checked |
+| [REPOSITORY-DISCOVERY.md](REPOSITORY-DISCOVERY.md) | Repo discovery notes |
+| [AGENT-ECOSYSTEM.md](AGENT-ECOSYSTEM.md) | Agent skill ecosystem overview |
+| [DATA-ARCHITECTURE.md](DATA-ARCHITECTURE.md) | Data pipeline and source-of-truth rules |
+| [V7-REPORT.md](V7-REPORT.md) | V7 build report |
+| [V8-REPORT.md](V8-REPORT.md) | V8 build report |
+| [V8-3D-ARCHITECTURE.md](V8-3D-ARCHITECTURE.md) | V8 3D scene architecture |
+| [V8-API-INTEGRATION.md](V8-API-INTEGRATION.md) | V8 JSON API integration |
+| [V8-DESIGN-SYSTEM.md](V8-DESIGN-SYSTEM.md) | V8 design system additions |
+| [V8-EDITORIAL-REPORT.md](V8-EDITORIAL-REPORT.md) | V8 editorial report |
+| [V8-RELEASE-CHECKLIST.md](V8-RELEASE-CHECKLIST.md) | V8 pre-release checks |
+| [V8-SECTION-SPECS.md](V8-SECTION-SPECS.md) | V8 per-section specs |
+| docs/VISUAL-CONTENT-STRATEGY.md | V3 visual content strategy |
+| docs/SHOT-LIST.md | V3 shot list |
+| docs/ASSET-CREDITS.md | Per-photo attribution |
+| docs/MEDIA-GUIDELINES.md | Media handling rules |
+| docs/CONTENT-GAPS.md | Known content gaps |
+| docs/VISUAL-QA-REPORT.md | V3 visual QA |
+
+## Agent skills (8)
+
+Project-local skills in `.agents/skills/`, each with a `SKILL.md`:
+
+| Skill | Purpose |
+|---|---|
+| `tabriz-metro-art-direction` | Art direction rules: photo-first, Tabriz motifs, colour, composition |
+| `metro-threejs-scene` | 3D/WebGL rules: hero stays photo-first; 3D only when justified; isolation, fallback, dispose, labelling |
+| `metro-interactive-3d` | Interactive 3D section rules: camera, lighting, materials, interaction |
+| `motion-choreography` | Motion levels, timings, reduced-motion behaviour |
+| `persian-rtl-design` | Persian typography, RTL layout, digit handling, bidirectional text |
+| `tabriz-ornament-system` | Girih, brick-vault, and ornamental SVG patterns for the Tabriz visual language |
+| `asset-license-audit` | Check every media asset's licence, attribution, and compliance |
+| `visual-qa` | Visual QA procedure: screenshot, compare, report |
+
+## Accuracy rules
+
+- Times are timetable estimates, not live tracking. Train positions in the 3D scene are simulated from the published schedule and labelled as such in the UI.
 - Station coordinates are from OpenStreetMap and are not field-verified; this is stated in the UI.
 - The app and website are independent of the Tabriz Urban Railway Organization and Tabriz Municipality; this is stated in the footer, About and Privacy pages.
 - No ratings, user counts, reviews, awards, fares or station facilities are invented.
-- Photographs are archival (2012–2018), dated where shown and credited on the page; no video was found under a free licence, so the site has none.
-- The Cafe Bazaar link stays hidden until the owner provides a verified public listing URL (`src/config/site.ts`).
+- Photographs are archival (2012-2018), dated where shown and credited on the page.
+- The Cafe Bazaar link stays hidden until the owner provides a verified public listing URL (`src/config/site.ts` -> `bazaarListingUrl: null`).
+- The Cloudflare Web Analytics beacon is optional (automatic injection). The CSP allows only the script load; `connect-src 'self'` permits the report to this site's own `/cdn-cgi/rum` path. No cookie, no device id, no behavioural tracking.
 
-## Licence
+## Licence and attribution
 
-Website code and original artwork: MIT (see `LICENSE`). The app logo, screenshots and Vazirmatn font come from the app repository and keep their own licences. Photographs are CC BY-SA 4.0 (see `ASSET-CREDITS.md`, `ASSET-LICENSES.md`).
+| Item | Licence |
+|---|---|
+| Website code and original artwork | MIT ([LICENSE](LICENSE)) |
+| App logo, screenshots, Vazirmatn font | From the app repo; keep their own licences |
+| Photographs in `public/media/photos/` | CC BY-SA 4.0 (see [ASSET-CREDITS.md](ASSET-CREDITS.md), [ASSET-LICENSES.md](ASSET-LICENSES.md)) |
+| Manrope font | SIL OFL 1.1 (@fontsource-variable/manrope) |
+| Station coordinates | (c) OpenStreetMap contributors, ODbL |
+| Timetable data | From the published Line 1 poster; transcribed and validated |
+
+## GitHub profile 3D stats
+
+A 3D contribution globe on the GitHub profile page needs a separate repo: `saliqeek/saliqeek` (a profile README, same name as the username). The action is [`lowlighter/github-profile-3d-contributor`](https://github.com/lowlighter/github-profile-3d-contributor). It cannot be set up from this project repo.
+
+Steps:
+
+1. Create the repo `saliqeek/saliqeek` (empty, no README).
+2. Add `.github/workflows/profile-3d.yml`:
+
+```yaml
+name: GitHub 3D Profile
+on:
+  schedule: [{ cron: "0 10 * * *" }]
+  workflow_dispatch:
+  push: { branches: ["main"] }
+permissions: { contents: write }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: lowlighter/github-profile-3d-contributor@v0.11.0
+```
+
+3. Push. The action runs daily at 10:00 UTC and renders a 3D globe of contributions by language into the profile README.
+
+The default `secrets.GITHUB_TOKEN` with `contents: write` is enough. No extra token is needed.
+
+## Repo settings to set manually on GitHub
+
+These are GitHub UI settings (repo -> Settings -> General), not files in the repo:
+
+| Field | Value |
+|---|---|
+| **About -> Website** | `https://metrotabriz.loc.cc` |
+| **About -> Description** | `Static bilingual product website for the independent Tabriz Metro Android app (Line 1). Astro + Three.js, Cloudflare Workers, no backend.` |
+| **Topics** | `tabriz` `metro` `iran` `astro` `threejs` `webgl` `persian` `rtl` `static-site` `cloudflare-workers` |
+| **Default branch** | `main` |
+
+The Website URL and Description cannot be set from the command line without a GitHub API token or the `gh` CLI. Set them in the repo's right sidebar -> About -> Edit.
