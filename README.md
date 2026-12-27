@@ -1,8 +1,5 @@
 <p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/assets/brand/logo-white-1024.png">
-  <img src="profile/assets/brand/logo-navy-1024.png" alt="Tabriz Metro logo" width="160">
-</picture>
+<img src="profile/assets/brand/logo-app.png" alt="Tabriz Metro logo" width="160">
 </p>
 <p align="center">
 <b>Tabriz Metro Line 1 — bilingual, static, 3D.</b><br>
