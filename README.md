@@ -26,6 +26,7 @@ Static, bilingual product website for the independent **Tabriz Metro** Android a
 - [Agent skills](#agent-skills-8)
 - [Accuracy rules](#accuracy-rules)
 - [Licence and attribution](#licence-and-attribution)
+- [Profile package (`profile/`)](#profile-package-profile)
 - [GitHub profile 3D stats](#github-profile-3d-stats)
 - [Repo settings to set manually](#repo-settings-to-set-manually-on-github)
 
@@ -528,6 +529,17 @@ Project-local skills in `.agents/skills/`, each with a `SKILL.md`:
 | Manrope font | SIL OFL 1.1 (@fontsource-variable/manrope) |
 | Station coordinates | (c) OpenStreetMap contributors, ODbL |
 | Timetable data | From the published Line 1 poster; transcribed and validated |
+
+## Profile package (`profile/`)
+
+The `profile/` folder is a self-contained bilingual GitHub profile README package. It contains:
+
+- `profile/README.md` — Persian/English profile page
+- `profile/assets/` — generated graphics, real site screenshots, Android app screenshots, archival photos and brand logos
+- `profile/ATTRIBUTION.md` — photo licence and provenance record
+- `profile/src/` — SVG sources and `make-profile.mjs` generator
+
+Copy the contents of `profile/` into the root of the `saliqeek/saliqeek` profile repository as its `README.md`. The image paths in `profile/README.md` are relative to that file, so keep `assets/` beside it.
 
 ## GitHub profile 3D stats
 
