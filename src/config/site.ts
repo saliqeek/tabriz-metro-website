@@ -19,12 +19,12 @@ export const SITE = {
   // Bazaar CTA stays hidden while this value is null.
   bazaarListingUrl: null as string | null,
   developerSite: 'https://ir-dev.ir/',
-  // Latest public GitHub release observed during the source audit (2026-12-25).
+  // Latest public GitHub release observed during the source audit (2026-12-27).
   // The website links to the "latest release" page and never hardcodes assets.
-  observedLatestRelease: 'v1.1.3',
-  observedLatestReleaseDate: '2026-12-25',
+  observedLatestRelease: 'v1.1.4',
+  observedLatestReleaseDate: '2026-12-27',
   observedRepoVersion: '1.1.4+7',
-  sourceCommit: '853915338642df875191cad9f1da04a42ce74147',
+  sourceCommit: '196f7267dd3e50ceb96a99c383a1d70f4e2c1822',
   license: 'MIT',
 } as const;
 
