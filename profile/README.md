@@ -191,7 +191,7 @@ Independent project. Not affiliated with, or endorsed by, the Tabriz Urban Railw
 
 <div dir="rtl">
 
-## مترو تبریز — خط یک
+## مترو تبریز، خط یک
 
 **درباره:** وب‌سایت مستقل، متن‌باز و دوزبانهٔ خط یک مترو تبریز برای مسافران است؛ با جدول حرکت واقعی، برنامه‌ریز مسیر، راهنمای ایستگاه‌ها و نمای سه‌بعدی تعاملی ۱۸ ایستگاه. ۶۲ صفحهٔ ایستا، بدون بک‌اند و بدون ردیابی.
 
@@ -199,7 +199,7 @@ Independent project. Not affiliated with, or endorsed by, the Tabriz Urban Railw
 
 - **کاملاً ایستا.** Astro همهٔ صفحات را در زمان ساخت تولید می‌کند.
 - **دادهٔ واقعی.** جدول حرکت، نام ایستگاه‌ها و ساعات سرویس از جدول منتشرشدهٔ خط یک.
-- **صحنهٔ سه‌بعدی.** Three.js و WebGL 2 با قطارهای متحرک شبیه‌سازی‌شده.
+- **صحنهٔ سه‌بعدی.** Three.js و WebGL ۲ با قطارهای متحرک شبیه‌سازی‌شده.
 
 ### جدول حرکت
 
@@ -211,11 +211,11 @@ Independent project. Not affiliated with, or endorsed by, the Tabriz Urban Railw
 ### لینک‌ها
 
 - [وب‌سایت](https://metrotabriz.loc.cc)
-- [اپ اندروید](https://github.com/saliqeek/tabriz-metro)
+- [برنامه اندروید](https://github.com/saliqeek/tabriz-metro)
 - [مخزن سایت](https://github.com/saliqeek/tabriz-metro-website)
 - [توسعه‌دهنده](https://ir-dev.ir/)
 
-این وب‌سایت و پروفایل توسط **سالار حاویزری ([Iran Developer](https://ir-dev.ir/))** طراحی و ساخته شده است.
+**سالار حاویزری ([Iran Developer](https://ir-dev.ir/))** این وب‌سایت و پروفایل را طراحی و ساخته است.
 
 © ۱۴۰۵ / ۲۰۲۶ سالار حاویزری. کد سایت و طرح‌های اصلی با مجوز MIT منتشر شده‌اند. لوگو و تصاویر اپ از مخزن [`tabriz-metro`](https://github.com/saliqeek/tabriz-metro) آمده‌اند و حقوق خودشان را دارند. عکس‌های آرشیوی با مجوز CC BY-SA 4.0 از نویسندگانشان (NicholasNCE، AmirAK، Ehsanurmia، Neeku Shamekhi) از طریق ویکی‌مدیا کامنز است؛ جزئیات در [ATTRIBUTION.md](ATTRIBUTION.md). مختصات ایستگاه‌ها © مشارکت‌کنندگان OpenStreetMap با مجوز ODbL.
 
