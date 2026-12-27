@@ -1,5 +1,8 @@
 <p align="center">
-<img src="assets/brand/logo-white-1024.png" alt="Tabriz Metro" width="180">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-white-1024.png">
+  <img src="assets/brand/logo-navy-1024.png" alt="Tabriz Metro logo" width="160">
+</picture>
 </p>
 <p align="center">
 <b>Tabriz Metro Line 1 — bilingual, static, 3D.</b><br>
@@ -164,7 +167,11 @@ Astro 7.5 · Three.js 0.188 · TypeScript (strict) · Vitest · Playwright · Wr
 
 ## Credits
 
-Developed by **[Salar Havizri (Iran Developer)](https://ir-dev.ir/)**. Independent project, not endorsed by the Tabriz Urban Railway Organization.
+Designed and developed by **[Salar Havizari (Iran Developer)](https://ir-dev.ir/)**.
+
+© 2026 Salar Havizari (Iran Developer). Website code and original artwork are MIT licensed. The app logo, screenshots and Vazirmatn font come from the [`tabriz-metro`](https://github.com/saliqeek/tabriz-metro) app repo and keep their own rights. Archival photographs are CC BY-SA 4.0 by their authors — NicholasNCE, AmirAK, Ehsanurmia and Neeku Shamekhi, via Wikimedia Commons (see [ATTRIBUTION.md](ATTRIBUTION.md)). Station coordinates © OpenStreetMap contributors, ODbL.
+
+Independent project. Not affiliated with, or endorsed by, the Tabriz Urban Railway Organization or Tabriz Municipality.
 
 ---
 
@@ -194,6 +201,10 @@ Developed by **[Salar Havizri (Iran Developer)](https://ir-dev.ir/)**. Independe
 - [مخزن سایت](https://github.com/saliqeek/tabriz-metro-website)
 - [توسعه‌دهنده](https://ir-dev.ir/)
 
-> این پروژه مستقل است و توسط سازمان حمل‌ونقل ریلی شهرداری تبریز تأیید نشده است.
+این وب‌سایت و پروفایل توسط **سالار حاویزری ([Iran Developer](https://ir-dev.ir/))** طراحی و ساخته شده است.
+
+© ۱۴۰۵ / ۲۰۲۶ سالار حاویزری. کد سایت و طرح‌های اصلی با مجوز MIT منتشر شده‌اند. لوگو و تصاویر اپ از مخزن [`tabriz-metro`](https://github.com/saliqeek/tabriz-metro) آمده‌اند و حقوق خودشان را دارند. عکس‌های آرشیوی با مجوز CC BY-SA 4.0 از نویسندگانشان (NicholasNCE، AmirAK، Ehsanurmia، Neeku Shamekhi) از طریق ویکی‌مدیا کامنز است؛ جزئیات در [ATTRIBUTION.md](ATTRIBUTION.md). مختصات ایستگاه‌ها © مشارکت‌کنندگان OpenStreetMap با مجوز ODbL.
+
+> این پروژه مستقل است و وابسته به سازمان حمل‌ونقل ریلی شهرداری تبریز یا شهرداری تبریز نیست و توسط آن‌ها تأیید نشده است.
 
 </div>

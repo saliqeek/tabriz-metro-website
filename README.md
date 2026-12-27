@@ -1,5 +1,8 @@
 <p align="center">
-<img src="profile/assets/brand/logo-white-1024.png" alt="Tabriz Metro" width="180">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/assets/brand/logo-white-1024.png">
+  <img src="profile/assets/brand/logo-navy-1024.png" alt="Tabriz Metro logo" width="160">
+</picture>
 </p>
 <p align="center">
 <b>Tabriz Metro Line 1 — bilingual, static, 3D.</b><br>
@@ -371,7 +374,11 @@ Astro 7.5 · Three.js 0.188 · TypeScript (strict) · Vitest · Playwright · Wr
 
 ## Credits
 
-Developed by **[Salar Havizri (Iran Developer)](https://ir-dev.ir/)**. Independent project, not endorsed by the Tabriz Urban Railway Organization.
+Designed and developed by **[Salar Havizari (Iran Developer)](https://ir-dev.ir/)**.
+
+© 2026 Salar Havizari (Iran Developer). Website code and original artwork are MIT licensed. The app logo, screenshots and Vazirmatn font come from the [`tabriz-metro`](https://github.com/saliqeek/tabriz-metro) app repo and keep their own rights. Archival photographs are CC BY-SA 4.0 by their authors — NicholasNCE, AmirAK, Ehsanurmia and Neeku Shamekhi, via Wikimedia Commons (see [profile/ATTRIBUTION.md](profile/ATTRIBUTION.md)). Station coordinates © OpenStreetMap contributors, ODbL.
+
+Independent project. Not affiliated with, or endorsed by, the Tabriz Urban Railway Organization or Tabriz Municipality.
 
 ---
 
