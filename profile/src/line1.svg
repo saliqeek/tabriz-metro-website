@@ -1,0 +1,273 @@
+<svg width="1600" height="600" viewBox="0 0 1600 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Line 1 diagram: all 18 stations with their order and the hub station">
+  <defs>
+    <linearGradient id="dbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#071c28"/>
+      <stop offset="1" stop-color="#07131f"/>
+    </linearGradient>
+    <linearGradient id="droute" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#56d5cd" stop-opacity="0.2"/>
+      <stop offset="0.1" stop-color="#56d5cd"/>
+      <stop offset="0.9" stop-color="#56d5cd"/>
+      <stop offset="1" stop-color="#e6a64f" stop-opacity="0.6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="600" fill="url(#dbg)"/>
+  <g opacity="0.07"><defs>
+      <pattern id="dstamp" width="80" height="32" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="#7ff3ee" stroke-width="0.9" stroke-linejoin="round">
+          <rect x="14" y="6" width="20" height="20"/>
+          <rect x="14" y="6" width="20" height="20" transform="rotate(45 24 16)"/>
+          <circle cx="24" cy="16" r="2.2" fill="#7ff3ee" stroke="none"/>
+          <path transform="translate(52 4)" d="M0 8h8V0h8v8h8v8H8v-8H0z"/>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="1600" height="600" fill="url(#dstamp)"/></g>
+  
+  <g transform="translate(1420 118) scale(0.62) translate(-100 -100)"
+     opacity="0.22" fill="none" stroke="#7ff3ee" stroke-width="1.1" stroke-linejoin="round">
+    <circle cx="100" cy="100" r="93" stroke-opacity="0.5"/>
+    <circle cx="100" cy="100" r="62" stroke-opacity="0.32" stroke-dasharray="1.5 5"/>
+    <path d="M100 100 L76 52 L100 22 L124 52 Z" transform="rotate(0 100 100)" fill="#7ff3ee" fill-opacity="0.08" stroke-opacity="0.85"/>
+    <path d="M100 100 L76 52 L100 22 L124 52 Z" transform="rotate(45 100 100)" fill="none" fill-opacity="0" stroke-opacity="0.45"/>
+    <path d="M100 100 L76 52 L100 22 L124 52 Z" transform="rotate(90 100 100)" fill="#7ff3ee" fill-opacity="0.08" stroke-opacity="0.85"/>
+    <path d="M100 100 L76 52 L100 22 L124 52 Z" transform="rotate(135 100 100)" fill="none" fill-opacity="0" stroke-opacity="0.45"/>
+    <path d="M100 100 L76 52 L100 22 L124 52 Z" transform="rotate(180 100 100)" fill="#7ff3ee" fill-opacity="0.08" stroke-opacity="0.85"/>
+    <path d="M100 100 L76 52 L100 22 L124 52 Z" transform="rotate(225 100 100)" fill="none" fill-opacity="0" stroke-opacity="0.45"/>
+    <path d="M100 100 L76 52 L100 22 L124 52 Z" transform="rotate(270 100 100)" fill="#7ff3ee" fill-opacity="0.08" stroke-opacity="0.85"/>
+    <path d="M100 100 L76 52 L100 22 L124 52 Z" transform="rotate(315 100 100)" fill="none" fill-opacity="0" stroke-opacity="0.45"/>
+    <g transform="rotate(22.5 100 100)" stroke-opacity="0.55">
+      <path d="M100 100 L85 68 L100 46 L115 68 Z" transform="rotate(0 100 100)"/>
+      <path d="M100 100 L85 68 L100 46 L115 68 Z" transform="rotate(45 100 100)"/>
+      <path d="M100 100 L85 68 L100 46 L115 68 Z" transform="rotate(90 100 100)"/>
+      <path d="M100 100 L85 68 L100 46 L115 68 Z" transform="rotate(135 100 100)"/>
+      <path d="M100 100 L85 68 L100 46 L115 68 Z" transform="rotate(180 100 100)"/>
+      <path d="M100 100 L85 68 L100 46 L115 68 Z" transform="rotate(225 100 100)"/>
+      <path d="M100 100 L85 68 L100 46 L115 68 Z" transform="rotate(270 100 100)"/>
+      <path d="M100 100 L85 68 L100 46 L115 68 Z" transform="rotate(315 100 100)"/>
+    </g>
+    <circle cx="100.00" cy="7.00" r="2.4" fill="#7ff3ee" stroke="none"/>
+    <circle cx="165.76" cy="34.24" r="2.4" fill="#7ff3ee" stroke="none"/>
+    <circle cx="193.00" cy="100.00" r="2.4" fill="#7ff3ee" stroke="none"/>
+    <circle cx="165.76" cy="165.76" r="2.4" fill="#7ff3ee" stroke="none"/>
+    <circle cx="100.00" cy="193.00" r="2.4" fill="#7ff3ee" stroke="none"/>
+    <circle cx="34.24" cy="165.76" r="2.4" fill="#7ff3ee" stroke="none"/>
+    <circle cx="7.00" cy="100.00" r="2.4" fill="#7ff3ee" stroke="none"/>
+    <circle cx="34.24" cy="34.24" r="2.4" fill="#7ff3ee" stroke="none"/>
+  </g>
+
+  <text x="60" y="76" font-family="Vazirmatn, sans-serif" font-size="32" font-weight="800" fill="#f4efe4">خط یک، ایستگاه به ایستگاه</text>
+  <text x="60" y="106" font-family="Manrope, sans-serif" font-size="16" font-weight="600" fill="#9dc0c6">Line 1 · 18 stations · Eyl Goli → Noor · 35 min end to end</text>
+
+  <g font-family="Vazirmatn, sans-serif" font-size="14" fill="#9dc0c6">
+    <circle cx="1300" cy="96" r="6" fill="#06161f" stroke="#7ff3ee" stroke-width="1.8"/>
+    <text x="1314" y="101">ایستگاه / station</text>
+    <circle cx="1450" cy="96" r="7" fill="#06161f" stroke="#e6a64f" stroke-width="2.2"/>
+    <text x="1464" y="101" fill="#e6a64f">قطب / hub</text>
+  </g>
+
+  <g>
+    <line x1="84" y1="300" x2="1516" y2="300" stroke="#14434f" stroke-width="8" stroke-linecap="round"/>
+    <line x1="84" y1="300" x2="1516" y2="300" stroke="url(#droute)" stroke-width="2.4"/>
+    <g>
+      <circle cx="118.0" cy="300" r="12.5" fill="#06161f" stroke="#7ff3ee" stroke-width="1.8"/>
+      <text x="118.0" y="304.5" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="12" font-weight="700" fill="#7ff3ee">۱</text>
+    </g>
+    <g>
+      <circle cx="198.2" cy="300" r="12.5" fill="#06161f" stroke="#7ff3ee" stroke-width="1.8"/>
+      <text x="198.2" y="304.5" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="12" font-weight="700" fill="#7ff3ee">۲</text>
+    </g>
+    <g>
+      <circle cx="278.5" cy="300" r="12.5" fill="#06161f" stroke="#7ff3ee" stroke-width="1.8"/>
+      <text x="278.5" y="304.5" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="12" font-weight="700" fill="#7ff3ee">۳</text>
+    </g>
+    <g>
+      <circle cx="358.7" cy="300" r="12.5" fill="#06161f" stroke="#7ff3ee" stroke-width="1.8"/>
+      <text x="358.7" y="304.5" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="12" font-weight="700" fill="#7ff3ee">۴</text>
+    </g>
+    <g>
+      <circle cx="438.9" cy="300" r="12.5" fill="#06161f" stroke="#7ff3ee" stroke-width="1.8"/>
+      <text x="438.9" y="304.5" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="12" font-weight="700" fill="#7ff3ee">۵</text>
+    </g>
+    <g>
+      <circle cx="519.2" cy="300" r="12.5" fill="#06161f" stroke="#7ff3ee" stroke-width="1.8"/>
+      <text x="519.2" y="304.5" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="12" font-weight="700" fill="#7ff3ee">۶</text>
+    </g>
+    <g>
+      <circle cx="599.4" cy="300" r="12.5" fill="#06161f" stroke="#7ff3ee" stroke-width="1.8"/>
+      <text x="599.4" y="304.5" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="12" font-weight="700" fill="#7ff3ee">۷</text>
+    </g>
+    <g>
+      <circle cx="679.6" cy="300" r="12.5" fill="#06161f" stroke="#7ff3ee" stroke-width="1.8"/>
+      <text x="679.6" y="304.5" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="12" font-weight="700" fill="#7ff3ee">۸</text>
+    </g>
+    <g>
+      <circle cx="759.9" cy="300" r="15" fill="#06161f" stroke="#e6a64f" stroke-width="2.6"/>
+      <text x="759.9" y="304.5" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="12" font-weight="700" fill="#e6a64f">۹</text>
+    </g>
+    <g>
+      <circle cx="840.1" cy="300" r="12.5" fill="#06161f" stroke="#7ff3ee" stroke-width="1.8"/>
+      <text x="840.1" y="304.5" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="12" font-weight="700" fill="#7ff3ee">۱۰</text>
+    </g>
+    <g>
+      <circle cx="920.4" cy="300" r="12.5" fill="#06161f" stroke="#7ff3ee" stroke-width="1.8"/>
+      <text x="920.4" y="304.5" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="12" font-weight="700" fill="#7ff3ee">۱۱</text>
+    </g>
+    <g>
+      <circle cx="1000.6" cy="300" r="12.5" fill="#06161f" stroke="#7ff3ee" stroke-width="1.8"/>
+      <text x="1000.6" y="304.5" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="12" font-weight="700" fill="#7ff3ee">۱۲</text>
+    </g>
+    <g>
+      <circle cx="1080.8" cy="300" r="12.5" fill="#06161f" stroke="#7ff3ee" stroke-width="1.8"/>
+      <text x="1080.8" y="304.5" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="12" font-weight="700" fill="#7ff3ee">۱۳</text>
+    </g>
+    <g>
+      <circle cx="1161.1" cy="300" r="12.5" fill="#06161f" stroke="#7ff3ee" stroke-width="1.8"/>
+      <text x="1161.1" y="304.5" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="12" font-weight="700" fill="#7ff3ee">۱۴</text>
+    </g>
+    <g>
+      <circle cx="1241.3" cy="300" r="12.5" fill="#06161f" stroke="#7ff3ee" stroke-width="1.8"/>
+      <text x="1241.3" y="304.5" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="12" font-weight="700" fill="#7ff3ee">۱۵</text>
+    </g>
+    <g>
+      <circle cx="1321.5" cy="300" r="12.5" fill="#06161f" stroke="#7ff3ee" stroke-width="1.8"/>
+      <text x="1321.5" y="304.5" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="12" font-weight="700" fill="#7ff3ee">۱۶</text>
+    </g>
+    <g>
+      <circle cx="1401.8" cy="300" r="12.5" fill="#06161f" stroke="#7ff3ee" stroke-width="1.8"/>
+      <text x="1401.8" y="304.5" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="12" font-weight="700" fill="#7ff3ee">۱۷</text>
+    </g>
+    <g>
+      <circle cx="1482.0" cy="300" r="12.5" fill="#06161f" stroke="#7ff3ee" stroke-width="1.8"/>
+      <text x="1482.0" y="304.5" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="12" font-weight="700" fill="#7ff3ee">۱۸</text>
+    </g>
+    <g>
+      <line x1="118.0" y1="284" x2="118.0" y2="280" stroke="#56d5cd" stroke-width="1" opacity="0.45"/>
+      <text x="118.0" y="248" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="15" font-weight="500" fill="#f4efe4">ائل گؤلی</text>
+      <text x="118.0" y="268" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" fill="#9dc0c6">Eyl Goli</text>
+    </g>
+    <g>
+      <line x1="198.2" y1="316" x2="198.2" y2="320" stroke="#56d5cd" stroke-width="1" opacity="0.45"/>
+      <text x="198.2" y="352" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="15" font-weight="500" fill="#f4efe4">سهند</text>
+      <text x="198.2" y="372" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" fill="#9dc0c6">Sahand</text>
+    </g>
+    <g>
+      <line x1="278.5" y1="284" x2="278.5" y2="280" stroke="#56d5cd" stroke-width="1" opacity="0.45"/>
+      <text x="278.5" y="248" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="15" font-weight="500" fill="#f4efe4">امام رضا (ع)</text>
+      <text x="278.5" y="268" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" fill="#9dc0c6">Emam Reza</text>
+    </g>
+    <g>
+      <line x1="358.7" y1="316" x2="358.7" y2="320" stroke="#56d5cd" stroke-width="1" opacity="0.45"/>
+      <text x="358.7" y="352" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="15" font-weight="500" fill="#f4efe4">خیام</text>
+      <text x="358.7" y="372" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" fill="#9dc0c6">Khayyam</text>
+    </g>
+    <g>
+      <line x1="438.9" y1="284" x2="438.9" y2="280" stroke="#56d5cd" stroke-width="1" opacity="0.45"/>
+      <text x="438.9" y="248" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="15" font-weight="500" fill="#f4efe4">۲۹ بهمن</text>
+      <text x="438.9" y="268" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" fill="#9dc0c6">29 Bahman</text>
+    </g>
+    <g>
+      <line x1="519.2" y1="316" x2="519.2" y2="320" stroke="#56d5cd" stroke-width="1" opacity="0.45"/>
+      <text x="519.2" y="352" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="15" font-weight="500" fill="#f4efe4">استاد شهریار</text>
+      <text x="519.2" y="372" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" fill="#9dc0c6">Ostad Shahriar</text>
+    </g>
+    <g>
+      <line x1="599.4" y1="284" x2="599.4" y2="280" stroke="#56d5cd" stroke-width="1" opacity="0.45"/>
+      <text x="599.4" y="248" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="15" font-weight="500" fill="#f4efe4">دانشگاه</text>
+      <text x="599.4" y="268" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" fill="#9dc0c6">Daneshgah (University)</text>
+    </g>
+    <g>
+      <line x1="679.6" y1="316" x2="679.6" y2="320" stroke="#56d5cd" stroke-width="1" opacity="0.45"/>
+      <text x="679.6" y="352" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="15" font-weight="500" fill="#f4efe4">آبرسان</text>
+      <text x="679.6" y="372" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" fill="#9dc0c6">Abrasan</text>
+    </g>
+    <g>
+      <line x1="759.9" y1="284" x2="759.9" y2="280" stroke="#e6a64f" stroke-width="1" opacity="0.45"/>
+      <text x="759.9" y="248" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="15" font-weight="700" fill="#e6a64f">سالار ملی</text>
+      <text x="759.9" y="268" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" fill="#e6a64f">Salar Melli</text>
+    </g>
+    <g>
+      <line x1="840.1" y1="316" x2="840.1" y2="320" stroke="#56d5cd" stroke-width="1" opacity="0.45"/>
+      <text x="840.1" y="352" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="15" font-weight="500" fill="#f4efe4">شهید بهشتی (ره)</text>
+      <text x="840.1" y="372" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" fill="#9dc0c6">Shahid Beheshti</text>
+    </g>
+    <g>
+      <line x1="920.4" y1="284" x2="920.4" y2="280" stroke="#56d5cd" stroke-width="1" opacity="0.45"/>
+      <text x="920.4" y="248" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="15" font-weight="500" fill="#f4efe4">میدان ساعت</text>
+      <text x="920.4" y="268" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" fill="#9dc0c6">Meydan-e Sa'at</text>
+    </g>
+    <g>
+      <line x1="1000.6" y1="316" x2="1000.6" y2="320" stroke="#56d5cd" stroke-width="1" opacity="0.45"/>
+      <text x="1000.6" y="352" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="15" font-weight="500" fill="#f4efe4">میدان کهن</text>
+      <text x="1000.6" y="372" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" fill="#9dc0c6">Meydan-e Kohan</text>
+    </g>
+    <g>
+      <line x1="1080.8" y1="284" x2="1080.8" y2="280" stroke="#56d5cd" stroke-width="1" opacity="0.45"/>
+      <text x="1080.8" y="248" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="15" font-weight="500" fill="#f4efe4">قونقا</text>
+      <text x="1080.8" y="268" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" fill="#9dc0c6">Qonqa</text>
+    </g>
+    <g>
+      <line x1="1161.1" y1="316" x2="1161.1" y2="320" stroke="#56d5cd" stroke-width="1" opacity="0.45"/>
+      <text x="1161.1" y="352" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="15" font-weight="500" fill="#f4efe4">گازران</text>
+      <text x="1161.1" y="372" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" fill="#9dc0c6">Gazran</text>
+    </g>
+    <g>
+      <line x1="1241.3" y1="284" x2="1241.3" y2="280" stroke="#56d5cd" stroke-width="1" opacity="0.45"/>
+      <text x="1241.3" y="248" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="15" font-weight="500" fill="#f4efe4">لاله</text>
+      <text x="1241.3" y="268" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" fill="#9dc0c6">Laleh</text>
+    </g>
+    <g>
+      <line x1="1321.5" y1="316" x2="1321.5" y2="320" stroke="#56d5cd" stroke-width="1" opacity="0.45"/>
+      <text x="1321.5" y="352" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="15" font-weight="500" fill="#f4efe4">امام حسین (ع)</text>
+      <text x="1321.5" y="372" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" fill="#9dc0c6">Emam Hossein</text>
+    </g>
+    <g>
+      <line x1="1401.8" y1="284" x2="1401.8" y2="280" stroke="#56d5cd" stroke-width="1" opacity="0.45"/>
+      <text x="1401.8" y="248" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="15" font-weight="500" fill="#f4efe4">شهید باکری</text>
+      <text x="1401.8" y="268" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" fill="#9dc0c6">Shahid Bakri</text>
+    </g>
+    <g>
+      <line x1="1482.0" y1="316" x2="1482.0" y2="320" stroke="#56d5cd" stroke-width="1" opacity="0.45"/>
+      <text x="1482.0" y="352" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="15" font-weight="500" fill="#f4efe4">نور</text>
+      <text x="1482.0" y="372" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10.5" fill="#9dc0c6">Noor</text>
+    </g>
+  </g>
+
+  <g>
+    <rect x="84" y="240" width="1" height="1" fill="none"/>
+    
+  <g>
+    <rect x="528.2941176470588" y="193" width="62" height="22" rx="7" fill="#f3eee4"/>
+    <rect x="534.2941176470588" y="197" width="50" height="7" rx="2" fill="#0b2633"/>
+    <rect x="528.2941176470588" y="208" width="62" height="3.5" rx="1.7" fill="#56d5cd"/>
+    <rect x="554.3341176470587" y="215" width="9.92" height="3" fill="#0a1620"/>
+    <circle cx="592.7941176470588" cy="205" r="2.6" fill="#ffc46b"/>
+    <circle cx="526.7941176470588" cy="205" r="2" fill="#8a1d1d"/>
+  </g>
+    <text x="559.3" y="178" text-anchor="middle" font-family="Manrope, sans-serif" font-size="11" fill="#56d5cd">to Noor</text>
+    
+  <g>
+    <rect x="1089.9411764705883" y="397" width="62" height="22" rx="7" fill="#f3eee4"/>
+    <rect x="1095.9411764705883" y="401" width="50" height="7" rx="2" fill="#0b2633"/>
+    <rect x="1089.9411764705883" y="412" width="62" height="3.5" rx="1.7" fill="#56d5cd"/>
+    <rect x="1115.9811764705883" y="419" width="9.92" height="3" fill="#0a1620"/>
+    <circle cx="1087.4411764705883" cy="409" r="2.6" fill="#ffc46b"/>
+    <circle cx="1153.4411764705883" cy="409" r="2" fill="#8a1d1d"/>
+  </g>
+    <text x="1120.9" y="440" text-anchor="middle" font-family="Manrope, sans-serif" font-size="11" fill="#e6a64f">to Eyl Goli</text>
+  </g>
+
+  <g transform="translate(0 470)">
+    <line x1="60" y1="-16" x2="1540" y2="-16" stroke="#56d5cd" stroke-width="1" opacity="0.22"/>
+    <g font-family="Vazirmatn, sans-serif" font-size="16" fill="#9dc0c6">
+      <text x="60" y="18" fill="#f4efe4" font-weight="700">سرویس روزهای عادی (شنبه تا پنجشنبه)</text>
+      <text x="60" y="46">نخستین قطار 05:55 از ائل گؤلی · 06:15 از نور</text>
+      <text x="60" y="72">آخرین قطار 20:40 · 21:15 · فاصله ۱۵ دقیقه</text>
+      <text x="1540" y="18" text-anchor="end" fill="#f4efe4" font-weight="700">جمعه و تعطیلات</text>
+      <text x="1540" y="46" text-anchor="end">نخستین 07:30 · آخرین 20:18</text>
+      <text x="1540" y="72" text-anchor="end">فاصله ۱۶ دقیقه · ۴۹ سفر در جهت</text>
+    </g>
+    <text x="800" y="104" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="13" fill="#9a512c" opacity="0.95">جدول منتشرشده · موقعیت زندهٔ GPS قطار نیست — Timetable based, not live GPS tracking</text>
+  </g>
+</svg>

@@ -1,0 +1,135 @@
+<svg width="1600" height="420" viewBox="0 0 1600 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tabriz Metro Line 1: 18 stations from Eyl Goli to Noor">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a3541"/>
+      <stop offset="0.52" stop-color="#071c28"/>
+      <stop offset="1" stop-color="#07131f"/>
+    </linearGradient>
+    <radialGradient id="glowT" cx="0.86" cy="0.06" r="0.55">
+      <stop offset="0" stop-color="#56d5cd" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#56d5cd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowG" cx="0.08" cy="1" r="0.6">
+      <stop offset="0" stop-color="#9a512c" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#9a512c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="routeFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#56d5cd" stop-opacity="0.15"/>
+      <stop offset="0.12" stop-color="#56d5cd"/>
+      <stop offset="0.88" stop-color="#56d5cd"/>
+      <stop offset="1" stop-color="#56d5cd" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="420" fill="url(#bg)"/>
+  <rect width="1600" height="420" fill="url(#glowT)"/>
+  <rect width="1600" height="420" fill="url(#glowG)"/>
+  <g opacity="0.09"><defs>
+      <pattern id="bstar" width="80" height="32" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="#7ff3ee" stroke-width="0.9" stroke-linejoin="round">
+          <rect x="14" y="6" width="20" height="20"/>
+          <rect x="14" y="6" width="20" height="20" transform="rotate(45 24 16)"/>
+          <circle cx="24" cy="16" r="2.2" fill="#7ff3ee" stroke="none"/>
+          <path transform="translate(52 4)" d="M0 8h8V0h8v8h8v8H8v-8H0z"/>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="1600" height="420" fill="url(#bstar)"/></g>
+
+  
+  <g transform="translate(1372 132) scale(0.78) translate(-100 -100)"
+     opacity="0.3" fill="none" stroke="#7ff3ee" stroke-width="1.1" stroke-linejoin="round">
+    <circle cx="100" cy="100" r="93" stroke-opacity="0.5"/>
+    <circle cx="100" cy="100" r="62" stroke-opacity="0.32" stroke-dasharray="1.5 5"/>
+    <path d="M100 100 L76 52 L100 22 L124 52 Z" transform="rotate(0 100 100)" fill="#7ff3ee" fill-opacity="0.08" stroke-opacity="0.85"/>
+    <path d="M100 100 L76 52 L100 22 L124 52 Z" transform="rotate(45 100 100)" fill="none" fill-opacity="0" stroke-opacity="0.45"/>
+    <path d="M100 100 L76 52 L100 22 L124 52 Z" transform="rotate(90 100 100)" fill="#7ff3ee" fill-opacity="0.08" stroke-opacity="0.85"/>
+    <path d="M100 100 L76 52 L100 22 L124 52 Z" transform="rotate(135 100 100)" fill="none" fill-opacity="0" stroke-opacity="0.45"/>
+    <path d="M100 100 L76 52 L100 22 L124 52 Z" transform="rotate(180 100 100)" fill="#7ff3ee" fill-opacity="0.08" stroke-opacity="0.85"/>
+    <path d="M100 100 L76 52 L100 22 L124 52 Z" transform="rotate(225 100 100)" fill="none" fill-opacity="0" stroke-opacity="0.45"/>
+    <path d="M100 100 L76 52 L100 22 L124 52 Z" transform="rotate(270 100 100)" fill="#7ff3ee" fill-opacity="0.08" stroke-opacity="0.85"/>
+    <path d="M100 100 L76 52 L100 22 L124 52 Z" transform="rotate(315 100 100)" fill="none" fill-opacity="0" stroke-opacity="0.45"/>
+    <g transform="rotate(22.5 100 100)" stroke-opacity="0.55">
+      <path d="M100 100 L85 68 L100 46 L115 68 Z" transform="rotate(0 100 100)"/>
+      <path d="M100 100 L85 68 L100 46 L115 68 Z" transform="rotate(45 100 100)"/>
+      <path d="M100 100 L85 68 L100 46 L115 68 Z" transform="rotate(90 100 100)"/>
+      <path d="M100 100 L85 68 L100 46 L115 68 Z" transform="rotate(135 100 100)"/>
+      <path d="M100 100 L85 68 L100 46 L115 68 Z" transform="rotate(180 100 100)"/>
+      <path d="M100 100 L85 68 L100 46 L115 68 Z" transform="rotate(225 100 100)"/>
+      <path d="M100 100 L85 68 L100 46 L115 68 Z" transform="rotate(270 100 100)"/>
+      <path d="M100 100 L85 68 L100 46 L115 68 Z" transform="rotate(315 100 100)"/>
+    </g>
+    <circle cx="100.00" cy="7.00" r="2.4" fill="#7ff3ee" stroke="none"/>
+    <circle cx="165.76" cy="34.24" r="2.4" fill="#7ff3ee" stroke="none"/>
+    <circle cx="193.00" cy="100.00" r="2.4" fill="#7ff3ee" stroke="none"/>
+    <circle cx="165.76" cy="165.76" r="2.4" fill="#7ff3ee" stroke="none"/>
+    <circle cx="100.00" cy="193.00" r="2.4" fill="#7ff3ee" stroke="none"/>
+    <circle cx="34.24" cy="165.76" r="2.4" fill="#7ff3ee" stroke="none"/>
+    <circle cx="7.00" cy="100.00" r="2.4" fill="#7ff3ee" stroke="none"/>
+    <circle cx="34.24" cy="34.24" r="2.4" fill="#7ff3ee" stroke="none"/>
+  </g>
+  <polyline points="79.0,372.0 79.0,350.0 81.7,340.6 88.8,332.4 96.0,327.4 103.2,332.4 110.3,340.6 113.0,350.0 113.0,372.0" fill="none" stroke="#9a512c" stroke-width="9.90" stroke-linecap="round" opacity="0.42"/>
+  <polyline points="1495.0,372.0 1495.0,350.0 1497.7,340.6 1504.8,332.4 1512.0,327.4 1519.2,332.4 1526.3,340.6 1529.0,350.0 1529.0,372.0" fill="none" stroke="#9a512c" stroke-width="9.90" stroke-linecap="round" opacity="0.42"/>
+
+  <text x="120" y="96" font-family="Vazirmatn, Tahoma, sans-serif" font-size="19" font-weight="500" fill="#56d5cd" letter-spacing="1.5">خط یک متروی تبریز · LINE 1</text>
+
+  <text x="120" y="176" font-family="Vazirmatn, Tahoma, sans-serif" font-size="86" font-weight="800" fill="#f4efe4">مترو تبریز</text>
+  <text x="120" y="222" font-family="Manrope, Vazirmatn, sans-serif" font-size="27" font-weight="600" fill="#9dc0c6">Tabriz Metro · timetable, map and trip planner for Line 1</text>
+
+  <g>
+    <line x1="110" y1="306" x2="1490" y2="306" stroke="#14434f" stroke-width="7" stroke-linecap="round"/>
+    <line x1="110" y1="306" x2="1490" y2="306" stroke="url(#routeFade)" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="150.0" cy="306" r="7.5" fill="#06161f" stroke="#7ff3ee" stroke-width="2.4"/>
+    <circle cx="226.5" cy="306" r="7.5" fill="#06161f" stroke="#7ff3ee" stroke-width="2.4"/>
+    <circle cx="302.9" cy="306" r="7.5" fill="#06161f" stroke="#7ff3ee" stroke-width="2.4"/>
+    <circle cx="379.4" cy="306" r="7.5" fill="#06161f" stroke="#7ff3ee" stroke-width="2.4"/>
+    <circle cx="455.9" cy="306" r="7.5" fill="#06161f" stroke="#7ff3ee" stroke-width="2.4"/>
+    <circle cx="532.4" cy="306" r="7.5" fill="#06161f" stroke="#7ff3ee" stroke-width="2.4"/>
+    <circle cx="608.8" cy="306" r="7.5" fill="#06161f" stroke="#7ff3ee" stroke-width="2.4"/>
+    <circle cx="685.3" cy="306" r="7.5" fill="#06161f" stroke="#7ff3ee" stroke-width="2.4"/>
+    <circle cx="761.8" cy="306" r="11" fill="#06161f" stroke="#e6a64f" stroke-width="3"/>
+    <circle cx="761.8" cy="306" r="18" fill="none" stroke="#e6a64f" stroke-width="1.4" stroke-dasharray="3 4" opacity="0.75"/>
+    <circle cx="838.2" cy="306" r="7.5" fill="#06161f" stroke="#7ff3ee" stroke-width="2.4"/>
+    <circle cx="914.7" cy="306" r="7.5" fill="#06161f" stroke="#7ff3ee" stroke-width="2.4"/>
+    <circle cx="991.2" cy="306" r="7.5" fill="#06161f" stroke="#7ff3ee" stroke-width="2.4"/>
+    <circle cx="1067.6" cy="306" r="7.5" fill="#06161f" stroke="#7ff3ee" stroke-width="2.4"/>
+    <circle cx="1144.1" cy="306" r="7.5" fill="#06161f" stroke="#7ff3ee" stroke-width="2.4"/>
+    <circle cx="1220.6" cy="306" r="7.5" fill="#06161f" stroke="#7ff3ee" stroke-width="2.4"/>
+    <circle cx="1297.1" cy="306" r="7.5" fill="#06161f" stroke="#7ff3ee" stroke-width="2.4"/>
+    <circle cx="1373.5" cy="306" r="7.5" fill="#06161f" stroke="#7ff3ee" stroke-width="2.4"/>
+    <circle cx="1450.0" cy="306" r="7.5" fill="#06161f" stroke="#7ff3ee" stroke-width="2.4"/>
+    
+  <g>
+    <rect x="1074.8823529411766" y="273" width="62" height="22" rx="7" fill="#f3eee4"/>
+    <rect x="1080.8823529411766" y="277" width="50" height="7" rx="2" fill="#0b2633"/>
+    <rect x="1074.8823529411766" y="288" width="62" height="3.5" rx="1.7" fill="#56d5cd"/>
+    <rect x="1100.9223529411765" y="295" width="9.92" height="3" fill="#0a1620"/>
+    <circle cx="1139.3823529411766" cy="285" r="2.6" fill="#ffc46b"/>
+    <circle cx="1073.3823529411766" cy="285" r="2" fill="#8a1d1d"/>
+  </g>
+  </g>
+
+  <text x="150" y="352" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif" font-size="21" font-weight="700" fill="#f4efe4">ائل گؤلی</text>
+  <text x="150" y="372" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" fill="#9dc0c6">Eyl Goli · 05:55</text>
+  <text x="1450" y="352" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif" font-size="21" font-weight="700" fill="#f4efe4">نور</text>
+  <text x="1450" y="372" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" fill="#9dc0c6">Noor · 21:15</text>
+  <text x="761.8" y="266" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif" font-size="15" font-weight="700" fill="#e6a64f">سالار ملی · قطب</text>
+
+  <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="17" fill="#9dc0c6">
+    <text x="1490" y="150" text-anchor="end" fill="#f4efe4" font-weight="700" font-size="22">۱۸ ایستگاه</text>
+    <text x="1490" y="176" text-anchor="end">۳۵ دقیقه تا انتها</text>
+    <text x="1490" y="202" text-anchor="end">آفلاین · بدون حساب کاربری</text>
+  </g>
+
+  <g transform="translate(0 386)" opacity="0.5"><defs>
+      <pattern id="bfoot" width="80" height="32" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="#e6a64f" stroke-width="1.1" stroke-linejoin="round">
+          <rect x="14" y="6" width="20" height="20"/>
+          <rect x="14" y="6" width="20" height="20" transform="rotate(45 24 16)"/>
+          <circle cx="24" cy="16" r="2.2" fill="#e6a64f" stroke="none"/>
+          <path transform="translate(52 4)" d="M0 8h8V0h8v8h8v8H8v-8H0z"/>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="1600" height="32" fill="url(#bfoot)"/></g>
+</svg>
