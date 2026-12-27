@@ -24,6 +24,21 @@ A fully static Astro website with a Three.js scene, real timetable data, and a J
 
 ---
 
+## About
+
+**Tabriz Metro Line 1** is an independent, open-source, bilingual website for Line 1 of the Tabriz urban railway. It gives passengers a real timetable engine, a route planner, a station guide and an interactive 3D view of the 18-station line — built as 62 static pages with no backend and no tracking.
+
+| | |
+| --- | --- |
+| **Website** | [metrotabriz.loc.cc](https://metrotabriz.loc.cc) |
+| **Android app** | [saliqeek/tabriz-metro](https://github.com/saliqeek/tabriz-metro) |
+| **Source code** | [saliqeek/tabriz-metro-website](https://github.com/saliqeek/tabriz-metro-website) |
+| **Developer** | [Salar Havizari — Iran Developer](https://ir-dev.ir/) |
+| **Stack** | Astro 7.5, Three.js 0.188, TypeScript (strict), Cloudflare Workers |
+| **Licence** | MIT for code, CC BY-SA 4.0 for archival photos |
+
+Independent project. Not affiliated with, or endorsed by, the Tabriz Urban Railway Organization or Tabriz Municipality.
+
 ## Why Tabriz Metro
 
 Tabriz Metro is a bilingual (Persian RTL / English LTR) static website for Line 1 of the Tabriz urban railway. It is built to be fast, accessible, and honest about what it shows — no live tracking, no invented data, no user accounts.
@@ -379,9 +394,9 @@ Independent project. Not affiliated with, or endorsed by, the Tabriz Urban Railw
 
 ---
 
-## About (GitHub repo settings)
+## GitHub About settings
 
-Set these in the repo's right sidebar → **About** → **Edit**:
+Paste these into the repo's right sidebar → **About** → **Edit**:
 
 | Field | Value |
 |---|---|
