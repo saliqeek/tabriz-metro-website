@@ -1,7 +1,7 @@
 # V9 — Creative Direction
 
 **Campaign line:** «از شهرِ اولین‌ها، تا مسیرهای فردا.» / “From the city of firsts, to tomorrow’s routes.”
-**Product line:** «همراه هوشمند تو در مسیرهای متروی تبریز.» / “Your smart companion on Tabriz Metro Line 1.”
+**Product line:** «همراه هوشمند شما در مسیرهای متروی تبریز.» / “Your smart companion on Tabriz Metro Line 1.”
 
 ## 1. Brief and audit
 

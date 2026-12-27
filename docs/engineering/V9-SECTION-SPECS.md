@@ -54,7 +54,7 @@ Offline works/online needs, privacy items, links to GitHub repository, releases 
 Existing accessible `FaqList` accordion, first item open, link to all questions.
 
 ## 13 — Final download (`V9Final.astro`, `#download`)
-Closing stage with real dark app screenshot, route motif, title «مسیرت را بشناس. هوشمندانه حرکت کن.» / “Know your route. Move smart.” Primary CTA to `/download/` (verified details and GitHub release link), secondary CTA to the verified GitHub latest release, last observed version label, Bazaar availability note. No QR code is shown because no verified direct APK/store URL is published.
+Closing stage with real dark app screenshot, route motif, title «مسیر خود را بشناسید. هوشمندانه حرکت کنید.» / “Know your route. Move smart.” Primary CTA to `/download/` (verified details and GitHub release link), secondary CTA to the verified GitHub latest release, last observed version label, Bazaar availability note. No QR code is shown because no verified direct APK/store URL is published.
 
 ## 14 — Creator credits (`V9Credits.astro`, `#credits`)
 Visible composition: “Design and development: شرکت ایران دولوپر (IRAN DEVELOPER)”, “Project lead: Salar Havizari”, company site link, credits/licences link, independent-product note. The footer repeats the credit block on every page.
